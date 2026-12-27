@@ -1,4 +1,4 @@
-/* GitHub is the ONLY persistent store. No browser database or stored credentials.
+/* GitHub is the ONLY persistent store. No browser database for student data.
    Contents API writes use the last retrieved blob SHA, never force overwrite. */
 'use strict';
 const TrackerDB=(()=>{
@@ -29,5 +29,6 @@ const TrackerDB=(()=>{
   });queue=job;return job}
   async function history(){if(!ready)throw Error('Connect before reading history.');await queue.catch(()=>{});const entries=await api('/commits?path='+encodeURIComponent(PATH)+'&sha='+encodeURIComponent(branch)+'&per_page=30');return entries.map(c=>({revision:c.sha,createdAt:c.commit.committer.date,reason:c.commit.message}))}
   async function recover(ref){if(!ready||!/^([0-9a-f]{40})$/.test(ref))throw Error('Invalid recovery reference.');return decode(await api(filePath(ref)))}
-  return {connect,initialize,save,history,recover,repo:REPO};
+  function disconnect(){generation++;ready=false;token="";branch="";sha=null;current=null;queue=Promise.resolve()}
+  return {connect,initialize,save,history,recover,disconnect,repo:REPO};
 })();
