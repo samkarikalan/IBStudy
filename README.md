@@ -1,27 +1,41 @@
-# IB Admission Tracker – GitHub Pages edition
+# IBStudy v3.0 — GitHub-only personal tracker
 
-Four application files:
-- `index.html` – layout and entry point
-- `style.css` – responsive styling
-- `app.js` – marks, calculations, university decisions, preparation and UI
-- `database.js` – IndexedDB persistence, automatically creates a local database
+The public repository contains application code only. The private repository
+`samkarikalan/IBStudy-Data` holds `tracker.json` on its default branch.
+The application does not use IndexedDB, localStorage, sessionStorage, caches,
+cookies, or offline persistence for student data. No Cloudflare or Supabase.
 
-## Host on GitHub Pages
-Upload all four files to the root of a new repository. Enable Pages from the selected branch and root folder in repository Settings → Pages. Open the resulting HTTPS URL. Do not upload personal backup JSON files or credentials.
+## First setup
 
-## Data
-Each browser/device stores its own database. Every saved term and application edit is written through the HTML interface to IndexedDB; no database setup or manual file editing. GitHub hosts the app only. It cannot store browser database changes in the repository. Cross-device sync is not included.
+1. Create a **private** repository named IBStudy-Data, initialize with a README.
+2. Create a fine-grained personal access token in GitHub settings restricted
+   to that repository only, Contents: Read and write. Metadata: Read is automatic.
+3. Open the app at https://samkarikalan.github.io/IBStudy/ and paste the token.
+   The app retains the token only in memory until the page closes/reloads.
+   Do not paste it into chat or commit it anywhere.
+4. If the repository has no tracker.json, explicitly initialize the database.
+   If it already exists, the app loads it, never resets it.
+5. Enter marks and wait for the saved-to-GitHub status before closing.
 
-Export a JSON backup in Settings and import it into another browser/device, or to migrate from the original standalone file. Keep backups private. If database access is blocked, the app may require a regular browser tab on HTTPS, not a file preview. Avoid using multiple tabs to edit at the same time.
+GitHub checks the last read file SHA on a write. Stale concurrent edits fail;
+export pending changes if needed, then reconnect and merge the backup.
+Never force-push or delete database history. Mark IDs cannot be removed by
+the app; archive marks instead. The Data Protection module shows recent
+GitHub commits and supports recovering marks as archived copies. The app can
+export a manual emergency JSON backup, but does not save it automatically.
+Avoid simultaneous edits on two devices.
 
-2028 admission details are estimates based on the documented 2027 cycle; verify official university information. No score guarantees an offer.
+Prior browser-only releases cannot automatically be read by this app. This
+release neither opens nor removes the old browser DB. If you entered marks
+in an old release, export using that release and merge privately after
+connecting. Do not upload a personal backup to the public code repository.
 
-## Version 2.0 — mobile guide foundation
+## Release rules
 
-Eight card-based modules: My Academics, My Progress, University Finder, Entrance Exams, Admission Guide, My Applications, My Preparation and Settings. University Manager is under Settings.
-
-Upload all four application files together, replacing the old files at the same GitHub Pages URL. Database name, structure and record key are unchanged; previous data remains in the browser at the same origin. Export a backup before replacing files.
-
-University Finder can compare latest grades or predicted/final grades. It sorts by benchmark status and recorded score gaps, not admission probabilities. Unknown criteria stay unassessed. Through University Manager, add programs or edit numerical and text criteria, source dates and official links. Only enter mandatory criteria where they are truly mandatory for this student's route; optional or alternative test scores should remain blank.
-
-Application tracking starts when a program is shortlisted. Existing application notes and deadlines are preserved. Use Settings to export backups including university criteria and applications. No server synchronization or automatic university data refresh is included.
+Keep app code and data repos independent. Never change the database path,
+reset existing data, or silently overwrite a record on load error. Preserve
+term IDs and allow only non-destructive schema changes. No credentials in
+code or in Git history. Do not make the data repository public. If a token
+expires, generate a replacement restricted to the private data repository.
+Do not start entering data until an actual save and subsequent read have
+been tested on the private repository.

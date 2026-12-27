@@ -51,3 +51,4 @@ summary{display:list-item;cursor:pointer;color:var(--primary);font-weight:650;pa
 @media(max-width:380px){.header-inner{gap:6px}.header-inner h1{font-size:18px}.module-card{padding:12px 10px;gap:10px}.module-icon{width:40px;height:40px}.module-text strong{font-size:15px}}
 
 :root{--neutral-bg:#edf0ef;--danger-border:#e8c8c8;--notice-ink:#714c14}
+.save-status{font-size:12px;margin:0 0 8px;min-height:24px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}.save-status .button{padding:5px 8px;font-size:12px}.save-status .hint{width:100%;margin:0}

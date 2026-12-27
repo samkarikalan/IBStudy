@@ -1,65 +1,33 @@
-/* Personal IB Tracker database. The browser creates and updates this database
-   automatically. No server, API token, or personal data in the Git repository. */
+/* GitHub is the ONLY persistent store. No browser database or stored credentials.
+   Contents API writes use the last retrieved blob SHA, never force overwrite. */
 'use strict';
-const TrackerDB = (() => {
-  const DB_NAME = 'ib-admission-tracker-japan-2028';
-  const DB_VERSION = 1;
-  const STORE = 'personal';
-  const RECORD = 'tracker';
-  const LEGACY_KEY = 'ib-admissions-japan-2028-v1';
-  let pendingOpen;
-  let writeQueue = Promise.resolve();
-  function open() {
-    if (pendingOpen) return pendingOpen;
-    pendingOpen = new Promise((resolve, reject) => {
-      if (!globalThis.indexedDB) return reject(Error('IndexedDB is unavailable'));
-      const request = indexedDB.open(DB_NAME, DB_VERSION);
-      request.onupgradeneeded = () => {
-        const db = request.result;
-        if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
-      };
-      request.onsuccess = () => {
-        const db = request.result;
-        db.onversionchange = () => {db.close();pendingOpen=undefined;};
-        resolve(db);
-      };
-      request.onerror = () => reject(request.error || Error('Database open failed'));
-      request.onblocked = () => reject(Error('Database open blocked by another tab'));
-    }).catch(error => {pendingOpen=undefined;throw error;});
-    return pendingOpen;
+const TrackerDB=(()=>{
+  const REPO='samkarikalan/IBStudy-Data', API='https://api.github.com/repos/'+REPO, PATH='tracker.json';
+  let token='', branch='', sha=null, current=null, ready=false, queue=Promise.resolve();
+  let generation=0;
+  const clone=d=>JSON.parse(JSON.stringify(d));
+  const encode=d=>{const bytes=new TextEncoder().encode(JSON.stringify(d,null,2)+'\n');let str='';for(const b of bytes)str+=String.fromCharCode(b);return btoa(str)};
+  function decode(file){if(file?.type!=='file'||file.encoding!=='base64'||!file.sha||typeof file.content!=='string')throw Error('Invalid GitHub database file. No changes made.');const bytes=Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0));const data=JSON.parse(new TextDecoder().decode(bytes));check(data);return data}
+  function check(d){if(!d||!Array.isArray(d.terms)||d.terms.some(t=>!t||typeof t.id!=='string')||new Set(d.terms.map(t=>t.id)).size!==d.terms.length)throw Error('Invalid database structure. No changes made.')}
+  async function api(suffix='',opts={}){
+    if(!token)throw Error('Connect to GitHub first.');
+    const response=await fetch(API+suffix,{method:opts.method||'GET',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(opts.body?{'Content-Type':'application/json'}:{})},...(opts.body?{body:JSON.stringify(opts.body)}:{}),cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});
+    if(!response.ok){const e=Error(({401:'GitHub token expired or invalid.',403:'GitHub denied access or rate limit reached.',404:'Private repository or file not found, or access denied.',409:'GitHub conflict. Another device may have updated the data.',422:'GitHub rejected the write. Data was not overwritten.'})[response.status]||'GitHub request failed ('+response.status+').');e.status=response.status;throw e;}
+    return response.json();
   }
-  async function load() {
-    const db = await open();
-    const value = await new Promise((resolve,reject) => {
-      const tx=db.transaction(STORE,'readonly');
-      const req=tx.objectStore(STORE).get(RECORD);
-      req.onsuccess=()=>resolve(req.result);
-      req.onerror=()=>reject(req.error || Error('Database read failed'));
-      tx.onabort=()=>reject(tx.error || Error('Read aborted'));
-    });
-    if(value!==undefined)return value;
-    // Migrate standalone edition only when served from the same browser origin.
-    // Otherwise the JSON backup/restore feature can move data between editions.
-    let old=null;
-    try {old=localStorage.getItem(LEGACY_KEY);} catch (_) {}
-    if(old) return JSON.parse(old);
-    return null;
-  }
-  function save(data) {
-    // Snapshot immediately so asynchronous writes preserve the intended order.
-    const snapshot = JSON.parse(JSON.stringify(data));
-    const task = writeQueue.catch(()=>{}).then(async()=>{
-      const db=await open();
-      await new Promise((resolve,reject)=>{
-        const tx=db.transaction(STORE,'readwrite');
-        tx.objectStore(STORE).put(snapshot,RECORD);
-        tx.oncomplete=()=>resolve();
-        tx.onerror=()=>reject(tx.error || Error('Database write failed'));
-        tx.onabort=()=>reject(tx.error || Error('Database write aborted'));
-      });
-    });
-    writeQueue=task;
-    return task;
-  }
-  return {load,save};
+  async function verifyPrivate(){const repo=await api();if(repo.private!==true||repo.full_name.toLowerCase()!==REPO.toLowerCase())throw Error('Data repository must be private. No data sent.');if(!repo.default_branch)throw Error('Initialize the private repository with a README first.');if(branch&&branch!==repo.default_branch)throw Error('Repository branch changed. Reconnect before saving.');branch=repo.default_branch;}
+  const filePath=ref=>'/contents/'+PATH+'?ref='+encodeURIComponent(ref||branch);
+  async function connect(value){ready=false;token=String(value).trim();branch='';sha=null;current=null;generation++;try{if(!token.startsWith('github_pat_'))throw Error('Use a fine-grained GitHub personal access token.');await verifyPrivate();let file;try{file=await api(filePath())}catch(e){if(e.status!==404)throw e;const root=await api('/contents?ref='+encodeURIComponent(branch));if(!Array.isArray(root)||root.some(f=>f.name===PATH))throw Error('Database cannot be read. No changes made.');return {missing:true}}current=decode(file);sha=file.sha;ready=true;return {data:clone(current)}}catch(e){token='';throw e}}
+  async function initialize(data){if(!token||ready||sha)throw Error('Database cannot be initialized.');check(data);await verifyPrivate();const result=await api('/contents/'+PATH,{method:'PUT',body:{message:'Initialize personal IB tracker',content:encode(data),branch}});if(!result.content?.sha)throw Error('GitHub did not confirm initialization. Reconnect.');sha=result.content.sha;current=clone(data);ready=true;return clone(current)}
+  function save(data){const snapshot=clone(data),g=generation;const job=queue.catch(()=>{}).then(async()=>{
+    if(!ready||!sha||g!==generation)throw Error('GitHub database not connected.');check(snapshot);if(current.terms.some(t=>!snapshot.terms.some(n=>n.id===t.id)))throw Error('Save blocked: it would remove an existing marks record.');
+    if(JSON.stringify(snapshot)===JSON.stringify(current))return {sha};
+    await verifyPrivate();
+    const result=await api('/contents/'+PATH,{method:'PUT',body:{message:'Save IB tracker data',content:encode(snapshot),sha,branch}});
+    if(!result.content?.sha)throw Error('GitHub did not confirm the save. Reconnect without discarding unsaved edits.');
+    sha=result.content.sha;current=snapshot;return {sha};
+  });queue=job;return job}
+  async function history(){if(!ready)throw Error('Connect before reading history.');await queue.catch(()=>{});const entries=await api('/commits?path='+encodeURIComponent(PATH)+'&sha='+encodeURIComponent(branch)+'&per_page=30');return entries.map(c=>({revision:c.sha,createdAt:c.commit.committer.date,reason:c.commit.message}))}
+  async function recover(ref){if(!ready||!/^([0-9a-f]{40})$/.test(ref))throw Error('Invalid recovery reference.');return decode(await api(filePath(ref)))}
+  return {connect,initialize,save,history,recover,repo:REPO};
 })();
