@@ -1,4 +1,4 @@
-# IBStudy v3.2 — GitHub-only personal tracker
+# IBStudy v4.1 — GitHub-only personal tracker
 
 The public repository contains application code and public university catalog only. The private repository
 `samkarikalan/IBStudy-Data` holds `tracker.json` on its default branch.
@@ -69,7 +69,25 @@ Personal additional programs remain editable in University Manager. To edit
 the official database use its GitHub link (requires existing GitHub account
 access to IBStudy, not the private tracker token).
 
-Upload the six application files to IBStudy, never to IBStudy-Data.
+For a full v3.2 installation, upload the six application files to IBStudy, never to IBStudy-Data. For the v4.1 interface update, follow the instructions below.
 The database.js file is byte-identical to v3.1; tracker.json is not supplied
 or modified. If the public catalog is unavailable, personal records remain
 accessible and a retry button is shown.
+
+## Native-style mobile interface (v4.1)
+
+This is still the same GitHub-hosted app, with a standalone PWA manifest and
+home-screen icons. Open the GitHub Pages URL in Safari and use Share → Add to
+Home Screen (or open the existing home-screen installation and reload).
+The app uses the existing private GitHub login and tracker.json; no new
+token, account, application data schema or local student database is required.
+No service worker or offline student data cache is installed.
+
+The update archive contains only changed interface files and newly added PWA
+assets. Upload them to the root of the existing public IBStudy repository.
+Do not replace database.js, universities.json or any private repository files.
+Existing marks, shortlists, applications, notes and catalog IDs stay unchanged.
+
+Version 4.1 uses four home module cards, separate card menus for Academics and
+Admission Preparation, and category cards for University Finder. No bottom
+navigation or segmented screen tabs. Use header Back and Menu.
