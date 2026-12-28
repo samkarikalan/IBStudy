@@ -216,3 +216,12 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
 .formgrid.profile-fields{grid-template-columns:minmax(0,1fr);gap:14px}
 .profile-fields .field{min-width:0}
 .profile-fields .field input,.profile-fields .field select{width:100%;min-width:0}
+
+/* v4.5 — school pages share existing card style and themes. */
+.school-link{text-decoration:none}
+.school-action{display:block;text-align:center;text-decoration:none}
+.school-file{margin-top:18px}
+#schoolReportForm .field{margin:16px 0;min-width:0}
+#schoolReportForm input,#schoolReportForm select{width:100%;min-width:0}
+#schoolReportForm .school-grade .hint{margin:5px 0 0}
+#schoolReportForm .button+.button{margin-top:10px}
