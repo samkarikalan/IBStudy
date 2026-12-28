@@ -1,0 +1,2491 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026-12-28.1",
+  "lastReviewed": "2026-12-28",
+  "examYear": 2028,
+  "examSession": "unconfirmed",
+  "notice": "Public study planning index linked to official IB sources, not a full reproduction of official guides. Labels are paraphrased. Full topic index means every major numbered topic is indexed, not every learning statement. School-selected works, actual teaching order, language variant and exam session must be confirmed. No private student information or licensed study material.",
+  "subjectOrder": [
+    "bio",
+    "chem",
+    "math",
+    "eng",
+    "jpn",
+    "bus"
+  ],
+  "statusDefinitions": [
+    "not-started",
+    "studying",
+    "understood",
+    "practiced",
+    "exam-ready"
+  ],
+  "scopeDefinitions": {
+    "common": "Common SL and HL content",
+    "common-plus-hl": "Common topic with additional HL content",
+    "hl-only": "Additional HL topic",
+    "hl-course-scope": "Part of HL course; exact objective-level SL/AHL split pending",
+    "school-selected": "School chooses content or text; study group not official numbered statement",
+    "practice-group": "Original practical study grouping; not official topic code",
+    "cross-topic": "Skill integrated across syllabus",
+    "coursework": "Practical or assessed coursework milestone"
+  },
+  "subjects": {
+    "bio": {
+      "title": "Biology",
+      "level": "HL",
+      "firstAssessment": 2025,
+      "coverage": "full-topic-index",
+      "officialCodeStyle": "IB topic codes",
+      "sources": [
+        {
+          "label": "IB Biology course brief, 2025 assessment onward",
+          "url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_biology_subject-brief_jan_2022_e.pdf"
+        },
+        {
+          "label": "IB Biology alignment report, figure 2",
+          "url": "https://www.ibo.org/globalassets/new-structure/research/pdfs/biology-subject-report.pdf#page=34"
+        }
+      ],
+      "units": [
+        {
+          "id": "a",
+          "title": "Unity and diversity",
+          "topics": [
+            {
+              "id": "a1-1",
+              "code": "A1.1",
+              "title": "Properties of water",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "a1-2",
+              "code": "A1.2",
+              "title": "DNA, RNA and nucleic acids",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "a2-1",
+              "code": "A2.1",
+              "title": "How cells originated",
+              "scope": "hl-only"
+            },
+            {
+              "id": "a2-2",
+              "code": "A2.2",
+              "title": "Cell organization and microscopy",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "a2-3",
+              "code": "A2.3",
+              "title": "Virus biology",
+              "scope": "hl-only"
+            },
+            {
+              "id": "a3-1",
+              "code": "A3.1",
+              "title": "Organismal diversity",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "a3-2",
+              "code": "A3.2",
+              "title": "Taxonomy and cladistic methods",
+              "scope": "hl-only"
+            },
+            {
+              "id": "a4-1",
+              "code": "A4.1",
+              "title": "Species formation and evolution",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "a4-2",
+              "code": "A4.2",
+              "title": "Protecting biodiversity",
+              "scope": "common"
+            }
+          ]
+        },
+        {
+          "id": "b",
+          "title": "Form and function",
+          "topics": [
+            {
+              "id": "b1-1",
+              "code": "B1.1",
+              "title": "Sugars and lipids",
+              "scope": "common"
+            },
+            {
+              "id": "b1-2",
+              "code": "B1.2",
+              "title": "Protein structure and roles",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "b2-1",
+              "code": "B2.1",
+              "title": "Membrane structure and movement across membranes",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "b2-2",
+              "code": "B2.2",
+              "title": "Organelles and cellular compartments",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "b2-3",
+              "code": "B2.3",
+              "title": "Differentiation and specialized cells",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "b3-1",
+              "code": "B3.1",
+              "title": "Exchange of respiratory gases",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "b3-2",
+              "code": "B3.2",
+              "title": "Transport within organisms",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "b3-3",
+              "code": "B3.3",
+              "title": "Muscles and movement",
+              "scope": "hl-only"
+            },
+            {
+              "id": "b4-1",
+              "code": "B4.1",
+              "title": "Environmental adaptations",
+              "scope": "common"
+            },
+            {
+              "id": "b4-2",
+              "code": "B4.2",
+              "title": "Ecological roles and niches",
+              "scope": "common"
+            }
+          ]
+        },
+        {
+          "id": "c",
+          "title": "Interaction and interdependence",
+          "topics": [
+            {
+              "id": "c1-1",
+              "code": "C1.1",
+              "title": "Enzyme activity and metabolic pathways",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "c1-2",
+              "code": "C1.2",
+              "title": "Cellular energy release",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "c1-3",
+              "code": "C1.3",
+              "title": "Photosynthetic processes",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "c2-1",
+              "code": "C2.1",
+              "title": "Chemical communication between cells",
+              "scope": "hl-only"
+            },
+            {
+              "id": "c2-2",
+              "code": "C2.2",
+              "title": "Communication via neurons",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "c3-1",
+              "code": "C3.1",
+              "title": "Coordinating physiological systems",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "c3-2",
+              "code": "C3.2",
+              "title": "Immunity and disease protection",
+              "scope": "common"
+            },
+            {
+              "id": "c4-1",
+              "code": "C4.1",
+              "title": "Ecological communities and populations",
+              "scope": "common"
+            },
+            {
+              "id": "c4-2",
+              "code": "C4.2",
+              "title": "Energy flow and matter cycling",
+              "scope": "common"
+            }
+          ]
+        },
+        {
+          "id": "d",
+          "title": "Continuity and change",
+          "topics": [
+            {
+              "id": "d1-1",
+              "code": "D1.1",
+              "title": "Copying genetic material",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "d1-2",
+              "code": "D1.2",
+              "title": "Transcription and translation",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "d1-3",
+              "code": "D1.3",
+              "title": "Genetic changes and editing techniques",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "d2-1",
+              "code": "D2.1",
+              "title": "Mitosis, meiosis and cellular division",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "d2-2",
+              "code": "D2.2",
+              "title": "Regulating gene activity",
+              "scope": "hl-only"
+            },
+            {
+              "id": "d2-3",
+              "code": "D2.3",
+              "title": "Osmosis and water potential",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "d3-1",
+              "code": "D3.1",
+              "title": "Reproductive biology",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "d3-2",
+              "code": "D3.2",
+              "title": "Transmission of inherited traits",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "d3-3",
+              "code": "D3.3",
+              "title": "Maintaining internal physiological conditions",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "d4-1",
+              "code": "D4.1",
+              "title": "Selection and evolutionary processes",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "d4-2",
+              "code": "D4.2",
+              "title": "Ecosystem sustainability and change",
+              "scope": "common-plus-hl"
+            },
+            {
+              "id": "d4-3",
+              "code": "D4.3",
+              "title": "Climate and biological impacts",
+              "scope": "common-plus-hl"
+            }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "practical",
+          "title": "Experimental and inquiry skills",
+          "topics": [
+            {
+              "id": "skills-1",
+              "code": "skills-1",
+              "title": "Laboratory technique and safety",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "skills-2",
+              "code": "skills-2",
+              "title": "Research questions, hypotheses, variables and design",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "skills-3",
+              "code": "skills-3",
+              "title": "Measurement, uncertainty and data collection",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "skills-4",
+              "code": "skills-4",
+              "title": "Data processing, graphs and interpretation",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "skills-5",
+              "code": "skills-5",
+              "title": "Conclusions, limitations and improvements",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "skills-6",
+              "code": "skills-6",
+              "title": "Technology and mathematical skills",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "csp",
+              "code": "csp",
+              "title": "Collaborative sciences project",
+              "scope": "coursework"
+            },
+            {
+              "id": "ia",
+              "code": "ia",
+              "title": "Independent scientific investigation",
+              "scope": "coursework"
+            }
+          ]
+        }
+      ],
+      "assessment": [
+        {
+          "id": "p1",
+          "label": "Paper 1 (1A and 1B)",
+          "weight": 36,
+          "minutes": 120,
+          "mode": "external",
+          "focus": "Multiple choice and data analysis; assess experimental understanding"
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2",
+          "weight": 44,
+          "minutes": 150,
+          "mode": "external",
+          "focus": "Structured and extended written responses"
+        },
+        {
+          "id": "ia",
+          "label": "Scientific investigation",
+          "weight": 20,
+          "mode": "internal",
+          "focus": "Plan, investigate, analyze and evaluate independent research"
+        }
+      ],
+      "teachingHours": 240,
+      "id": "bio",
+      "examYear": 2028,
+      "lastReviewed": "2026-12-28"
+    },
+    "chem": {
+      "title": "Chemistry",
+      "level": "HL",
+      "firstAssessment": 2025,
+      "coverage": "full-topic-index",
+      "officialCodeStyle": "S/R shorthand for IB Structure/Reactivity codes",
+      "sources": [
+        {
+          "label": "IB Chemistry guide",
+          "url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/chemistry-guide.pdf"
+        },
+        {
+          "label": "IB Chemistry brief",
+          "url": "https://www.ibo.org/globalassets/new-structure/recognition/pdfs/dp_sciences_chemistry_subject-brief_jan_2022_e.pdf"
+        }
+      ],
+      "units": [
+        {
+          "id": "s1",
+          "title": "Particle models of matter",
+          "topics": [
+            {
+              "id": "s1-1",
+              "code": "S1.1",
+              "title": "States of matter and particle behavior",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "s1-2",
+              "code": "S1.2",
+              "title": "Atomic nucleus and isotopes",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "s1-3",
+              "code": "S1.3",
+              "title": "Electron arrangements and spectra",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "s1-4",
+              "code": "S1.4",
+              "title": "Moles, masses and amount of substance",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "s1-5",
+              "code": "S1.5",
+              "title": "Gas laws and ideal gas calculations",
+              "scope": "hl-course-scope"
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "title": "Bonding and material structure",
+          "topics": [
+            {
+              "id": "s2-1",
+              "code": "S2.1",
+              "title": "Ionic bonding and lattices",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "s2-2",
+              "code": "S2.2",
+              "title": "Covalent bonding, shapes and intermolecular forces",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "s2-3",
+              "code": "S2.3",
+              "title": "Metal bonding and properties",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "s2-4",
+              "code": "S2.4",
+              "title": "Relating structural models to material properties",
+              "scope": "hl-course-scope"
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "title": "Classifying substances",
+          "topics": [
+            {
+              "id": "s3-1",
+              "code": "S3.1",
+              "title": "Periodic trends and element classification",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "s3-2",
+              "code": "S3.2",
+              "title": "Functional groups and organic structure",
+              "scope": "hl-course-scope"
+            }
+          ]
+        },
+        {
+          "id": "r1",
+          "title": "Energetics of reactions",
+          "topics": [
+            {
+              "id": "r1-1",
+              "code": "R1.1",
+              "title": "Enthalpy measurement and calorimetry",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "r1-2",
+              "code": "R1.2",
+              "title": "Reaction energy cycles and bond energies",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "r1-3",
+              "code": "R1.3",
+              "title": "Combustion and fuel energy",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "r1-4",
+              "code": "R1.4",
+              "title": "Entropy and thermodynamic spontaneity",
+              "scope": "hl-only"
+            }
+          ]
+        },
+        {
+          "id": "r2",
+          "title": "Quantity, kinetics and equilibrium",
+          "topics": [
+            {
+              "id": "r2-1",
+              "code": "R2.1",
+              "title": "Reaction quantities, limiting reactants and yield",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "r2-2",
+              "code": "R2.2",
+              "title": "Rates, collision models and mechanisms",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "r2-3",
+              "code": "R2.3",
+              "title": "Chemical equilibria and reaction extent",
+              "scope": "hl-course-scope"
+            }
+          ]
+        },
+        {
+          "id": "r3",
+          "title": "Mechanisms of reactions",
+          "topics": [
+            {
+              "id": "r3-1",
+              "code": "R3.1",
+              "title": "Acid-base and proton transfer chemistry",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "r3-2",
+              "code": "R3.2",
+              "title": "Redox and electron transfer",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "r3-3",
+              "code": "R3.3",
+              "title": "Electron-sharing mechanisms",
+              "scope": "hl-course-scope"
+            },
+            {
+              "id": "r3-4",
+              "code": "R3.4",
+              "title": "Electron-pair sharing and organic mechanisms",
+              "scope": "hl-course-scope"
+            }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "practical",
+          "title": "Experimental and inquiry skills",
+          "topics": [
+            {
+              "id": "skills-1",
+              "code": "skills-1",
+              "title": "Laboratory technique and safety",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "skills-2",
+              "code": "skills-2",
+              "title": "Research questions, hypotheses, variables and design",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "skills-3",
+              "code": "skills-3",
+              "title": "Measurement, uncertainty and data collection",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "skills-4",
+              "code": "skills-4",
+              "title": "Data processing, graphs and interpretation",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "skills-5",
+              "code": "skills-5",
+              "title": "Conclusions, limitations and improvements",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "skills-6",
+              "code": "skills-6",
+              "title": "Technology and mathematical skills",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "csp",
+              "code": "csp",
+              "title": "Collaborative sciences project",
+              "scope": "coursework"
+            },
+            {
+              "id": "ia",
+              "code": "ia",
+              "title": "Independent scientific investigation",
+              "scope": "coursework"
+            }
+          ]
+        }
+      ],
+      "assessment": [
+        {
+          "id": "p1",
+          "label": "Paper 1 (1A and 1B)",
+          "weight": 36,
+          "minutes": 120,
+          "mode": "external",
+          "focus": "Multiple choice and data analysis; assess experimental understanding"
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2",
+          "weight": 44,
+          "minutes": 150,
+          "mode": "external",
+          "focus": "Structured and extended written responses"
+        },
+        {
+          "id": "ia",
+          "label": "Scientific investigation",
+          "weight": 20,
+          "mode": "internal",
+          "focus": "Plan, investigate, analyze and evaluate independent research"
+        }
+      ],
+      "teachingHours": 240,
+      "notes": [
+        "All structure/reactivity topic groups included. Detailed SL vs AHL objective tagging remains to be added from guide."
+      ],
+      "id": "chem",
+      "examYear": 2028,
+      "lastReviewed": "2026-12-28"
+    },
+    "math": {
+      "title": "Mathematics: Analysis and Approaches",
+      "level": "HL",
+      "firstAssessment": 2021,
+      "nextCurriculumFirstAssessment": 2029,
+      "coverage": "full-topic-index",
+      "officialCodeStyle": "IB SL/AHL content codes",
+      "sources": [
+        {
+          "label": "IB Mathematics AA 2021 guide",
+          "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-analysis-and-approaches-guide-en.pdf"
+        },
+        {
+          "label": "IB Mathematics alignment report, figure 2",
+          "url": "https://ibo.org/globalassets/new-structure/research/pdfs/mathematics-subject-report.pdf#page=36"
+        },
+        {
+          "label": "IB 2029 Mathematics AA curriculum update",
+          "url": "https://www.ibo.org/university-admission/latest-curriculum-updates/dp-mathematics-analysis-and-approaches-updates/"
+        }
+      ],
+      "units": [
+        {
+          "id": "1",
+          "title": "Number and algebra",
+          "topics": [
+            {
+              "id": "1-1",
+              "code": "1.1",
+              "title": "Scientific notation",
+              "scope": "common"
+            },
+            {
+              "id": "1-2",
+              "code": "1.2",
+              "title": "Arithmetic sequences and sums",
+              "scope": "common"
+            },
+            {
+              "id": "1-3",
+              "code": "1.3",
+              "title": "Geometric sequences and sums",
+              "scope": "common"
+            },
+            {
+              "id": "1-4",
+              "code": "1.4",
+              "title": "Financial models and compound interest",
+              "scope": "common"
+            },
+            {
+              "id": "1-5",
+              "code": "1.5",
+              "title": "Integer powers and introductory logarithms",
+              "scope": "common"
+            },
+            {
+              "id": "1-6",
+              "code": "1.6",
+              "title": "Elementary deductive proofs",
+              "scope": "common"
+            },
+            {
+              "id": "1-7",
+              "code": "1.7",
+              "title": "Fractional powers and logarithmic identities",
+              "scope": "common"
+            },
+            {
+              "id": "1-8",
+              "code": "1.8",
+              "title": "Infinite geometric sums",
+              "scope": "common"
+            },
+            {
+              "id": "1-9",
+              "code": "1.9",
+              "title": "Binomial expansion with positive integer powers",
+              "scope": "common"
+            },
+            {
+              "id": "1-10",
+              "code": "1.10",
+              "title": "Permutations, combinations and generalized binomial expansion",
+              "scope": "hl-only"
+            },
+            {
+              "id": "1-11",
+              "code": "1.11",
+              "title": "Decomposing rational expressions into partial fractions",
+              "scope": "hl-only"
+            },
+            {
+              "id": "1-12",
+              "code": "1.12",
+              "title": "Complex arithmetic and representation",
+              "scope": "hl-only"
+            },
+            {
+              "id": "1-13",
+              "code": "1.13",
+              "title": "Polar and exponential complex forms",
+              "scope": "hl-only"
+            },
+            {
+              "id": "1-14",
+              "code": "1.14",
+              "title": "Complex powers, roots and De Moivre's theorem",
+              "scope": "hl-only"
+            },
+            {
+              "id": "1-15",
+              "code": "1.15",
+              "title": "Counterexamples, contradiction and mathematical induction",
+              "scope": "hl-only"
+            },
+            {
+              "id": "1-16",
+              "code": "1.16",
+              "title": "Solving simultaneous linear systems",
+              "scope": "hl-only"
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "title": "Functions",
+          "topics": [
+            {
+              "id": "2-1",
+              "code": "2.1",
+              "title": "Linear equations and slopes",
+              "scope": "common"
+            },
+            {
+              "id": "2-2",
+              "code": "2.2",
+              "title": "Function definitions, notation and domains",
+              "scope": "common"
+            },
+            {
+              "id": "2-3",
+              "code": "2.3",
+              "title": "Graphing and function representation",
+              "scope": "common"
+            },
+            {
+              "id": "2-4",
+              "code": "2.4",
+              "title": "Graph characteristics and asymptotes",
+              "scope": "common"
+            },
+            {
+              "id": "2-5",
+              "code": "2.5",
+              "title": "Composition, identity and inverse mappings",
+              "scope": "common"
+            },
+            {
+              "id": "2-6",
+              "code": "2.6",
+              "title": "Quadratic models and graphs",
+              "scope": "common"
+            },
+            {
+              "id": "2-7",
+              "code": "2.7",
+              "title": "Quadratic solutions, inequalities and discriminants",
+              "scope": "common"
+            },
+            {
+              "id": "2-8",
+              "code": "2.8",
+              "title": "Reciprocal and rational models",
+              "scope": "common"
+            },
+            {
+              "id": "2-9",
+              "code": "2.9",
+              "title": "Exponential and logarithmic models",
+              "scope": "common"
+            },
+            {
+              "id": "2-10",
+              "code": "2.10",
+              "title": "Solving equations analytically and graphically",
+              "scope": "common"
+            },
+            {
+              "id": "2-11",
+              "code": "2.11",
+              "title": "Transformations of graphs",
+              "scope": "common"
+            },
+            {
+              "id": "2-12",
+              "code": "2.12",
+              "title": "Polynomial behavior, zeros and factorization",
+              "scope": "hl-only"
+            },
+            {
+              "id": "2-13",
+              "code": "2.13",
+              "title": "Advanced rational functions",
+              "scope": "hl-only"
+            },
+            {
+              "id": "2-14",
+              "code": "2.14",
+              "title": "Symmetry, even and odd functions and inverse restrictions",
+              "scope": "hl-only"
+            },
+            {
+              "id": "2-15",
+              "code": "2.15",
+              "title": "Advanced inequality solutions",
+              "scope": "hl-only"
+            },
+            {
+              "id": "2-16",
+              "code": "2.16",
+              "title": "Absolute-value graphs and further graphical solving",
+              "scope": "hl-only"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "title": "Geometry and trigonometry",
+          "topics": [
+            {
+              "id": "3-1",
+              "code": "3.1",
+              "title": "Spatial geometry, areas and volumes",
+              "scope": "common"
+            },
+            {
+              "id": "3-2",
+              "code": "3.2",
+              "title": "Right-triangle calculations and trigonometric rules",
+              "scope": "common"
+            },
+            {
+              "id": "3-3",
+              "code": "3.3",
+              "title": "Applied trigonometry and diagrams",
+              "scope": "common"
+            },
+            {
+              "id": "3-4",
+              "code": "3.4",
+              "title": "Radians, circular measures and sectors",
+              "scope": "common"
+            },
+            {
+              "id": "3-5",
+              "code": "3.5",
+              "title": "Unit-circle values and ambiguous sine-rule cases",
+              "scope": "common"
+            },
+            {
+              "id": "3-6",
+              "code": "3.6",
+              "title": "Basic trigonometric identities",
+              "scope": "common"
+            },
+            {
+              "id": "3-7",
+              "code": "3.7",
+              "title": "Sinusoidal and tangent graphs and transformations",
+              "scope": "common"
+            },
+            {
+              "id": "3-8",
+              "code": "3.8",
+              "title": "Solving trigonometric equations",
+              "scope": "common"
+            },
+            {
+              "id": "3-9",
+              "code": "3.9",
+              "title": "Reciprocal ratios and inverse trigonometric functions",
+              "scope": "hl-only"
+            },
+            {
+              "id": "3-10",
+              "code": "3.10",
+              "title": "Compound- and double-angle identities",
+              "scope": "hl-only"
+            },
+            {
+              "id": "3-11",
+              "code": "3.11",
+              "title": "Symmetry of trigonometric functions",
+              "scope": "hl-only"
+            },
+            {
+              "id": "3-12",
+              "code": "3.12",
+              "title": "Vector notation, components and arithmetic",
+              "scope": "hl-only"
+            },
+            {
+              "id": "3-13",
+              "code": "3.13",
+              "title": "Dot products and angles",
+              "scope": "hl-only"
+            },
+            {
+              "id": "3-14",
+              "code": "3.14",
+              "title": "Parametric/vector line equations",
+              "scope": "hl-only"
+            },
+            {
+              "id": "3-15",
+              "code": "3.15",
+              "title": "Relationships and intersections between lines",
+              "scope": "hl-only"
+            },
+            {
+              "id": "3-16",
+              "code": "3.16",
+              "title": "Vector cross products",
+              "scope": "hl-only"
+            },
+            {
+              "id": "3-17",
+              "code": "3.17",
+              "title": "Equations of planes",
+              "scope": "hl-only"
+            },
+            {
+              "id": "3-18",
+              "code": "3.18",
+              "title": "Intersections, distances and angles involving planes",
+              "scope": "hl-only"
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "title": "Statistics and probability",
+          "topics": [
+            {
+              "id": "4-1",
+              "code": "4.1",
+              "title": "Sampling and data collection",
+              "scope": "common"
+            },
+            {
+              "id": "4-2",
+              "code": "4.2",
+              "title": "Tables, charts, histograms and cumulative distributions",
+              "scope": "common"
+            },
+            {
+              "id": "4-3",
+              "code": "4.3",
+              "title": "Averages, spread and outliers",
+              "scope": "common"
+            },
+            {
+              "id": "4-4",
+              "code": "4.4",
+              "title": "Correlation and fitted regression",
+              "scope": "common"
+            },
+            {
+              "id": "4-5",
+              "code": "4.5",
+              "title": "Basic probability models",
+              "scope": "common"
+            },
+            {
+              "id": "4-6",
+              "code": "4.6",
+              "title": "Events, independence and probability diagrams",
+              "scope": "common"
+            },
+            {
+              "id": "4-7",
+              "code": "4.7",
+              "title": "Discrete random variables and expected values",
+              "scope": "common"
+            },
+            {
+              "id": "4-8",
+              "code": "4.8",
+              "title": "Binomial probability models",
+              "scope": "common"
+            },
+            {
+              "id": "4-9",
+              "code": "4.9",
+              "title": "Normal probability models",
+              "scope": "common"
+            },
+            {
+              "id": "4-10",
+              "code": "4.10",
+              "title": "Reverse regression line",
+              "scope": "common"
+            },
+            {
+              "id": "4-11",
+              "code": "4.11",
+              "title": "Conditional probability and independence formulas",
+              "scope": "common"
+            },
+            {
+              "id": "4-12",
+              "code": "4.12",
+              "title": "Standard normal transformations",
+              "scope": "common"
+            },
+            {
+              "id": "4-13",
+              "code": "4.13",
+              "title": "Bayesian probability calculations",
+              "scope": "hl-only"
+            },
+            {
+              "id": "4-14",
+              "code": "4.14",
+              "title": "Continuous random variables and density functions",
+              "scope": "hl-only"
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "title": "Calculus",
+          "topics": [
+            {
+              "id": "5-1",
+              "code": "5.1",
+              "title": "Limits and derivatives",
+              "scope": "common"
+            },
+            {
+              "id": "5-2",
+              "code": "5.2",
+              "title": "Monotonic functions",
+              "scope": "common"
+            },
+            {
+              "id": "5-3",
+              "code": "5.3",
+              "title": "Differentiating power functions",
+              "scope": "common"
+            },
+            {
+              "id": "5-4",
+              "code": "5.4",
+              "title": "Tangent and normal lines",
+              "scope": "common"
+            },
+            {
+              "id": "5-5",
+              "code": "5.5",
+              "title": "Definite integration",
+              "scope": "common"
+            },
+            {
+              "id": "5-6",
+              "code": "5.6",
+              "title": "Product, quotient and chain differentiation",
+              "scope": "common"
+            },
+            {
+              "id": "5-7",
+              "code": "5.7",
+              "title": "Second derivatives and concavity",
+              "scope": "common"
+            },
+            {
+              "id": "5-8",
+              "code": "5.8",
+              "title": "Stationary points, inflection and optimization",
+              "scope": "common"
+            },
+            {
+              "id": "5-9",
+              "code": "5.9",
+              "title": "Motion, velocity and acceleration",
+              "scope": "common"
+            },
+            {
+              "id": "5-10",
+              "code": "5.10",
+              "title": "Antiderivatives and simple substitution",
+              "scope": "common"
+            },
+            {
+              "id": "5-11",
+              "code": "5.11",
+              "title": "Areas via definite integrals",
+              "scope": "common"
+            },
+            {
+              "id": "5-12",
+              "code": "5.12",
+              "title": "Continuity, differentiability and higher derivatives",
+              "scope": "hl-only"
+            },
+            {
+              "id": "5-13",
+              "code": "5.13",
+              "title": "Advanced limits and L'Hôpital's rule",
+              "scope": "hl-only"
+            },
+            {
+              "id": "5-14",
+              "code": "5.14",
+              "title": "Implicit differentiation",
+              "scope": "hl-only"
+            },
+            {
+              "id": "5-15",
+              "code": "5.15",
+              "title": "Further derivative and antiderivative techniques",
+              "scope": "hl-only"
+            },
+            {
+              "id": "5-16",
+              "code": "5.16",
+              "title": "Integration by substitution and parts",
+              "scope": "hl-only"
+            },
+            {
+              "id": "5-17",
+              "code": "5.17",
+              "title": "Volumes of solids of revolution",
+              "scope": "hl-only"
+            },
+            {
+              "id": "5-18",
+              "code": "5.18",
+              "title": "First-order differential equations",
+              "scope": "hl-only"
+            },
+            {
+              "id": "5-19",
+              "code": "5.19",
+              "title": "Maclaurin expansions",
+              "scope": "hl-only"
+            }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "toolkit",
+          "title": "Mathematical toolkit and exploration",
+          "topics": [
+            {
+              "id": "proof",
+              "code": "proof",
+              "title": "Reasoning and mathematical communication",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "model",
+              "code": "model",
+              "title": "Mathematical modeling and interpretation",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "technology",
+              "code": "technology",
+              "title": "Graphing calculator and technology",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "ia",
+              "code": "ia",
+              "title": "Individual mathematical exploration",
+              "scope": "coursework"
+            }
+          ]
+        }
+      ],
+      "assessment": [
+        {
+          "id": "p1",
+          "label": "Paper 1",
+          "weight": 30,
+          "minutes": 120,
+          "mode": "external",
+          "focus": "No calculator"
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2",
+          "weight": 30,
+          "minutes": 120,
+          "mode": "external",
+          "focus": "Calculator required"
+        },
+        {
+          "id": "p3",
+          "label": "Paper 3",
+          "weight": 20,
+          "minutes": 60,
+          "mode": "external",
+          "focus": "Extended problem-solving, calculator required"
+        },
+        {
+          "id": "ia",
+          "label": "Mathematical exploration",
+          "weight": 20,
+          "mode": "internal"
+        }
+      ],
+      "teachingHours": 240,
+      "id": "math",
+      "examYear": 2028,
+      "lastReviewed": "2026-12-28"
+    },
+    "eng": {
+      "title": "English A: Language and Literature",
+      "level": "SL",
+      "firstAssessment": 2021,
+      "coverage": "official-areas-plus-study-groups",
+      "sources": [
+        {
+          "label": "IB Language A Language and Literature guide",
+          "url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/language-a-language-literature-guide.pdf"
+        }
+      ],
+      "units": [
+        {
+          "id": "readers-writers-texts",
+          "title": "Readers, writers and texts",
+          "topics": [
+            {
+              "id": "rwt-1",
+              "code": "rwt-1",
+              "title": "Interpreting purpose, audience and context",
+              "scope": "school-selected"
+            },
+            {
+              "id": "rwt-2",
+              "code": "rwt-2",
+              "title": "Identifying authorial choices and effects",
+              "scope": "school-selected"
+            },
+            {
+              "id": "rwt-3",
+              "code": "rwt-3",
+              "title": "Close reading of literary and non-literary texts",
+              "scope": "school-selected"
+            }
+          ]
+        },
+        {
+          "id": "time-space",
+          "title": "Time and space",
+          "topics": [
+            {
+              "id": "ts-1",
+              "code": "ts-1",
+              "title": "Historical and cultural context",
+              "scope": "school-selected"
+            },
+            {
+              "id": "ts-2",
+              "code": "ts-2",
+              "title": "Language, identity and perspective",
+              "scope": "school-selected"
+            },
+            {
+              "id": "ts-3",
+              "code": "ts-3",
+              "title": "Reception of texts across contexts",
+              "scope": "school-selected"
+            }
+          ]
+        },
+        {
+          "id": "intertextuality",
+          "title": "Intertextuality: connecting texts",
+          "topics": [
+            {
+              "id": "it-1",
+              "code": "it-1",
+              "title": "Comparing literary works",
+              "scope": "school-selected"
+            },
+            {
+              "id": "it-2",
+              "code": "it-2",
+              "title": "Genre, conventions and allusions",
+              "scope": "school-selected"
+            },
+            {
+              "id": "it-3",
+              "code": "it-3",
+              "title": "Comparative argument and thematic connections",
+              "scope": "school-selected"
+            }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "assessment-skills",
+          "title": "Exam and oral preparation",
+          "topics": [
+            {
+              "id": "p1",
+              "code": "p1",
+              "title": "Analyze unfamiliar non-literary text under timed conditions",
+              "scope": "practice-group"
+            },
+            {
+              "id": "p2",
+              "code": "p2",
+              "title": "Compare two studied literary works under timed conditions",
+              "scope": "practice-group"
+            },
+            {
+              "id": "io",
+              "code": "io",
+              "title": "Connect global issue to literary and non-literary works",
+              "scope": "coursework"
+            },
+            {
+              "id": "writing",
+              "code": "writing",
+              "title": "Claim, textual evidence, analysis and revision",
+              "scope": "practice-group"
+            }
+          ]
+        }
+      ],
+      "assessment": [
+        {
+          "id": "p1",
+          "label": "Guided textual analysis",
+          "weight": 35,
+          "minutes": 75,
+          "mode": "external"
+        },
+        {
+          "id": "p2",
+          "label": "Comparative literary essay",
+          "weight": 35,
+          "minutes": 105,
+          "mode": "external"
+        },
+        {
+          "id": "io",
+          "label": "Individual oral",
+          "weight": 30,
+          "minutes": 15,
+          "mode": "internal"
+        }
+      ],
+      "teachingHours": 150,
+      "schoolConfiguration": {
+        "required": [
+          "prescribed literary works selected by school",
+          "non-literary bodies of work",
+          "oral preparation schedule"
+        ],
+        "values": null
+      },
+      "id": "eng",
+      "examYear": 2028,
+      "lastReviewed": "2026-12-28"
+    },
+    "jpn": {
+      "title": "Japanese",
+      "level": "SL",
+      "firstAssessment": null,
+      "coverage": "course-variant-unconfirmed",
+      "selectedVariant": null,
+      "notes": [
+        "Japanese SL alone is not sufficient to identify the precise IB syllabus. Confirm the exact course from school before assigning materials, objectives, paper structure or calculating completion.",
+        "The following alternatives are separate, not a combined syllabus. Language-specific details and school-selected texts are pending."
+      ],
+      "sources": [
+        {
+          "label": "IB Diploma curriculum",
+          "url": "https://www.ibo.org/programmes/diploma-programme/curriculum"
+        }
+      ],
+      "units": [],
+      "skills": [],
+      "assessment": [],
+      "variants": {
+        "language-b": {
+          "title": "Japanese B SL",
+          "firstAssessment": 2020,
+          "coverage": "official-themes-plus-practice-groups",
+          "sources": [
+            {
+              "label": "IB Language B guide",
+              "url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/language-b-guide.pdf"
+            },
+            {
+              "label": "IB Language B overview",
+              "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/language-b/"
+            }
+          ],
+          "units": [
+            {
+              "id": "identities",
+              "title": "Identities",
+              "topics": [
+                {
+                  "id": "id-1",
+                  "code": "id-1",
+                  "title": "Personal identity, relationships and lifestyle",
+                  "scope": "practice-group"
+                }
+              ]
+            },
+            {
+              "id": "experiences",
+              "title": "Experiences",
+              "topics": [
+                {
+                  "id": "ex-1",
+                  "code": "ex-1",
+                  "title": "Everyday experiences, travel and traditions",
+                  "scope": "practice-group"
+                }
+              ]
+            },
+            {
+              "id": "human-ingenuity",
+              "title": "Human ingenuity",
+              "topics": [
+                {
+                  "id": "hi-1",
+                  "code": "hi-1",
+                  "title": "Media, technology and innovation",
+                  "scope": "practice-group"
+                }
+              ]
+            },
+            {
+              "id": "social-organization",
+              "title": "Social organization",
+              "topics": [
+                {
+                  "id": "so-1",
+                  "code": "so-1",
+                  "title": "School, community, work and social structures",
+                  "scope": "practice-group"
+                }
+              ]
+            },
+            {
+              "id": "sharing-planet",
+              "title": "Sharing the planet",
+              "topics": [
+                {
+                  "id": "sp-1",
+                  "code": "sp-1",
+                  "title": "Environment, global issues and intercultural understanding",
+                  "scope": "practice-group"
+                }
+              ]
+            }
+          ],
+          "skills": [
+            {
+              "id": "practice",
+              "title": "Communication skills",
+              "topics": [
+                {
+                  "id": "writing",
+                  "code": "writing",
+                  "title": "Written composition and text-type conventions",
+                  "scope": "practice-group"
+                },
+                {
+                  "id": "reading",
+                  "code": "reading",
+                  "title": "Reading and text interpretation",
+                  "scope": "practice-group"
+                },
+                {
+                  "id": "listening",
+                  "code": "listening",
+                  "title": "Listening comprehension",
+                  "scope": "practice-group"
+                },
+                {
+                  "id": "speaking",
+                  "code": "speaking",
+                  "title": "Speaking and interaction",
+                  "scope": "practice-group"
+                },
+                {
+                  "id": "language",
+                  "code": "language",
+                  "title": "Vocabulary, grammar and character literacy",
+                  "scope": "practice-group"
+                }
+              ]
+            }
+          ],
+          "assessment": [
+            {
+              "id": "p1",
+              "label": "Written production",
+              "weight": 25,
+              "minutes": 75,
+              "mode": "external"
+            },
+            {
+              "id": "p2",
+              "label": "Listening and reading",
+              "weight": 50,
+              "minutes": 105,
+              "mode": "external"
+            },
+            {
+              "id": "io",
+              "label": "Individual oral",
+              "weight": 25,
+              "mode": "internal"
+            }
+          ]
+        },
+        "ab-initio": {
+          "title": "Japanese ab initio SL",
+          "firstAssessment": 2020,
+          "coverage": "official-themes-only; prescribed 20 topics pending verification",
+          "sources": [
+            {
+              "label": "IB Language ab initio overview",
+              "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/language-ab-initio/"
+            }
+          ],
+          "units": [
+            {
+              "id": "identities",
+              "title": "Identities",
+              "topics": []
+            },
+            {
+              "id": "experiences",
+              "title": "Experiences",
+              "topics": []
+            },
+            {
+              "id": "human-ingenuity",
+              "title": "Human ingenuity",
+              "topics": []
+            },
+            {
+              "id": "social-organization",
+              "title": "Social organization",
+              "topics": []
+            },
+            {
+              "id": "sharing-planet",
+              "title": "Sharing the planet",
+              "topics": []
+            }
+          ],
+          "skills": [
+            {
+              "id": "practice",
+              "title": "Communication skills",
+              "topics": [
+                {
+                  "id": "writing",
+                  "code": "writing",
+                  "title": "Written composition and text-type conventions",
+                  "scope": "practice-group"
+                },
+                {
+                  "id": "reading",
+                  "code": "reading",
+                  "title": "Reading and text interpretation",
+                  "scope": "practice-group"
+                },
+                {
+                  "id": "listening",
+                  "code": "listening",
+                  "title": "Listening comprehension",
+                  "scope": "practice-group"
+                },
+                {
+                  "id": "speaking",
+                  "code": "speaking",
+                  "title": "Speaking and interaction",
+                  "scope": "practice-group"
+                },
+                {
+                  "id": "language",
+                  "code": "language",
+                  "title": "Vocabulary, grammar and character literacy",
+                  "scope": "practice-group"
+                }
+              ]
+            }
+          ],
+          "assessment": [
+            {
+              "id": "p1",
+              "label": "Writing",
+              "weight": 25,
+              "mode": "external"
+            },
+            {
+              "id": "p2",
+              "label": "Listening and reading",
+              "weight": 50,
+              "mode": "external"
+            },
+            {
+              "id": "io",
+              "label": "Individual oral",
+              "weight": 25,
+              "mode": "internal"
+            }
+          ]
+        },
+        "language-a-langlit": {
+          "title": "Japanese A: Language and Literature SL",
+          "firstAssessment": 2021,
+          "coverage": "official-areas-plus-study-groups",
+          "sources": [
+            {
+              "label": "IB Language A Language and Literature guide",
+              "url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/language-a-language-literature-guide.pdf"
+            }
+          ],
+          "units": [
+            {
+              "id": "readers-writers-texts",
+              "title": "Readers, writers and texts",
+              "topics": [
+                {
+                  "id": "rwt-1",
+                  "code": "rwt-1",
+                  "title": "Interpreting purpose, audience and context",
+                  "scope": "school-selected"
+                },
+                {
+                  "id": "rwt-2",
+                  "code": "rwt-2",
+                  "title": "Identifying authorial choices and effects",
+                  "scope": "school-selected"
+                },
+                {
+                  "id": "rwt-3",
+                  "code": "rwt-3",
+                  "title": "Close reading of literary and non-literary texts",
+                  "scope": "school-selected"
+                }
+              ]
+            },
+            {
+              "id": "time-space",
+              "title": "Time and space",
+              "topics": [
+                {
+                  "id": "ts-1",
+                  "code": "ts-1",
+                  "title": "Historical and cultural context",
+                  "scope": "school-selected"
+                },
+                {
+                  "id": "ts-2",
+                  "code": "ts-2",
+                  "title": "Language, identity and perspective",
+                  "scope": "school-selected"
+                },
+                {
+                  "id": "ts-3",
+                  "code": "ts-3",
+                  "title": "Reception of texts across contexts",
+                  "scope": "school-selected"
+                }
+              ]
+            },
+            {
+              "id": "intertextuality",
+              "title": "Intertextuality: connecting texts",
+              "topics": [
+                {
+                  "id": "it-1",
+                  "code": "it-1",
+                  "title": "Comparing literary works",
+                  "scope": "school-selected"
+                },
+                {
+                  "id": "it-2",
+                  "code": "it-2",
+                  "title": "Genre, conventions and allusions",
+                  "scope": "school-selected"
+                },
+                {
+                  "id": "it-3",
+                  "code": "it-3",
+                  "title": "Comparative argument and thematic connections",
+                  "scope": "school-selected"
+                }
+              ]
+            }
+          ],
+          "assessment": [
+            {
+              "id": "p1",
+              "label": "Guided textual analysis",
+              "weight": 35,
+              "minutes": 75,
+              "mode": "external"
+            },
+            {
+              "id": "p2",
+              "label": "Comparative literary essay",
+              "weight": 35,
+              "minutes": 105,
+              "mode": "external"
+            },
+            {
+              "id": "io",
+              "label": "Individual oral",
+              "weight": 30,
+              "minutes": 15,
+              "mode": "internal"
+            }
+          ],
+          "schoolConfiguration": {
+            "required": [
+              "Japanese literary works",
+              "non-literary bodies of work"
+            ],
+            "values": null
+          }
+        },
+        "language-a-lit": {
+          "title": "Japanese A: Literature SL",
+          "firstAssessment": 2021,
+          "coverage": "official-areas-only",
+          "sources": [
+            {
+              "label": "IB Language A Literature guide",
+              "url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/language-a-literature-guide.pdf"
+            }
+          ],
+          "units": [
+            {
+              "id": "readers-writers-texts",
+              "title": "Readers, writers and texts",
+              "topics": []
+            },
+            {
+              "id": "time-space",
+              "title": "Time and space",
+              "topics": []
+            },
+            {
+              "id": "intertextuality",
+              "title": "Intertextuality: connecting texts",
+              "topics": []
+            }
+          ],
+          "assessment": [
+            {
+              "id": "p1",
+              "label": "Guided literary analysis",
+              "weight": 35,
+              "minutes": 75,
+              "mode": "external"
+            },
+            {
+              "id": "p2",
+              "label": "Comparative literary essay",
+              "weight": 35,
+              "minutes": 105,
+              "mode": "external"
+            },
+            {
+              "id": "io",
+              "label": "Individual oral",
+              "weight": 30,
+              "minutes": 15,
+              "mode": "internal"
+            }
+          ],
+          "schoolConfiguration": {
+            "required": [
+              "Japanese literary works",
+              "literary works in translation"
+            ],
+            "values": null
+          }
+        }
+      },
+      "id": "jpn",
+      "examYear": 2028,
+      "lastReviewed": "2026-12-28"
+    },
+    "bus": {
+      "title": "Business Management",
+      "level": "SL",
+      "firstAssessment": 2024,
+      "coverage": "full-topic-index",
+      "sources": [
+        {
+          "label": "IB Business Management SL subject brief, first assessment 2024",
+          "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/business-management-sl-subject-brief-en.pdf"
+        }
+      ],
+      "units": [
+        {
+          "id": "1",
+          "title": "Business foundations",
+          "topics": [
+            {
+              "id": "1-1",
+              "code": "1.1",
+              "title": "Business purpose and activities",
+              "scope": "common"
+            },
+            {
+              "id": "1-2",
+              "code": "1.2",
+              "title": "Organizational and legal business types",
+              "scope": "common"
+            },
+            {
+              "id": "1-3",
+              "code": "1.3",
+              "title": "Business goals",
+              "scope": "common"
+            },
+            {
+              "id": "1-4",
+              "code": "1.4",
+              "title": "Stakeholder groups and competing interests",
+              "scope": "common"
+            },
+            {
+              "id": "1-5",
+              "code": "1.5",
+              "title": "Expansion and business development",
+              "scope": "common"
+            },
+            {
+              "id": "1-6",
+              "code": "1.6",
+              "title": "Multinational businesses",
+              "scope": "common"
+            }
+          ]
+        },
+        {
+          "id": "2",
+          "title": "Managing people",
+          "topics": [
+            {
+              "id": "2-1",
+              "code": "2.1",
+              "title": "Human resource functions",
+              "scope": "common"
+            },
+            {
+              "id": "2-2",
+              "code": "2.2",
+              "title": "Organizational design",
+              "scope": "common"
+            },
+            {
+              "id": "2-3",
+              "code": "2.3",
+              "title": "Leading and managing teams",
+              "scope": "common"
+            },
+            {
+              "id": "2-4",
+              "code": "2.4",
+              "title": "Employee motivation",
+              "scope": "common"
+            },
+            {
+              "id": "2-6",
+              "code": "2.6",
+              "title": "Communication within organizations",
+              "scope": "common"
+            }
+          ]
+        },
+        {
+          "id": "3",
+          "title": "Finance and accounting",
+          "topics": [
+            {
+              "id": "3-1",
+              "code": "3.1",
+              "title": "Financial foundations",
+              "scope": "common"
+            },
+            {
+              "id": "3-2",
+              "code": "3.2",
+              "title": "Funding sources",
+              "scope": "common"
+            },
+            {
+              "id": "3-3",
+              "code": "3.3",
+              "title": "Revenue, cost and profit",
+              "scope": "common"
+            },
+            {
+              "id": "3-4",
+              "code": "3.4",
+              "title": "Financial statements",
+              "scope": "common"
+            },
+            {
+              "id": "3-5",
+              "code": "3.5",
+              "title": "Profitability and liquidity ratios",
+              "scope": "common"
+            },
+            {
+              "id": "3-7",
+              "code": "3.7",
+              "title": "Cash-flow management",
+              "scope": "common"
+            },
+            {
+              "id": "3-8",
+              "code": "3.8",
+              "title": "Evaluating investment proposals",
+              "scope": "common"
+            }
+          ]
+        },
+        {
+          "id": "4",
+          "title": "Marketing",
+          "topics": [
+            {
+              "id": "4-1",
+              "code": "4.1",
+              "title": "Marketing fundamentals",
+              "scope": "common"
+            },
+            {
+              "id": "4-2",
+              "code": "4.2",
+              "title": "Market strategy and planning",
+              "scope": "common"
+            },
+            {
+              "id": "4-4",
+              "code": "4.4",
+              "title": "Market research methods",
+              "scope": "common"
+            },
+            {
+              "id": "4-5",
+              "code": "4.5",
+              "title": "Marketing mix and seven Ps",
+              "scope": "common"
+            }
+          ]
+        },
+        {
+          "id": "5",
+          "title": "Operations",
+          "topics": [
+            {
+              "id": "5-1",
+              "code": "5.1",
+              "title": "Operations fundamentals",
+              "scope": "common"
+            },
+            {
+              "id": "5-2",
+              "code": "5.2",
+              "title": "Methods of production",
+              "scope": "common"
+            },
+            {
+              "id": "5-4",
+              "code": "5.4",
+              "title": "Business location decisions",
+              "scope": "common"
+            },
+            {
+              "id": "5-5",
+              "code": "5.5",
+              "title": "Break-even calculations",
+              "scope": "common"
+            }
+          ]
+        }
+      ],
+      "skills": [
+        {
+          "id": "toolkit",
+          "title": "Business management toolkit and case-study skills",
+          "topics": [
+            {
+              "id": "toolkit",
+              "code": "toolkit",
+              "title": "Select and apply business decision-making frameworks",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "quant",
+              "code": "quant",
+              "title": "Quantitative analysis, tables and calculations",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "case",
+              "code": "case",
+              "title": "Contextual application to case studies",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "evaluation",
+              "code": "evaluation",
+              "title": "Evaluate options with supported recommendations",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "concepts",
+              "code": "concepts",
+              "title": "Change, creativity, ethics and sustainability",
+              "scope": "cross-topic"
+            },
+            {
+              "id": "ia",
+              "code": "ia",
+              "title": "Business research project",
+              "scope": "coursework"
+            }
+          ]
+        }
+      ],
+      "assessment": [
+        {
+          "id": "p1",
+          "label": "Paper 1",
+          "weight": 35,
+          "minutes": 90,
+          "mode": "external",
+          "focus": "Pre-released context and unseen case study"
+        },
+        {
+          "id": "p2",
+          "label": "Paper 2",
+          "weight": 35,
+          "minutes": 90,
+          "mode": "external",
+          "focus": "Unseen stimulus with quantitative focus"
+        },
+        {
+          "id": "ia",
+          "label": "Business research project",
+          "weight": 30,
+          "mode": "internal"
+        }
+      ],
+      "teachingHours": 150,
+      "id": "bus",
+      "examYear": 2028,
+      "lastReviewed": "2026-12-28"
+    }
+  },
+  "core": {
+    "tok": {
+      "title": "Theory of Knowledge",
+      "firstAssessment": 2022,
+      "sources": [
+        {
+          "label": "IB TOK overview",
+          "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/theory-of-knowledge"
+        },
+        {
+          "label": "IB TOK brief 2022",
+          "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/core-tok-2022-en.pdf"
+        }
+      ],
+      "units": [
+        {
+          "id": "core-theme",
+          "title": "Knowledge and the knower",
+          "topics": [
+            {
+              "id": "knower",
+              "code": "knower",
+              "title": "Knowledge claims, evidence, perspectives and justification",
+              "scope": "common"
+            }
+          ]
+        },
+        {
+          "id": "optional",
+          "title": "Optional themes (school selects two)",
+          "topics": [
+            {
+              "id": "opt-1",
+              "code": "opt-1",
+              "title": "Knowledge and technology",
+              "scope": "school-selected"
+            },
+            {
+              "id": "opt-2",
+              "code": "opt-2",
+              "title": "Knowledge and language",
+              "scope": "school-selected"
+            },
+            {
+              "id": "opt-3",
+              "code": "opt-3",
+              "title": "Knowledge and politics",
+              "scope": "school-selected"
+            },
+            {
+              "id": "opt-4",
+              "code": "opt-4",
+              "title": "Knowledge and religion",
+              "scope": "school-selected"
+            },
+            {
+              "id": "opt-5",
+              "code": "opt-5",
+              "title": "Knowledge and indigenous societies",
+              "scope": "school-selected"
+            }
+          ]
+        },
+        {
+          "id": "aok",
+          "title": "Areas of knowledge",
+          "topics": [
+            {
+              "id": "aok-1",
+              "code": "aok-1",
+              "title": "History",
+              "scope": "common"
+            },
+            {
+              "id": "aok-2",
+              "code": "aok-2",
+              "title": "Human sciences",
+              "scope": "common"
+            },
+            {
+              "id": "aok-3",
+              "code": "aok-3",
+              "title": "Natural sciences",
+              "scope": "common"
+            },
+            {
+              "id": "aok-4",
+              "code": "aok-4",
+              "title": "Mathematics",
+              "scope": "common"
+            },
+            {
+              "id": "aok-5",
+              "code": "aok-5",
+              "title": "Arts",
+              "scope": "common"
+            }
+          ]
+        }
+      ],
+      "assessment": [
+        {
+          "id": "exhibition",
+          "label": "TOK exhibition",
+          "weight": 33,
+          "mode": "internal"
+        },
+        {
+          "id": "essay",
+          "label": "TOK essay",
+          "weight": 67,
+          "wordLimit": 1600,
+          "mode": "external"
+        }
+      ],
+      "schoolConfiguration": {
+        "required": [
+          "two optional themes",
+          "current approved exhibition prompt",
+          "session-specific prescribed essay titles"
+        ],
+        "values": null
+      },
+      "id": "tok",
+      "examYear": 2028,
+      "lastReviewed": "2026-12-28"
+    },
+    "ee": {
+      "title": "Extended Essay",
+      "firstAssessment": 2027,
+      "sources": [
+        {
+          "label": "IB Extended Essay guide, first assessment 2027",
+          "url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/extended-essay-first-assessment-2027-guide-sbs.pdf"
+        },
+        {
+          "label": "IB core",
+          "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core"
+        }
+      ],
+      "units": [
+        {
+          "id": "research",
+          "title": "Independent research milestones",
+          "topics": [
+            {
+              "id": "ee-1",
+              "code": "ee-1",
+              "title": "Select subject-focused or interdisciplinary pathway",
+              "scope": "coursework"
+            },
+            {
+              "id": "ee-2",
+              "code": "ee-2",
+              "title": "Agree research question with supervisor",
+              "scope": "coursework"
+            },
+            {
+              "id": "ee-3",
+              "code": "ee-3",
+              "title": "Plan research and methodology",
+              "scope": "coursework"
+            },
+            {
+              "id": "ee-4",
+              "code": "ee-4",
+              "title": "Gather and evaluate sources or data",
+              "scope": "coursework"
+            },
+            {
+              "id": "ee-5",
+              "code": "ee-5",
+              "title": "Develop argument and analysis",
+              "scope": "coursework"
+            },
+            {
+              "id": "ee-6",
+              "code": "ee-6",
+              "title": "Write and revise essay",
+              "scope": "coursework"
+            },
+            {
+              "id": "ee-7",
+              "code": "ee-7",
+              "title": "Reflect on process and submit required forms",
+              "scope": "coursework"
+            }
+          ]
+        }
+      ],
+      "assessment": [
+        {
+          "id": "essay",
+          "label": "Extended Essay",
+          "wordLimit": 4000,
+          "mode": "external",
+          "gradeScale": "A–E"
+        }
+      ],
+      "schoolConfiguration": {
+        "required": [
+          "chosen EE subject(s)",
+          "research question",
+          "supervisor",
+          "school submission schedule"
+        ],
+        "values": null
+      },
+      "id": "ee",
+      "examYear": 2028,
+      "lastReviewed": "2026-12-28"
+    },
+    "cas": {
+      "title": "Creativity, Activity, Service",
+      "sources": [
+        {
+          "label": "IB CAS project",
+          "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/dp-core/creativity-activity-service/cas---creativity-activity-service/"
+        },
+        {
+          "label": "IB passing criteria",
+          "url": "https://www.ibo.org/about-the-ib/what-it-means-to-be-an-ib-student/recognizing-student-achievement/about-assessment/dp-passing-criteria/"
+        }
+      ],
+      "units": [
+        {
+          "id": "strands",
+          "title": "CAS strands",
+          "topics": [
+            {
+              "id": "creativity",
+              "code": "creativity",
+              "title": "Creative experiences",
+              "scope": "coursework"
+            },
+            {
+              "id": "activity",
+              "code": "activity",
+              "title": "Physical activity",
+              "scope": "coursework"
+            },
+            {
+              "id": "service",
+              "code": "service",
+              "title": "Service benefiting a community",
+              "scope": "coursework"
+            },
+            {
+              "id": "project",
+              "code": "project",
+              "title": "Collaborative CAS project",
+              "scope": "coursework"
+            }
+          ]
+        },
+        {
+          "id": "outcomes",
+          "title": "CAS learning outcomes",
+          "topics": [
+            {
+              "id": "outcome-1",
+              "code": "outcome-1",
+              "title": "Recognize strengths and areas for growth",
+              "scope": "coursework"
+            },
+            {
+              "id": "outcome-2",
+              "code": "outcome-2",
+              "title": "Take on challenges and develop skills",
+              "scope": "coursework"
+            },
+            {
+              "id": "outcome-3",
+              "code": "outcome-3",
+              "title": "Initiate and plan experiences",
+              "scope": "coursework"
+            },
+            {
+              "id": "outcome-4",
+              "code": "outcome-4",
+              "title": "Demonstrate commitment and perseverance",
+              "scope": "coursework"
+            },
+            {
+              "id": "outcome-5",
+              "code": "outcome-5",
+              "title": "Collaborate and recognize benefits of teamwork",
+              "scope": "coursework"
+            },
+            {
+              "id": "outcome-6",
+              "code": "outcome-6",
+              "title": "Engage with issues of global importance",
+              "scope": "coursework"
+            },
+            {
+              "id": "outcome-7",
+              "code": "outcome-7",
+              "title": "Consider ethics of choices and actions",
+              "scope": "coursework"
+            }
+          ]
+        }
+      ],
+      "assessment": [
+        {
+          "id": "completion",
+          "label": "School verification of CAS completion",
+          "mode": "school-completion",
+          "gradeScale": "complete/incomplete",
+          "points": 0
+        }
+      ],
+      "schoolConfiguration": {
+        "required": [
+          "school CAS requirements and timeline",
+          "CAS evidence and reflection process"
+        ],
+        "values": null
+      },
+      "id": "cas",
+      "examYear": 2028,
+      "lastReviewed": "2026-12-28"
+    }
+  },
+  "corePoints": {
+    "maximum": 3,
+    "components": [
+      "tok",
+      "ee"
+    ],
+    "cas": "Mandatory completion; no points"
+  },
+  "materials": {
+    "status": "not-collected",
+    "next": "Map authorized learning resource links and original practice materials to stable subject/topic IDs in separate catalog."
+  }
+}
