@@ -29,6 +29,36 @@ const TrackerDB=(()=>{
   });queue=job;return job}
   async function history(){if(!ready)throw Error('Connect before reading history.');await queue.catch(()=>{});const entries=await api('/commits?path='+encodeURIComponent(PATH)+'&sha='+encodeURIComponent(branch)+'&per_page=30');return entries.map(c=>({revision:c.sha,createdAt:c.commit.committer.date,reason:c.commit.message}))}
   async function recover(ref){if(!ready||!/^([0-9a-f]{40})$/.test(ref))throw Error('Invalid recovery reference.');return decode(await api(filePath(ref)))}
-  function disconnect(){generation++;ready=false;token="";branch="";sha=null;current=null;queue=Promise.resolve()}
-  return {connect,initialize,save,history,recover,disconnect,repo:REPO};
+  // Separate school snapshot: never modifies tracker.json.
+  const SCHOOL_PATH='school.json';
+  let schoolSHA=null,schoolReadOK=false,schoolCurrent=null,schoolQueue=Promise.resolve();
+  function decodeSchool(file){if(file?.type!=='file'||file.encoding!=='base64'||!file.sha||typeof file.content!=='string')throw Error('Invalid school data file.');return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0))))}
+  async function schoolRead(){
+    if(!ready)throw Error('Connect to GitHub first.');
+    await schoolQueue.catch(()=>{});await verifyPrivate();
+    let f;try{f=await api('/contents/'+SCHOOL_PATH+'?ref='+encodeURIComponent(branch))}catch(e){
+      if(e.status!==404)throw e;
+      const root=await api('/contents?ref='+encodeURIComponent(branch));
+      if(!Array.isArray(root)||root.some(x=>x.name===SCHOOL_PATH))throw Error('School data could not be read.');
+      schoolSHA=null;schoolCurrent=null;schoolReadOK=true;return null;
+    }
+    const snapshot=decodeSchool(f);
+    if(snapshot?.format!=='ibstudy-school-v1'||!Array.isArray(snapshot.snapshots))throw Error('Unknown school data format. Nothing overwritten.');
+    schoolSHA=f.sha;schoolCurrent=clone(snapshot);schoolReadOK=true;return clone(snapshot);
+  }
+  function schoolAppend(snapshot){
+    const g=generation,job=schoolQueue.catch(()=>{}).then(async()=>{
+      if(!ready||g!==generation||!schoolReadOK)throw Error('Refresh school data first.');
+      if(!snapshot||typeof snapshot.id!=='string')throw Error('Invalid school snapshot.');
+      if(schoolCurrent?.snapshots.some(x=>x.id===snapshot.id))return clone(schoolCurrent);
+      const next={format:'ibstudy-school-v1',snapshots:[...(schoolCurrent?.snapshots||[]),clone(snapshot)]};
+      await verifyPrivate();
+      const body={message:'Add school academic snapshot',content:encode(next),branch,...(schoolSHA?{sha:schoolSHA}:{})};
+      const result=await api('/contents/'+SCHOOL_PATH,{method:'PUT',body});
+      if(!result.content?.sha)throw Error('GitHub did not confirm the school save.');
+      schoolSHA=result.content.sha;schoolCurrent=clone(next);return clone(next);
+    });schoolQueue=job;return job;
+  }
+  function disconnect(){generation++;ready=false;token="";branch="";sha=null;current=null;queue=Promise.resolve();schoolSHA=null;schoolReadOK=false;schoolCurrent=null;schoolQueue=Promise.resolve()}
+  return {connect,initialize,save,history,recover,disconnect,schoolRead,schoolAppend,repo:REPO};
 })();
