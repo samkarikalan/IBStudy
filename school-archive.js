@@ -35,13 +35,31 @@ const SchoolArchive=(()=>{
   return {total,items};
  }
  function notices(s){
-  const rows=[],seen=new Set();const t=source(s);
-  for(const m of t.matchAll(/- row "([^"\n]+)"\s*:/g)){
-   const line=m[1].trim();
-   if(!/\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}|\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4}|[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4}/.test(line)||seen.has(line))continue;
-   seen.add(line);rows.push(line);
+  const rows=[],seen=new Set(),t=source(s),lines=t.split(/\r?\n/);
+  const dateRE=/^(?:\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}|\d{1,2}\s+[A-Za-z]{3,9}\s+\d{4}|[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4}|\d{4}-\d{2}-\d{2})$/;
+  function add(cells){
+   if(cells.length!==3)return;
+   const [sender,subject,date]=cells.map(x=>String(x||'').trim());
+   if(!sender||!subject||!dateRE.test(date))return;
+   const key=JSON.stringify([sender,subject,date]);if(seen.has(key))return;
+   seen.add(key);rows.push({sender,subject,date});
   }
-  return rows.filter(x=>!rows.some(y=>y!==x&&x.includes(y)));
+  for(const table of s?.tables||[]){
+   if(!Array.isArray(table))continue;
+   const header=table.findIndex(r=>Array.isArray(r)&&r.length===3&&r.map(x=>String(x).trim().toLowerCase()).join('|')==='from|subject|posted date');
+   if(header>=0)for(const row of table.slice(header+1))if(Array.isArray(row))add(row);
+  }
+  for(let i=0;i<lines.length;i++){
+   const row=lines[i].match(/^(\s*)- row(?:\s|:|$)/);if(!row)continue;
+   const depth=row[1].length,cells=[];
+   for(let j=i+1;j<lines.length;j++){
+    const line=lines[j],indent=line.match(/^\s*/)[0].length;if(line.trim()&&indent<=depth)break;
+    const m=line.match(/^\s*- cell "((?:[^"\\]|\\.)*)":?\s*$/);
+    if(m&&indent===depth+2){let value=m[1];try{value=JSON.parse('"'+value+'"')}catch(_){}cells.push(value);}
+   }
+   add(cells);
+  }
+  return rows;
  }
 
  function attendance(s){
@@ -138,18 +156,38 @@ function schoolUpdates(){return archiveRows(['announcements','ptm-feedback'])}
 function schoolServices(){return archiveRows(['fees-summary','bus-details'])}
 function schoolArchive(){const keys=[...new Set([...(archiveData()?.sections||[]).map(s=>s.key),...(archiveData()?.coverage?.unavailable||[]).map(s=>s.key)])];return archiveStateCard()+archiveRows(keys)}
 function schoolDetail(){
- const k=archiveSelected,s=SchoolArchive.section(archiveData(),k),st=SchoolArchive.status(archiveData(),k);
- if(k==='attendance')return schoolAttendance();
- let body='';
- if(k==='fees-summary'&&s){
+ const k=archiveSelected,s=SchoolArchive.section(archiveData(),k),st=SchoolArchive.status(archiveData(),k),diagnostic=archiveParent==='schoolArchive';
+ const raw=diagnostic&&s?'<div class="card">'+archiveRaw(s,false)+'</div>':'';
+ const stamp=s?'<p class="hint">Updated from saved school data: '+esc(archiveDate(s.observedAt))+'</p>':'';
+ const empty=(message)=>'<div class="card"><p>'+esc(message)+'</p>'+stamp+'</div>';
+ if(k==='attendance')return schoolAttendance()+raw;
+ if(!s)return empty(st.note);
+ if(st.label==='Needs review')return empty('School data could not be verified for this section.')+raw;
+ if(k==='announcements'){
+  const notices=SchoolArchive.notices(s);
+  return (notices.length?notices.map(n=>'<article class="card school-announcement"><p class="hint announcement-date">'+esc(n.date)+'</p><h3>'+esc(n.subject)+'</h3><p class="announcement-sender"><span class="muted">From</span> '+esc(n.sender)+'</p><p class="hint announcement-body-note">Full announcement text was not included in the saved data.</p></article>').join(''):empty('No announcements could be read from the saved school data.'))+'<div class="school-source-note">'+stamp+'</div>'+raw;
+ }
+ if(k==='fees-summary'){
   const f=SchoolArchive.fees(s),yen=x=>'¥'+Number(x.replace(/,/g,'')).toLocaleString('en-US');
-  if(f.total)body+='<p class="hint">Outstanding amount as captured</p><div class="big">'+esc(yen(f.total))+'</div>';
-  body+=f.items.map(i=>'<div class="subject"><div class="row"><strong>'+esc(i.name)+'</strong><strong>'+esc(yen(i.amount))+'</strong></div><p class="hint">Pay by '+esc(i.due)+'</p></div>').join('');
-  if(body)body+='<p class="hint">Archived amounts only. Check current balances with MyGIIS before payment.</p>';
- }else if(k==='announcements'&&s){body=SchoolArchive.notices(s).map(x=>'<div class="subject">'+esc(x)+'</div>').join('')}
- else if(k==='calendar'&&s){body=(s.lists?.[0]||[]).map(x=>'<div class="subject archive-text">'+esc(x)+'</div>').join('')}
- return '<div class="card"><h3>'+esc(SchoolArchive.labels[k]||k)+'</h3>'+archiveNotice(k)+body+archiveRaw(s,!body&&st.label==='Saved view')+'</div>';
+  return (f.total?'<div class="card"><p class="hint">Outstanding amount when saved</p><div class="big">'+esc(yen(f.total))+'</div></div>':'')+
+  f.items.map(i=>'<div class="card"><div class="row"><strong>'+esc(i.name)+'</strong><strong>'+esc(yen(i.amount))+'</strong></div><p class="hint">Pay by '+esc(i.due)+'</p></div>').join('')+
+  (f.total||f.items.length?'<div class="school-source-note"><p class="hint">Archived amounts only. Confirm the current balance with MyGIIS before payment.</p>'+stamp+'</div>':empty('No fee amounts were captured.'))+raw;
+ }
+ if(k==='calendar'){
+  const items=(s.lists?.[0]||[]).map(x=>String(x).trim().split(/\n+/).map(y=>y.trim()).filter(Boolean)).filter(x=>x.length>=2);
+  return (items.length?items.map(x=>'<div class="card"><p class="hint">'+esc(x[0])+'</p><h3>'+esc(x[1])+'</h3>'+x.slice(2).map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>').join('')+'<div class="school-source-note">'+stamp+'</div>':empty('No upcoming calendar events were captured.'))+raw;
+ }
+ if(k==='results')return archiveReportRows()+raw;
+ if(k==='home'){
+  const t=SchoolArchive.raw(s),reminder=t.match(/REMINDERS\s*\n([^\n]+)\s*\n+([^\n]+)/i),exams=SchoolArchive.schedule(archiveData()),resources=s.lists?.[1]||[];
+  return (reminder?'<div class="card"><h3>'+esc(reminder[1])+'</h3><p>'+esc(reminder[2])+'</p></div>':'')+
+   (exams.length?'<div class="card"><h3>Upcoming exams</h3>'+exams.map(x=>'<div class="subject"><strong>'+esc(x.subject)+'</strong><p class="hint">'+esc(dateLabel(x.date))+'</p></div>').join('')+'</div>':'')+
+   (resources.length?'<div class="card"><h3>School resources</h3>'+resources.map(x=>'<div class="subject">'+esc(x)+'</div>').join('')+'<p class="hint">Resource names only; files were not captured here.</p></div>':'')+'<div class="school-source-note">'+stamp+'</div>'+raw;
+ }
+ if(st.label==='No records shown')return empty('No '+(k==='academics'?'academic records':SchoolArchive.labels[k].toLowerCase())+' were displayed by the school when the data was saved.')+raw;
+ return empty('No structured school records are available to display for this section.')+raw;
 }
+
 function archiveReportRows(){
  const docs=archiveData()?.documents||[];
  return docs.length?'<div class="module-list">'+docs.map((d,i)=>{

@@ -243,3 +243,11 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
 .attendance-weekday{font-size:clamp(11px,3.3vw,15px);font-weight:650;color:var(--muted);padding:5px 0}
 .attendance-day{display:grid;place-items:center;min-width:0;aspect-ratio:1;background:var(--soft);border:1px solid var(--line);border-radius:9px;font-size:clamp(13px,4vw,18px);font-weight:550;font-variant-numeric:tabular-nums}
 .attendance-day.empty{background:transparent;border-color:transparent}
+
+/* v5.2 — readable announcement cards; raw archive only in the archive viewer. */
+.school-announcement h3{font-size:var(--type-card,1.15rem);line-height:1.4;overflow-wrap:anywhere;margin:4px 0 12px}
+.announcement-date{font-variant-numeric:tabular-nums;margin:0 0 8px}
+.announcement-sender{margin:10px 0;overflow-wrap:anywhere}
+.announcement-sender .muted{margin-right:6px}
+.announcement-body-note{border-top:1px solid var(--line);padding-top:12px;margin:12px 0 0}
+.school-source-note{padding:0 4px;margin:10px 0 16px}
