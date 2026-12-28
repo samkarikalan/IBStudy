@@ -182,3 +182,32 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
  #termForm .field:has(select[id^="g-"]){grid-template-columns:minmax(0,1fr) 104px}
  .uni-facts{grid-template-columns:1fr 1fr;gap:8px}
 }
+
+/* v4.3 — two accessible palettes; no changes to type, cards or navigation. */
+.appearance-card .field{margin-top:12px}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#0e191c;--surface:#17262a;--ink:#edf6f4;--muted:#b2c6c7;
+ --line:#34464a;--primary:#83dfbc;--accent:#2d5248;--good:#91dfba;
+ --soft:#203e36;--warn:#ffda8b;--warnbg:#3d301b;--notice-ink:#ffdc9b;
+ --header:#131f23;--header-muted:#b4c8c7;--on-header:#102821;
+ --card-icon:#223f35;--card-icon-ink:#98e4bd;
+ --blue-soft:#24394e;--blue-ink:#b2d3ff;--violet-soft:#342d49;--violet-ink:#d6c3ff;
+ --amber-soft:#44371f;--amber-ink:#ffdb92;--danger-soft:#482c32;--danger-ink:#ffb8be;
+ --danger-border:#775057;--press:#23363a;--focus:#a2e6ce;
+ --track:#34474a;--border-input:#53676a;--neutral-bg:#2a3a3e;--shadow:none;
+}
+:root[data-theme="dark"] .app-header{background:var(--header);color:var(--ink)}
+:root[data-theme="dark"] .brand-mark{color:var(--on-header)}
+:root[data-theme="dark"] .head-button{background:#24363a;color:var(--ink)}
+:root[data-theme="dark"] .menu-panel{background:var(--header)}
+:root[data-theme="dark"] .module-icon.direct{background:#244338;color:#a4e4c1}
+:root[data-theme="dark"] .module-icon.applied{background:var(--blue-soft);color:var(--blue-ink)}
+:root[data-theme="dark"] .module-icon.related{background:var(--violet-soft);color:var(--violet-ink)}
+:root[data-theme="dark"] .category-option.active{background:var(--soft);color:var(--primary);border-color:var(--primary)}
+:root[data-theme="dark"] .chevron{color:#b3c7c8}
+:root[data-theme="dark"] input::placeholder,:root[data-theme="dark"] textarea::placeholder{color:#a9babc;opacity:1}
+:root[data-theme="dark"] .button.secondary{background:var(--surface);color:var(--primary)}
+:root[data-theme="dark"] .button.danger{background:var(--surface);color:var(--danger-ink)}
+:root[data-theme="dark"] .hero{background:#163b3d;color:#fff}
+:root[data-theme="dark"] .hero .button{background:#d0f3e4;color:#102821;border-color:#d0f3e4}
