@@ -1,0 +1,521 @@
+{
+  "format": "ibstudy-materials-pilot-v1",
+  "version": "2026-12-29.1",
+  "reviewed": "2026-12-29",
+  "syllabusCatalogVersion": "2026-12-28.1",
+  "scope": {
+    "label": "IB DP1 January–March provisional revision",
+    "status": "external-reference-not-GIIS-confirmed",
+    "notice": "Use for supplementary revision only. GIIS term topics, Japanese course variant, and English prescribed works are not confirmed. No topics are assigned to a student or included in grade calculations. The original notes and self-checks are starter materials, not exhaustive syllabus coverage. Third-party resources are links only.",
+    "referenceSchool": "Tokyo Metropolitan Kokusai High School",
+    "referenceSchoolPlan": "https://kokusai-h.metro.ed.jp/ib/about/study.html"
+  },
+  "subjects": {
+    "bio": {
+      "source": {
+        "title": "Kokusai Biology HL DP1 teaching plan",
+        "url": "https://kokusai-h.metro.ed.jp/ib/about/pdf/02/biology_HL.pdf",
+        "type": "external-school-plan"
+      },
+      "basis": "Kokusai term 3",
+      "groups": [
+        {
+          "id": "bio-evolution",
+          "topicIds": [
+            "a4-1",
+            "d4-1"
+          ],
+          "title": "Evolution and selection",
+          "notes": [
+            "Populations evolve when inherited variants change in frequency over generations. Selection acts on differences in reproductive success, not on individual need.",
+            "Reproductive isolation can reduce gene flow; divergent populations may eventually become separate species. Distinguish selection from genetic drift."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "A heritable dark colour becomes common in insects on dark bark. Explain how natural selection could produce this change.",
+            "answer": "Dark insects are less visible to predators, survive or reproduce more often, and transmit the allele. Its frequency can rise over generations."
+          },
+          "resources": [
+            {
+              "title": "OpenStax population evolution",
+              "url": "https://openstax.org/books/biology-2e/pages/19-1-population-evolution",
+              "type": "reference"
+            },
+            {
+              "title": "Population genetics",
+              "url": "https://openstax.org/books/biology-2e/pages/19-2-population-genetics",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "id": "bio-inheritance",
+          "topicIds": [
+            "d3-2"
+          ],
+          "title": "Inheritance",
+          "notes": [
+            "Use allele symbols and gamete probabilities to predict offspring. Genotype is the allele combination; phenotype is the observable trait.",
+            "For independent events multiply probabilities; for mutually exclusive alternatives add them."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "Two heterozygotes Aa produce offspring. What is the chance of aa?",
+            "answer": "1/4, or 25%, under a simple single-gene Mendelian model."
+          },
+          "resources": [
+            {
+              "title": "OpenStax inheritance",
+              "url": "https://openstax.org/books/biology-2e/pages/12-3-laws-of-inheritance",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "id": "bio-genetic-change",
+          "topicIds": [
+            "d1-3",
+            "d2-2"
+          ],
+          "title": "Mutation and regulation of gene activity",
+          "notes": [
+            "DNA changes can alter a gene product or its regulation; effects depend on the position and environment.",
+            "Gene regulation changes the amount or timing of gene expression. Distinguish altering the DNA sequence from altering transcription."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "How can two cell types have the same genome but different proteins?",
+            "answer": "They express different sets of genes through regulation of transcription and other steps in expression."
+          },
+          "resources": [
+            {
+              "title": "OpenStax genes and proteins",
+              "url": "https://openstax.org/books/biology-2e/pages/15-introduction",
+              "type": "reference"
+            },
+            {
+              "title": "BioNinja syllabus index",
+              "url": "https://ib.bioninja.com.au/",
+              "type": "reference"
+            }
+          ]
+        }
+      ]
+    },
+    "chem": {
+      "source": {
+        "title": "Kokusai Chemistry HL DP1 teaching plan",
+        "url": "https://kokusai-h.metro.ed.jp/ib/about/pdf/02/chemistry_HL.pdf",
+        "type": "external-school-plan"
+      },
+      "basis": "Kokusai term 3; mapped conservatively to organic structure and bonding; reaction scope requires review",
+      "groups": [
+        {
+          "id": "chem-functional",
+          "topicIds": [
+            "s3-2"
+          ],
+          "title": "Organic structures and functional groups",
+          "notes": [
+            "Recognize functional groups from bonding patterns. Alcohols have hydroxyl groups; aldehydes have terminal carbonyl groups; carboxylic acids contain the carboxyl group.",
+            "Structural isomers have the same molecular formula but different connectivity."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "Identify the functional group in CH3CH2COOH and name the compound.",
+            "answer": "Carboxylic acid; propanoic acid."
+          },
+          "resources": [
+            {
+              "title": "OpenStax organic chemistry overview",
+              "url": "https://openstax.org/books/chemistry-2e/pages/20-summary",
+              "type": "reference"
+            },
+            {
+              "title": "MSJChem syllabus videos",
+              "url": "https://www.msjchem.com/videos-first-exams-2025.html",
+              "type": "video-index"
+            }
+          ]
+        },
+        {
+          "id": "chem-polymers",
+          "topicIds": [
+            "s2-4",
+            "s3-2"
+          ],
+          "title": "Polymer formation",
+          "notes": [
+            "Addition polymerization commonly opens carbon–carbon double bonds to form a chain. Condensation polymerization forms links between functional groups, often releasing a small molecule.",
+            "Determine repeat units by identifying how monomers connect."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "Give the repeat unit obtained from ethene.",
+            "answer": "–CH2–CH2–, repeated along the chain."
+          },
+          "resources": [
+            {
+              "title": "MSJChem syllabus videos",
+              "url": "https://www.msjchem.com/videos-first-exams-2025.html",
+              "type": "video-index"
+            }
+          ]
+        },
+        {
+          "id": "chem-identification",
+          "topicIds": [
+            "s3-2"
+          ],
+          "title": "Spectral identification",
+          "notes": [
+            "IR absorption can indicate functional groups. Proton NMR gives information about proton environments and relative numbers of hydrogen atoms. Mass spectra help identify masses and fragments.",
+            "Combine evidence rather than relying on a single signal."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "A compound contains a strong absorption near 1700 cm⁻¹. What bonding feature is suggested?",
+            "answer": "A carbonyl C=O bond; confirm the identity with further spectral evidence."
+          },
+          "resources": [
+            {
+              "title": "MSJChem syllabus videos",
+              "url": "https://www.msjchem.com/videos-first-exams-2025.html",
+              "type": "video-index"
+            }
+          ]
+        }
+      ]
+    },
+    "math": {
+      "source": {
+        "title": "Kokusai Mathematics AA HL DP1 teaching plan",
+        "url": "https://kokusai-h.metro.ed.jp/ib/about/pdf/02/mathematics_HL.pdf",
+        "type": "external-school-plan"
+      },
+      "basis": "Selected calculus and probability revision themes from Kokusai plan; does not imply full term coverage",
+      "groups": [
+        {
+          "id": "math-derivatives",
+          "topicIds": [
+            "5-1",
+            "5-3",
+            "5-4",
+            "5-6"
+          ],
+          "title": "Limits, differentiation and tangents",
+          "notes": [
+            "A derivative represents the limiting instantaneous rate of change. Combine familiar derivative rules with the chain rule for composite functions.",
+            "A tangent at x=a has slope f′(a) and passes through (a,f(a))."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "Differentiate f(x)=(3x²+1)^4.",
+            "answer": "24x(3x²+1)^3."
+          },
+          "resources": [
+            {
+              "title": "OpenStax derivatives",
+              "url": "https://openstax.org/books/calculus-volume-1/pages/3-introduction",
+              "type": "reference"
+            },
+            {
+              "title": "IB Math AA lectures and exercises",
+              "url": "https://www.christosnikolaidis.com/en/maa/",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "id": "math-optimization",
+          "topicIds": [
+            "5-7",
+            "5-8",
+            "5-9"
+          ],
+          "title": "Optimization and motion",
+          "notes": [
+            "Find candidates for extrema from stationary points, boundaries and points where differentiation fails. Verify the nature of each candidate.",
+            "Velocity is the derivative of displacement; acceleration is the derivative of velocity."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "For s(t)=t³−6t²+9t, find the two times when velocity is zero.",
+            "answer": "v=3t²−12t+9=3(t−1)(t−3); t=1 and 3."
+          },
+          "resources": [
+            {
+              "title": "IB Math AA exercises",
+              "url": "https://www.christosnikolaidis.com/en/maa/",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "id": "math-integration",
+          "topicIds": [
+            "5-5",
+            "5-10",
+            "5-11",
+            "5-16"
+          ],
+          "title": "Integration and area",
+          "notes": [
+            "An antiderivative reverses differentiation. A definite integral measures signed accumulation.",
+            "For geometric area split at intersections where the top and bottom functions swap."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "Calculate the definite integral of 3x² from 1 to 3.",
+            "answer": "[x³] from 1 to 3 = 26."
+          },
+          "resources": [
+            {
+              "title": "IB Math AA lecture notes and exercises",
+              "url": "https://www.christosnikolaidis.com/en/maa/",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "id": "math-hl-methods",
+          "topicIds": [
+            "5-18",
+            "5-19"
+          ],
+          "title": "Differential equations and series",
+          "notes": [
+            "A differential equation relates a function to its derivatives. Separate variables when possible and use an initial condition to fix the constant.",
+            "Maclaurin polynomials approximate a function near x=0 using derivatives at zero."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "Solve dy/dx=2y with y(0)=3.",
+            "answer": "y=3e^(2x)."
+          },
+          "resources": [
+            {
+              "title": "IB Math AA HL exercises",
+              "url": "https://www.christosnikolaidis.com/en/maa/",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "id": "math-probability",
+          "topicIds": [
+            "4-7",
+            "4-8",
+            "4-9",
+            "4-12"
+          ],
+          "title": "Probability distributions",
+          "notes": [
+            "A random variable assigns numbers to outcomes. For a binomial model trials are independent with fixed success probability.",
+            "Standardize normal values using z=(x−μ)/σ."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "X follows a binomial distribution with n=5 and p=0.2. Find P(X=0).",
+            "answer": "0.8^5 = 0.32768."
+          },
+          "resources": [
+            {
+              "title": "IB Math AA lecture notes and tests",
+              "url": "https://www.christosnikolaidis.com/en/maa/",
+              "type": "reference"
+            }
+          ]
+        }
+      ]
+    },
+    "eng": {
+      "source": {
+        "title": "Kokusai English A SL DP1 teaching plan",
+        "url": "https://kokusai-h.metro.ed.jp/ib/about/pdf/02/english_A_SL.pdf",
+        "type": "external-school-plan"
+      },
+      "basis": "Kokusai term 3 transferable analytical skills; school-specific literary works deliberately omitted",
+      "groups": [
+        {
+          "id": "eng-analysis",
+          "topicIds": [
+            "rwt-1",
+            "rwt-2",
+            "rwt-3"
+          ],
+          "title": "Textual analysis",
+          "notes": [
+            "Identify the text's purpose, intended audience and context. Select relevant authorial choices and explain how they help achieve a particular effect.",
+            "Avoid listing stylistic devices without interpretation. Connect evidence to a defensible claim."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "A poster reads 'One small habit. A cleaner city.' Explain how the short sentence fragments work.",
+            "answer": "They emphasize individual action and a collective result, producing a memorable concise appeal."
+          },
+          "resources": [
+            {
+              "title": "IB English Guys paper guidance",
+              "url": "https://ibenglishguys.com/",
+              "type": "reference"
+            },
+            {
+              "title": "Official IB samples",
+              "url": "https://ibo.org/programmes/diploma-programme/assessment-and-exams/sample-exam-papers/",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "id": "eng-comparative",
+          "topicIds": [
+            "it-1",
+            "it-2",
+            "it-3"
+          ],
+          "title": "Comparative literary analysis",
+          "notes": [
+            "Choose a common argument and compare how each writer develops it through distinctive choices.",
+            "Use evidence from the student's actual prescribed works. Organize paragraphs around comparisons, not separate plot summaries."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "Draft a thesis comparing how two studied texts portray belonging.",
+            "answer": "Self-check: state an interpretive claim, identify a meaningful similarity or contrast, and indicate how authors' choices shape it."
+          },
+          "resources": [
+            {
+              "title": "IB English Guys paper and oral guidance",
+              "url": "https://ibenglishguys.com/",
+              "type": "reference"
+            }
+          ]
+        }
+      ]
+    },
+    "jpn": {
+      "source": {
+        "title": "Kokusai Japanese B SL DP1 teaching plan",
+        "url": "https://kokusai-h.metro.ed.jp/ib/about/pdf/02/japanese_B_SL.pdf",
+        "type": "external-school-plan"
+      },
+      "basis": "Supplemental Japanese B skills only; actual GIIS Japanese variant unconfirmed",
+      "variant": "language-b",
+      "groups": [
+        {
+          "id": "jpn-environment",
+          "topicIds": [
+            "sp-1",
+            "writing",
+            "reading",
+            "listening",
+            "speaking",
+            "language"
+          ],
+          "title": "Environmental issues and community",
+          "notes": [
+            "Review vocabulary for waste, public transport, energy use and community actions: ごみ、公共交通、節電、地域社会.",
+            "Express an opinion with a supporting reason and specific example. Distinguish formal written language from conversation."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "日本の学校でごみを減らすために、どんなことができますか。理由を二つ書きましょう。",
+            "answer": "Example: 分別を徹底し、使い捨ての製品を減らすことができます。資源の無駄を防ぎ、学校の環境をきれいに保てるからです。"
+          },
+          "resources": [
+            {
+              "title": "Japan Foundation free language resources",
+              "url": "https://www.jpf.go.jp/jft-basic/e/support/index.html",
+              "type": "reference"
+            },
+            {
+              "title": "Japan Foundation Japanese learning portal: news materials",
+              "url": "https://nihongo-e-na.com/eng/site/id1035.html",
+              "type": "reference"
+            }
+          ]
+        }
+      ]
+    },
+    "bus": {
+      "source": {
+        "title": "Official IB Business Management SL subject brief",
+        "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/business-management-sl-subject-brief-en.pdf",
+        "type": "official-IB"
+      },
+      "basis": "Independent starter topic selection (finance and break-even), not a verified school term sequence",
+      "groups": [
+        {
+          "id": "bus-finance",
+          "topicIds": [
+            "3-1",
+            "3-2",
+            "3-3",
+            "3-5",
+            "3-7",
+            "3-8"
+          ],
+          "title": "Business finance and cash flow",
+          "notes": [
+            "Profit is revenue minus expenses; cash flow records actual cash movement. Profitable businesses can still encounter liquidity problems.",
+            "Evaluate funding alternatives for cost, risk, control and duration. Explain ratio values using context."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "Opening cash is ¥20,000, cash receipts ¥120,000, and payments ¥105,000. Find closing cash.",
+            "answer": "20,000 + 120,000 − 105,000 = ¥35,000."
+          },
+          "resources": [
+            {
+              "title": "Official IB subject brief",
+              "url": "https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/business-management-sl-subject-brief-en.pdf",
+              "type": "reference"
+            },
+            {
+              "title": "OpenStax managerial accounting summary",
+              "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-summary",
+              "type": "reference"
+            }
+          ]
+        },
+        {
+          "id": "bus-break-even",
+          "topicIds": [
+            "5-5"
+          ],
+          "title": "Break-even calculations",
+          "notes": [
+            "Contribution per unit is selling price less variable cost. Break-even units equal fixed cost divided by unit contribution when positive.",
+            "Discuss assumptions such as unchanged price, costs and sales volume."
+          ],
+          "practice": {
+            "format": "original-self-check",
+            "question": "Fixed costs are ¥60,000, price ¥800 and variable cost ¥500 per unit. Find break-even output.",
+            "answer": "60,000/(800−500) = 200 units."
+          },
+          "resources": [
+            {
+              "title": "OpenStax cost-volume-profit summary",
+              "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-summary",
+              "type": "reference"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "generalResources": [
+    {
+      "title": "Official public sample papers",
+      "url": "https://ibo.org/programmes/diploma-programme/assessment-and-exams/sample-exam-papers/",
+      "type": "exam-samples"
+    },
+    {
+      "title": "Official IB curriculum",
+      "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/",
+      "type": "official-IB"
+    }
+  ],
+  "licenseNote": "Original notes and self-checks authored for this pilot. External resources remain on their own websites; no proprietary question banks, textbook files, or school-owned worksheets are copied. No student details."
+}
