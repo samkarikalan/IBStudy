@@ -1,0 +1,1614 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026-12-28.1",
+  "admissionYear": 2028,
+  "lastReviewed": "2026-12-28",
+  "universityCatalog": "universities.json",
+  "notice": "Public general admissions information only. No personal records. Reference-cycle dates and requirements are not confirmed for 2028. Null means unknown/unverified, not zero or not required. Confirm final guide and route before submission.",
+  "statusDefinitions": {
+    "required": "Required for the cited route/reference cycle",
+    "conditional": "Depends on qualification, selected route, exemption or offer conditions",
+    "optional": "Optional supporting evidence",
+    "unconfirmed": "Preparation suggestion only; final official requirement not verified"
+  },
+  "documentTypes": {
+    "application-form": "Application form",
+    "transcript": "Official academic transcripts",
+    "graduation": "Graduation or expected graduation proof",
+    "ib-predicted": "Official predicted IB grades",
+    "ib-final": "Final IB diploma/results",
+    "english-medium": "Proof of English-medium instruction",
+    "english-test": "English proficiency exam score",
+    "school-information": "School information/accreditation evidence",
+    "reference": "Recommendation letter/reference",
+    "essay": "Application essay",
+    "study-plan": "Study plan",
+    "identity": "Passport/residence/identity proof",
+    "photo": "Applicant photo",
+    "financial": "Financial documents or plan",
+    "fee-receipt": "Application fee receipt",
+    "other-qualification": "Additional standardized qualification or achievement"
+  },
+  "readinessStatuses": [
+    "not-requested",
+    "requested",
+    "received",
+    "submitted",
+    "verified",
+    "not-applicable"
+  ],
+  "planningNotes": [
+    "Confirm actual school graduation date, IB exam session and final diploma award date separately.",
+    "April 2028 routes may require qualifying award by March 31; a May examination session may mean results are too late unless another eligibility category applies.",
+    "Use certified official school evidence, not ordinary portal grade screenshots, as required by institution.",
+    "Use institution-specific forms and official submission channels. Never store personal proofs in this public catalog."
+  ],
+  "routes": {
+    "nagoya": {
+      "id": "nagoya",
+      "reviewed": "2026-12-28",
+      "confirmed2028": false,
+      "name": "Nagoya University G30",
+      "cycle": "2027 reference",
+      "sources": [
+        {
+          "label": "Official undergraduate admission instructions",
+          "url": "https://admissions.g30.nagoya-u.ac.jp/admissions/undergraduate/"
+        }
+      ],
+      "steps": [
+        "Check G30 education eligibility and program-specific round",
+        "Register and pay online; submit application materials",
+        "Arrange referee submission",
+        "Check first-screening result; arrange certified originals and official examination scores when instructed",
+        "Attend interview/oral assessment",
+        "Complete enrollment and deliver final qualification evidence"
+      ],
+      "documents": [
+        {
+          "id": "transcript",
+          "status": "required",
+          "owner": "school",
+          "method": "online initially; official original/certified proof later as instructed",
+          "detail": "Complete academic record for at least two completed high-school years; include grading scale.",
+          "stage": "application"
+        },
+        {
+          "id": "graduation",
+          "status": "required",
+          "owner": "school",
+          "method": "online initially; certified proof as instructed",
+          "detail": "Expected graduation certificate for current students, signed or stamped by school.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-predicted",
+          "status": "conditional",
+          "owner": "IB coordinator",
+          "method": "official school-certified report",
+          "detail": "If final IB results are unavailable; check applicable program-specific format and final submission date.",
+          "stage": "application"
+        },
+        {
+          "id": "essay",
+          "status": "required",
+          "owner": "student",
+          "method": "application portal",
+          "detail": "Two essays, motivation and program-specific prompt; applicant's own work. Follow current AI prohibition.",
+          "stage": "application"
+        },
+        {
+          "id": "reference",
+          "status": "required",
+          "owner": "teacher",
+          "method": "referee uploads or posts directly",
+          "detail": "At least one; two strongly recommended. Signed official letterhead; first referee should satisfy applicable subject rule.",
+          "stage": "application"
+        },
+        {
+          "id": "english-test",
+          "status": "conditional",
+          "owner": "student/testing agency",
+          "method": "official score or accepted exemption",
+          "detail": "If not eligible for exemption, provide approved score by the guide's deadline.",
+          "stage": "application"
+        },
+        {
+          "id": "english-medium",
+          "status": "conditional",
+          "owner": "school",
+          "method": "signed/stamped school evidence",
+          "detail": "Exemption route: three consecutive years including final year with English as primary teaching language.",
+          "stage": "application"
+        },
+        {
+          "id": "identity",
+          "status": "required",
+          "owner": "student",
+          "method": "upload",
+          "detail": "Passport; foreign residents in Japan also provide both sides of residence card as applicable.",
+          "stage": "application"
+        },
+        {
+          "id": "financial",
+          "status": "conditional",
+          "owner": "parent/guardian",
+          "method": "official scholarship application",
+          "detail": "Income evidence only if applying under a scholarship requiring it.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-final",
+          "status": "conditional",
+          "owner": "IB coordinator/IB",
+          "method": "official score delivery",
+          "detail": "After conditional offer; follow university's deadline and method.",
+          "stage": "after-offer"
+        }
+      ],
+      "tests": {
+        "ib": "Accepted; predicted grades subject to final verification. Recommended 38/42 is a six-subject target, not a mandatory cutoff.",
+        "sat": "Optional supporting qualification on IB route; no separate SAT requirement verified.",
+        "english": "Accepted score or eligible school-certified exemption; confirm 2028 test validity.",
+        "selection": "Document screening, essays, interview and oral assessment."
+      },
+      "referenceDates": [
+        {
+          "name": "First round application",
+          "start": "2026-11-02",
+          "end": "2026-11-19",
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Second round application (participating programs only)",
+          "start": "2027-01-05",
+          "end": "2027-01-21",
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        }
+      ],
+      "fees": {
+        "referenceApplicationJPY": 10000,
+        "year": 2027,
+        "tuitionJPY": null,
+        "scholarships": "Check official scholarship forms and eligibility."
+      },
+      "caution": "Not every program opens both rounds. Do not use previous-cycle exact deadlines for 2028."
+    },
+    "tsukuba": {
+      "id": "tsukuba",
+      "reviewed": "2026-12-28",
+      "confirmed2028": false,
+      "name": "University of Tsukuba TILES",
+      "cycle": "2027 reference",
+      "sources": [
+        {
+          "label": "2027 TILES official application guidelines",
+          "url": "https://ac.tsukuba.ac.jp/wp/wp-content/uploads/2026/07/02_TILES_Application-guidelines-2027.pdf"
+        },
+        {
+          "label": "Latest application guidelines",
+          "url": "https://ac.tsukuba.ac.jp/en/examinations/application-guidelines/"
+        }
+      ],
+      "steps": [
+        "Confirm educational qualification and any program-specific nationality conditions",
+        "Complete online application and pay prescribed fee",
+        "Upload study plan and official school evidence; arrange teacher reference",
+        "First-stage screening",
+        "Attend interview if shortlisted",
+        "Submit original qualification and records after admission"
+      ],
+      "documents": [
+        {
+          "id": "transcript",
+          "status": "required",
+          "owner": "school",
+          "method": "online; originals after offer",
+          "detail": "High-school academic results for three years, including courses completed to date.",
+          "stage": "application"
+        },
+        {
+          "id": "graduation",
+          "status": "required",
+          "owner": "school",
+          "method": "online; originals after offer",
+          "detail": "Expected graduation or other qualifying certificate under the correct eligibility category.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-predicted",
+          "status": "conditional",
+          "owner": "IB coordinator",
+          "method": "official evidence; confirm guide format",
+          "detail": "If relying on IB expected qualification, obtain official school confirmation and predicted report; check exact Table 1 evidence.",
+          "stage": "application"
+        },
+        {
+          "id": "study-plan",
+          "status": "required",
+          "owner": "student",
+          "method": "online form 1",
+          "detail": "800–1,200 words describing proposed study.",
+          "stage": "application"
+        },
+        {
+          "id": "financial",
+          "status": "required",
+          "owner": "student/guardian",
+          "method": "online form 2",
+          "detail": "Financial plan; follow current form.",
+          "stage": "application"
+        },
+        {
+          "id": "school-information",
+          "status": "required",
+          "owner": "school",
+          "method": "online form 3",
+          "detail": "Official school information.",
+          "stage": "application"
+        },
+        {
+          "id": "identity",
+          "status": "required",
+          "owner": "student",
+          "method": "online",
+          "detail": "Passport or eligible identity documentation according to guide.",
+          "stage": "application"
+        },
+        {
+          "id": "english-test",
+          "status": "required",
+          "owner": "testing agency/student",
+          "method": "online official report",
+          "detail": "2027 reference: TOEFL iBT 61 (old scale)/3.5 (new scale), TOEIC L&R 600 or IELTS Academic 5.0; check program and accepted formats.",
+          "stage": "application"
+        },
+        {
+          "id": "reference",
+          "status": "required",
+          "owner": "school teacher/principal",
+          "method": "referee submits online",
+          "detail": "Use university-directed reference process.",
+          "stage": "application"
+        },
+        {
+          "id": "other-qualification",
+          "status": "optional",
+          "owner": "student",
+          "method": "online",
+          "detail": "Accepted supplemental SAT/EJU or achievement evidence if available.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-final",
+          "status": "conditional",
+          "owner": "school/IB",
+          "method": "official proof after offer",
+          "detail": "Qualification and transcript originals due by the 2027 reference deadline; 2028 deadline pending.",
+          "stage": "after-offer"
+        }
+      ],
+      "tests": {
+        "ib": "Expected qualifying diploma by the applicable entry deadline; confirm evidence route.",
+        "sat": "Optional supporting score under current guide.",
+        "english": "2027 reference thresholds listed in document record; verify 2028.",
+        "selection": "Document screening and interview."
+      },
+      "referenceDates": [
+        {
+          "name": "Online application",
+          "start": "2026-10-21",
+          "end": "2026-11-19",
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Admission result",
+          "start": "2027-03-25",
+          "end": null,
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Final qualification documentation deadline",
+          "start": "2027-08-31",
+          "end": null,
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        }
+      ],
+      "fees": {
+        "referenceApplicationJPY": null,
+        "tuitionJPY": null,
+        "scholarships": "Review current university scholarship and fee guidelines."
+      },
+      "caution": "September entry; review specific degree curriculum and nationality rules."
+    },
+    "kyushu": {
+      "id": "kyushu",
+      "reviewed": "2026-12-28",
+      "confirmed2028": false,
+      "name": "Kyushu University Bioresource and Bioenvironment Type B",
+      "cycle": "2027 reference",
+      "sources": [
+        {
+          "label": "2027 Type B admissions guide",
+          "url": "https://www.kyushu-u.ac.jp/f/66828/2027_Type%20B.pdf"
+        },
+        {
+          "label": "Official English undergraduate admissions",
+          "url": "https://www.kyushu-u.ac.jp/en/admission/faculty/foreign/foreign10/"
+        }
+      ],
+      "steps": [
+        "Confirm Type B eligibility; select only one Kyushu international undergraduate program",
+        "Register online by separate earlier registration deadline",
+        "Complete signed form; pay fee",
+        "Send required documents by registered post/courier to arrive by deadline",
+        "Check first screening; attend second-stage interview",
+        "Complete enrollment and arrange final qualification reports"
+      ],
+      "documents": [
+        {
+          "id": "application-form",
+          "status": "required",
+          "owner": "student",
+          "method": "signed printed form by registered post",
+          "detail": "Download current form; sign by hand, write registration number on documents.",
+          "stage": "application"
+        },
+        {
+          "id": "essay",
+          "status": "required",
+          "owner": "student",
+          "method": "within printed application form",
+          "detail": "Applicant's own work; generative AI prohibited by 2027 guide.",
+          "stage": "application"
+        },
+        {
+          "id": "fee-receipt",
+          "status": "conditional",
+          "owner": "student",
+          "method": "post",
+          "detail": "Bank transfer receipt if paying by bank transfer.",
+          "stage": "application"
+        },
+        {
+          "id": "identity",
+          "status": "required",
+          "owner": "student",
+          "method": "post",
+          "detail": "Japan residents: residence card both sides or residence certificate; otherwise passport or permitted nationality proof.",
+          "stage": "application"
+        },
+        {
+          "id": "transcript",
+          "status": "required",
+          "owner": "school",
+          "method": "original/certified paper by post",
+          "detail": "Official high-school grades; follow the qualification-specific evidence list.",
+          "stage": "application"
+        },
+        {
+          "id": "graduation",
+          "status": "required",
+          "owner": "school",
+          "method": "original/certified paper by post",
+          "detail": "Expected graduation/qualification certificate as applicable.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-predicted",
+          "status": "conditional",
+          "owner": "IB coordinator",
+          "method": "official certified school report by post",
+          "detail": "Accepted when normally scheduled final examination is after application. One eligible standardized qualification is mandatory.",
+          "stage": "application"
+        },
+        {
+          "id": "english-test",
+          "status": "conditional",
+          "owner": "testing agency/student",
+          "method": "official score per test-specific method",
+          "detail": "2027: compulsory with non-English IB, EJU and designated country-specific tests; optional for other accepted tests including English-medium IB. TOEFL direct delivery; IELTS TRF number or official report.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-final",
+          "status": "conditional",
+          "owner": "IB",
+          "method": "official online score delivery",
+          "detail": "For predicted-grade applicants, 2027 reference final deadline Aug 20; IB institution code N039065. Confirm 2028 instructions; major discrepancy may jeopardize offer.",
+          "stage": "after-offer"
+        }
+      ],
+      "tests": {
+        "ib": "Eligible for students obtaining IB in Japan, subject to approved academic qualification and test conditions; predicted grades accepted.",
+        "sat": "Use one listed standardized qualification; IB route does not require an extra SAT. Do not substitute SAT unless listed for Type B.",
+        "english": "Optional for English-medium IB under 2027 Type B rules; conditions vary by test route.",
+        "selection": "First screening based on documents and second screening interview."
+      },
+      "referenceDates": [
+        {
+          "name": "Online registration",
+          "start": "2026-12-07",
+          "end": "2026-12-11",
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Postal documents must arrive",
+          "start": "2026-12-07",
+          "end": "2026-12-17",
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "First screening results",
+          "start": "2027-02-15",
+          "end": null,
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Admission decision",
+          "start": "2027-03-23",
+          "end": null,
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Enrollment procedure deadline",
+          "start": "2027-04-12",
+          "end": null,
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Final grade deadline",
+          "start": "2027-08-20",
+          "end": null,
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Intake",
+          "start": "2027-10-01",
+          "end": null,
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        }
+      ],
+      "fees": {
+        "referenceApplicationJPY": null,
+        "tuitionJPY": null,
+        "scholarships": "Guide covers MEXT, tuition exemption, international undergraduate scholarship, JASSO and dormitory; check eligibility."
+      },
+      "caution": "Ten places approximately across Type A and Type B in 2027, not a guaranteed 2028 quota. Physical documents must arrive, not merely be mailed."
+    },
+    "tmu": {
+      "id": "tmu",
+      "reviewed": "2026-12-28",
+      "confirmed2028": false,
+      "name": "Tokyo Metropolitan University T-GLIPs",
+      "cycle": "2028 preliminary",
+      "sources": [
+        {
+          "label": "2028 preliminary admission eligibility",
+          "url": "https://www.tmu.ac.jp/extra/download.html?d=assets%2Ffiles%2Fdownload%2Fentrance%2Fyokoku%2F2026%2F2028_tayou_EN.pdf"
+        }
+      ],
+      "steps": [
+        "Select April or October entry, and correct eligibility category",
+        "Check diploma award date, school classification and subject combination",
+        "Arrange English test within prescribed validity",
+        "Wait for final 2028 guide, application form, fee and document list",
+        "Complete application and program-specific essay/interview according to final guide"
+      ],
+      "documents": [
+        {
+          "id": "ib-predicted",
+          "status": "conditional",
+          "owner": "IB coordinator",
+          "method": "format pending",
+          "detail": "IB method allows final or predicted results under preliminary criteria; final guide must specify evidence and submission.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-final",
+          "status": "conditional",
+          "owner": "IB/school",
+          "method": "format pending",
+          "detail": "April IB method: diploma expected by March 31, 2028; October qualification windows differ.",
+          "stage": "after-offer"
+        },
+        {
+          "id": "english-test",
+          "status": "required",
+          "owner": "testing agency/student",
+          "method": "method pending",
+          "detail": "TOEFL iBT or IELTS Academic taken on/after April 1, 2026 under preliminary criteria; home tests not accepted.",
+          "stage": "application"
+        },
+        {
+          "id": "transcript",
+          "status": "unconfirmed",
+          "owner": "school",
+          "method": "pending final guide",
+          "detail": "Prepare official school records; exact submission requirements not yet verified.",
+          "stage": "application"
+        },
+        {
+          "id": "graduation",
+          "status": "unconfirmed",
+          "owner": "school",
+          "method": "pending final guide",
+          "detail": "Prepare proof of school completion and actual diploma award date.",
+          "stage": "application"
+        },
+        {
+          "id": "identity",
+          "status": "unconfirmed",
+          "owner": "student",
+          "method": "pending final guide",
+          "detail": "Do not infer exact identification requirements.",
+          "stage": "application"
+        },
+        {
+          "id": "essay",
+          "status": "conditional",
+          "owner": "student",
+          "method": "pending final guide",
+          "detail": "Essay and interview/oral questions in relevant selection; confirm final format.",
+          "stage": "application"
+        }
+      ],
+      "tests": {
+        "ib": "Program-specific subjects; April diploma deadline March 31, 2028; see program overrides.",
+        "sat": "Alternative test pathway, not additional mandatory SAT on qualifying IB route; verify exact score and subjects.",
+        "english": "TOEFL iBT/IELTS Academic; valid from April 1, 2026; no home tests under preliminary rules.",
+        "selection": "Program-specific essay, interview and oral assessment; final guide pending."
+      },
+      "referenceDates": [],
+      "fees": {
+        "referenceApplicationJPY": null,
+        "tuitionJPY": null,
+        "scholarships": null
+      },
+      "caution": "Do not present preliminary eligibility as full 2028 application instructions. October route has distinct qualification windows."
+    },
+    "tohoku": {
+      "id": "tohoku",
+      "reviewed": "2026-12-28",
+      "confirmed2028": false,
+      "name": "Tohoku University Gateway College STEM",
+      "cycle": "2027 reference",
+      "sources": [
+        {
+          "label": "Gateway College admissions",
+          "url": "https://admissions.tohoku.ac.jp/en/admissions/undergraduate/gateway_college/"
+        },
+        {
+          "label": "Official admissions FAQ",
+          "url": "https://admissions.tohoku.ac.jp/en/faq/?category=56,57"
+        }
+      ],
+      "steps": [
+        "Check fall STEM qualification and available biological specialization",
+        "Prepare TAO application and official school records",
+        "Arrange standardized qualification and English evidence",
+        "Submit statement and application",
+        "Attend English written/oral selection if invited",
+        "Complete final qualification verification"
+      ],
+      "documents": [
+        {
+          "id": "identity",
+          "status": "required",
+          "owner": "student",
+          "method": "TAO",
+          "detail": "Passport or nationality evidence and photo according to guide.",
+          "stage": "application"
+        },
+        {
+          "id": "transcript",
+          "status": "required",
+          "owner": "school",
+          "method": "TAO",
+          "detail": "Official academic transcripts.",
+          "stage": "application"
+        },
+        {
+          "id": "graduation",
+          "status": "required",
+          "owner": "school",
+          "method": "TAO",
+          "detail": "Graduation or expected graduation certification.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-predicted",
+          "status": "conditional",
+          "owner": "IB coordinator",
+          "method": "official report in TAO",
+          "detail": "Expected IB results accepted; meet STEM subject requirements using one qualification.",
+          "stage": "application"
+        },
+        {
+          "id": "english-test",
+          "status": "conditional",
+          "owner": "testing agency/student",
+          "method": "official score",
+          "detail": "IELTS Academic 6.0, TOEFL iBT 80 old/4.0 new or DET 110 under 2027 reference; check accepted tests and validity.",
+          "stage": "application"
+        },
+        {
+          "id": "english-medium",
+          "status": "conditional",
+          "owner": "school",
+          "method": "university-format proof",
+          "detail": "Only where eligible for English test exemption.",
+          "stage": "application"
+        },
+        {
+          "id": "essay",
+          "status": "required",
+          "owner": "student",
+          "method": "TAO",
+          "detail": "Statement of purpose up to 400 English words under 2027 guide.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-final",
+          "status": "conditional",
+          "owner": "school/IB",
+          "method": "official proof as instructed",
+          "detail": "Deliver final results by published deadline.",
+          "stage": "after-offer"
+        }
+      ],
+      "tests": {
+        "ib": "Predicted grades accepted; two sciences, at least one at HL for STEM; all subject scores from one qualification.",
+        "sat": "Alternative qualification only, not a mix of subjects across IB and SAT; verify specific accepted combination.",
+        "english": "IELTS 6.0 or accepted equivalent/eligible exemption (2027).",
+        "selection": "Document screening, written and oral assessment in English under fall route."
+      },
+      "referenceDates": [],
+      "fees": {
+        "referenceApplicationJPY": null,
+        "tuitionJPY": null,
+        "scholarships": null
+      },
+      "caution": "Gateway is new; confirm specific biological major and English-medium delivery through graduation."
+    },
+    "hokkaido": {
+      "id": "hokkaido",
+      "reviewed": "2026-12-28",
+      "confirmed2028": false,
+      "name": "Hokkaido University ISP",
+      "cycle": "2027 reference",
+      "sources": [
+        {
+          "label": "2027 ISP guide",
+          "url": "https://www.oia.hokudai.ac.jp/isp/wp-content/uploads/2026/11/ISP-Application-Guidelines-for-2027-Enrollment-2.pdf"
+        },
+        {
+          "label": "Official application page",
+          "url": "https://www.oia.hokudai.ac.jp/isp/prospective-students/how-to-apply/"
+        }
+      ],
+      "steps": [
+        "Pre-check nationality, permanent residence status and eligibility for education in Japan",
+        "Complete online application and official university forms",
+        "Arrange direct postal recommendation and score delivery",
+        "Check first-stage result",
+        "Attend online interview",
+        "Submit final official qualification and enroll"
+      ],
+      "documents": [
+        {
+          "id": "application-form",
+          "status": "required",
+          "owner": "student/school",
+          "method": "online or post as instructed",
+          "detail": "Use current ISP provided forms 1–5 as applicable; do not reuse old forms.",
+          "stage": "application"
+        },
+        {
+          "id": "transcript",
+          "status": "required",
+          "owner": "school",
+          "method": "official records per guide",
+          "detail": "Official high-school grades.",
+          "stage": "application"
+        },
+        {
+          "id": "graduation",
+          "status": "required",
+          "owner": "school",
+          "method": "official certificate",
+          "detail": "Graduation or expected graduation evidence.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-predicted",
+          "status": "conditional",
+          "owner": "IB coordinator",
+          "method": "official qualification evidence",
+          "detail": "Confirm IB predicted evidence and domestic-school eligibility under applicable category.",
+          "stage": "application"
+        },
+        {
+          "id": "english-test",
+          "status": "conditional",
+          "owner": "testing agency/student",
+          "method": "official report",
+          "detail": "Follow approved testing and exemption rules in final guide.",
+          "stage": "application"
+        },
+        {
+          "id": "reference",
+          "status": "required",
+          "owner": "school referee",
+          "method": "direct postal submission",
+          "detail": "Signed/sealed official school recommendation; ensure arrival by separate reference deadline.",
+          "stage": "application"
+        },
+        {
+          "id": "identity",
+          "status": "conditional",
+          "owner": "student",
+          "method": "official proof",
+          "detail": "Confirm nationality/residence proof and correct eligibility category.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-final",
+          "status": "conditional",
+          "owner": "IB/school",
+          "method": "official proof after offer",
+          "detail": "Check final delivery requirements.",
+          "stage": "after-offer"
+        }
+      ],
+      "tests": {
+        "ib": "IB accepted under conditions; IB awarded in Japan may need a different qualifying education route.",
+        "sat": "Accepted alternative qualification only if specified; no separate mandatory SAT verified.",
+        "english": "Check current score and exemption rules.",
+        "selection": "First screening then online interview."
+      },
+      "referenceDates": [
+        {
+          "name": "Online application",
+          "start": "2026-11-12",
+          "end": "2026-11-20",
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Recommendation arrival deadline",
+          "start": "2026-12-04",
+          "end": null,
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Online interview",
+          "start": "2027-02-16",
+          "end": "2027-03-02",
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Admission decision",
+          "start": "2027-03-23",
+          "end": null,
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        }
+      ],
+      "fees": {
+        "referenceApplicationJPY": null,
+        "tuitionJPY": null,
+        "scholarships": null
+      },
+      "caution": "2027 ISP excludes Japanese citizens and Japanese permanent residents. Check current nationality/residency and accredited school eligibility before application. Begin preparation by autumn, not December."
+    },
+    "kuas": {
+      "id": "kuas",
+      "reviewed": "2026-12-28",
+      "confirmed2028": false,
+      "name": "Kyoto University of Advanced Science Bioenvironmental Sciences",
+      "cycle": "2027 reference",
+      "sources": [
+        {
+          "label": "Official undergraduate application documents",
+          "url": "https://www.kuas.ac.jp/en/admission/ug-document/"
+        },
+        {
+          "label": "Undergraduate eligibility",
+          "url": "https://www.kuas.ac.jp/en/admission/ug-eligibility/"
+        }
+      ],
+      "steps": [
+        "Check Bioenvironmental Sciences eligibility and choose department",
+        "Create online application, choose round and check scholarship availability",
+        "Enter essay; upload required evidence",
+        "Arrange referee upload before application completion",
+        "Submit application and fee as instructed",
+        "Follow screening, decision and final enrollment instructions"
+      ],
+      "documents": [
+        {
+          "id": "identity",
+          "status": "required",
+          "owner": "student",
+          "method": "upload",
+          "detail": "Color passport or eligible government ID; foreign residents in Japan usually provide both sides of residence card.",
+          "stage": "application"
+        },
+        {
+          "id": "photo",
+          "status": "required",
+          "owner": "student",
+          "method": "JPG upload",
+          "detail": "Recent photo, taken within three months.",
+          "stage": "application"
+        },
+        {
+          "id": "transcript",
+          "status": "required",
+          "owner": "school",
+          "method": "upload official transcript",
+          "detail": "Recent two years or complete transcript if already graduated.",
+          "stage": "application"
+        },
+        {
+          "id": "graduation",
+          "status": "required",
+          "owner": "school",
+          "method": "official form upload",
+          "detail": "Graduation or expected graduation certificate; use prescribed form where required.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-predicted",
+          "status": "conditional",
+          "owner": "IB coordinator",
+          "method": "official standardized qualification evidence",
+          "detail": "One accepted standardized qualification result is mandatory; verify exact predicted IB procedure before applying.",
+          "stage": "application"
+        },
+        {
+          "id": "english-test",
+          "status": "conditional",
+          "owner": "testing agency/student",
+          "method": "official score",
+          "detail": "Score valid within two years or accepted exemption; reference IELTS Academic 6.0.",
+          "stage": "application"
+        },
+        {
+          "id": "english-medium",
+          "status": "conditional",
+          "owner": "school",
+          "method": "official proof as directed",
+          "detail": "Only if eligible for exemption.",
+          "stage": "application"
+        },
+        {
+          "id": "essay",
+          "status": "required",
+          "owner": "student",
+          "method": "online entry",
+          "detail": "300–350 English words under current instructions.",
+          "stage": "application"
+        },
+        {
+          "id": "reference",
+          "status": "required",
+          "owner": "teacher",
+          "method": "teacher uploads directly",
+          "detail": "One recommendation on signed official letterhead, submitted before application completion.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-final",
+          "status": "conditional",
+          "owner": "IB/school",
+          "method": "official evidence after offer",
+          "detail": "Confirm final qualification deadlines.",
+          "stage": "after-offer"
+        }
+      ],
+      "tests": {
+        "ib": "Accepted standardized qualification; high-school biology or chemistry for faculty. Exact predicted procedure to confirm.",
+        "sat": "Alternative standardized qualification if listed; no extra SAT required with accepted IB route.",
+        "english": "IELTS 6.0 reference or other accepted test/exemption.",
+        "selection": "Follow current round screening instructions; do not assume interview for all applicants."
+      },
+      "referenceDates": [],
+      "fees": {
+        "referenceApplicationJPY": null,
+        "tuitionJPY": null,
+        "scholarships": "Check application round and scholarship forms."
+      },
+      "caution": "Both departments belong to one faculty; confirm department selection and whether separate submissions are permitted."
+    },
+    "sophia": {
+      "id": "sophia",
+      "reviewed": "2026-12-28",
+      "confirmed2028": false,
+      "name": "Sophia University Digital Green Technology",
+      "cycle": "2027 reference",
+      "sources": [
+        {
+          "label": "Official eligibility",
+          "url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/dgtech/qual"
+        },
+        {
+          "label": "Official application calendar",
+          "url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/dgtech/w_h/"
+        },
+        {
+          "label": "Official guide",
+          "url": "https://adm.sophia.ac.jp/assets/uploads/sites/2/2026/11/a174022c26c5d39d6456e9c890cb9ff5.pdf"
+        }
+      ],
+      "steps": [
+        "Choose intake and verify subject eligibility",
+        "Register online within applicable round",
+        "Prepare school records and handwritten essay on designated form",
+        "Arrange direct submissions from two referees and official test evidence",
+        "Submit application and check document screening decision",
+        "Deliver final qualification and complete enrollment"
+      ],
+      "documents": [
+        {
+          "id": "transcript",
+          "status": "required",
+          "owner": "school",
+          "method": "official transcript per guide",
+          "detail": "All high-school coursework and grades.",
+          "stage": "application"
+        },
+        {
+          "id": "graduation",
+          "status": "required",
+          "owner": "school",
+          "method": "official certificate",
+          "detail": "Expected graduation or graduation evidence.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-predicted",
+          "status": "conditional",
+          "owner": "IB coordinator",
+          "method": "official report per guide",
+          "detail": "IB route: confirm expected qualification and required predicted result procedure.",
+          "stage": "application"
+        },
+        {
+          "id": "essay",
+          "status": "required",
+          "owner": "student",
+          "method": "handwritten English essay scanned on prescribed form",
+          "detail": "Applicant's own work; follow guide's prohibition on AI assistance.",
+          "stage": "application"
+        },
+        {
+          "id": "reference",
+          "status": "required",
+          "owner": "two teachers/school officials",
+          "method": "direct online submission",
+          "detail": "Two recommendations.",
+          "stage": "application"
+        },
+        {
+          "id": "english-test",
+          "status": "conditional",
+          "owner": "testing agency/student",
+          "method": "official result",
+          "detail": "TOEFL/IELTS as applicable; follow exemption and validity rules.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-final",
+          "status": "conditional",
+          "owner": "IB/school",
+          "method": "official test report as directed",
+          "detail": "Confirm final IB deadline and enrollment conditions.",
+          "stage": "after-offer"
+        }
+      ],
+      "tests": {
+        "ib": "Mathematics AA or AI HL and at least one of Physics, Chemistry, Biology HL; no published numeric IB cutoff.",
+        "sat": "Accepted alternate route (SAT/ACT), not an additional requirement with eligible IB.",
+        "english": "TOEFL/IELTS proof or qualifying exemption.",
+        "selection": "Document screening under current guide."
+      },
+      "referenceDates": [],
+      "fees": {
+        "referenceApplicationJPY": null,
+        "tuitionJPY": null,
+        "scholarships": null
+      },
+      "caution": "Engineering degree, not biology; check exact April/September intake and qualification deadlines."
+    },
+    "hiroshima": {
+      "id": "hiroshima",
+      "reviewed": "2026-12-28",
+      "confirmed2028": false,
+      "name": "Hiroshima University Integrated Global Studies",
+      "cycle": "2027 reference",
+      "sources": [
+        {
+          "label": "Official 2027 admissions routes",
+          "url": "https://www.hiroshima-u.ac.jp/en/igs/admissions_2027"
+        },
+        {
+          "label": "Route A reference (overseas interview in July)",
+          "url": "https://www.hiroshima-u.ac.jp/en/igs/2027a"
+        }
+      ],
+      "steps": [
+        "Confirm eligible route for nationality, residence and school in Japan; do not assume Route A",
+        "Check diploma award before April intake",
+        "Download selected route guide and forms",
+        "Prepare academic, identity, English and personal statement evidence as specified",
+        "Submit application and attend route-specific selection",
+        "Submit final qualification evidence and enroll"
+      ],
+      "documents": [
+        {
+          "id": "transcript",
+          "status": "conditional",
+          "owner": "school",
+          "method": "selected route guide",
+          "detail": "Official high-school record; Route A guide requires school transcripts; check domestic route.",
+          "stage": "application"
+        },
+        {
+          "id": "graduation",
+          "status": "conditional",
+          "owner": "school",
+          "method": "selected route guide",
+          "detail": "Graduation/expected qualification evidence, including award date.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-predicted",
+          "status": "conditional",
+          "owner": "IB coordinator",
+          "method": "selected route guide",
+          "detail": "Route A references expected IB and predicted grades; check route B/C independently.",
+          "stage": "application"
+        },
+        {
+          "id": "essay",
+          "status": "conditional",
+          "owner": "student",
+          "method": "selected route forms",
+          "detail": "Route A uses personal statements; verify required prompts of actual route.",
+          "stage": "application"
+        },
+        {
+          "id": "school-information",
+          "status": "conditional",
+          "owner": "student/school",
+          "method": "selected route forms",
+          "detail": "Education history and English language requirement confirmation as specified.",
+          "stage": "application"
+        },
+        {
+          "id": "english-test",
+          "status": "conditional",
+          "owner": "student/testing agency",
+          "method": "selected route guide",
+          "detail": "English proficiency evidence according to actual route.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-final",
+          "status": "conditional",
+          "owner": "IB/school",
+          "method": "official score delivery as required",
+          "detail": "Route A references official IB transcript through IBIS; verify correct route and deadline.",
+          "stage": "after-offer"
+        }
+      ],
+      "tests": {
+        "ib": "Route-specific; April intake qualification timing is critical.",
+        "sat": "Not verified for selected route; consult actual guide.",
+        "english": "Route-specific evidence and possible exemption.",
+        "selection": "Route-specific interview/examination; no universal deadline assigned."
+      },
+      "referenceDates": [],
+      "fees": {
+        "referenceApplicationJPY": null,
+        "tuitionJPY": null,
+        "scholarships": null
+      },
+      "caution": "This is an interdisciplinary BA and Sciences degree, not direct biology. Finalize route B/C eligibility and full document list before applying; Route A is an example only."
+    },
+    "okayama": {
+      "id": "okayama",
+      "reviewed": "2026-12-28",
+      "confirmed2028": false,
+      "name": "Okayama University Discovery Program for Global Learners",
+      "cycle": "2027 reference",
+      "sources": [
+        {
+          "label": "Official international application procedures",
+          "url": "https://discovery.okayama-u.ac.jp/en/prospective_students/admission/international-application/"
+        }
+      ],
+      "steps": [
+        "Choose April/October intake and check academic eligibility",
+        "Request individual eligibility screening early if needed",
+        "Complete online application and prepare designated forms",
+        "Send postal documents by registered mail; complete online submissions",
+        "Follow current screening instructions",
+        "Provide final graduation/qualification evidence after offer"
+      ],
+      "documents": [
+        {
+          "id": "graduation",
+          "status": "required",
+          "owner": "school",
+          "method": "post",
+          "detail": "Copy of graduation certificate or statement of expected graduation date; Japanese MEXT school report may substitute where eligible.",
+          "stage": "application"
+        },
+        {
+          "id": "transcript",
+          "status": "required",
+          "owner": "school",
+          "method": "post in sealed envelope",
+          "detail": "Most recent 2–3 years, from each secondary school if applicable; school official signs across envelope flap. Translation if not English/Japanese.",
+          "stage": "application"
+        },
+        {
+          "id": "reference",
+          "status": "required",
+          "owner": "teacher/advisor/supervisor",
+          "method": "follow current guide",
+          "detail": "Prescribed reference form; recommender must know applicant in supervisory capacity. Verify current method and deadline.",
+          "stage": "application"
+        },
+        {
+          "id": "other-qualification",
+          "status": "optional",
+          "owner": "student",
+          "method": "post",
+          "detail": "Official IB/SAT/ACT/EJU evidence as applicable; predicted report may be submitted under current guide; qualification eligibility is separate.",
+          "stage": "application"
+        },
+        {
+          "id": "essay",
+          "status": "conditional",
+          "owner": "student",
+          "method": "online",
+          "detail": "Application statements according to current guide.",
+          "stage": "application"
+        },
+        {
+          "id": "english-test",
+          "status": "conditional",
+          "owner": "student/testing agency",
+          "method": "official evidence according to guide",
+          "detail": "Verify accepted scores and exemption.",
+          "stage": "application"
+        },
+        {
+          "id": "ib-final",
+          "status": "conditional",
+          "owner": "school/IB",
+          "method": "official final proof if relying on IB",
+          "detail": "Confirm timing and official record required; graduation certificate may be due after arrival.",
+          "stage": "after-offer"
+        }
+      ],
+      "tests": {
+        "ib": "Can establish academic eligibility; standardized results optional as supporting application evidence, not the same as qualification eligibility.",
+        "sat": "Optional supporting evidence.",
+        "english": "Check applicable international route language requirements.",
+        "selection": "Follow current route-specific screening guide."
+      },
+      "referenceDates": [
+        {
+          "name": "Individual eligibility screening deadline, period 1",
+          "start": "2026-08-21",
+          "end": null,
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Period 1 April/October application",
+          "start": "2026-10-05",
+          "end": "2026-10-15",
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Individual eligibility screening deadline, period 2",
+          "start": "2026-11-20",
+          "end": null,
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        },
+        {
+          "name": "Period 2 October-only application",
+          "start": "2026-12-21",
+          "end": "2027-01-08",
+          "timezone": "Asia/Tokyo",
+          "referenceOnly": true
+        }
+      ],
+      "fees": {
+        "referenceApplicationJPY": null,
+        "tuitionJPY": null,
+        "scholarships": null
+      },
+      "caution": "Online and postal submissions both required; April intake depends on actual qualifying award date. Confirm English science-track content."
+    }
+  },
+  "programs": {
+    "nag-sci": {
+      "programId": "nag-sci",
+      "routeId": "nagoya",
+      "intake": "October 2028",
+      "planningWindow": "November 2027",
+      "eligibility": "Recommended 38/42 (six subjects); HL Biology, Chemistry and Mathematics 6 or 7. Not a mandatory cutoff.",
+      "academicCategory": "direct",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/biological_ss/"
+        }
+      ],
+      "exceptions": {
+        "referenceRounds": [
+          "first"
+        ],
+        "referenceSubject": "Biology or Chemistry",
+        "note": "2027 first round only; confirm 2028."
+      },
+      "deadline2028": null
+    },
+    "nag-agr": {
+      "programId": "nag-agr",
+      "routeId": "nagoya",
+      "intake": "October 2028",
+      "planningWindow": "November 2027 or January 2028",
+      "eligibility": "Recommended 38/42; HL Biology, Chemistry and Mathematics 6 or 7. Not a mandatory cutoff.",
+      "academicCategory": "applied",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/biological/"
+        }
+      ],
+      "exceptions": {
+        "referenceSubject": "Biology or Chemistry",
+        "note": "Confirm which 2028 rounds are offered."
+      },
+      "deadline2028": null
+    },
+    "tsukuba": {
+      "programId": "tsukuba",
+      "routeId": "tsukuba",
+      "intake": "September 2028",
+      "planningWindow": "October–November 2027",
+      "eligibility": "Strong academic record and interest in biology. No fixed IB total verified. Confirm IB route and eligibility.",
+      "academicCategory": "direct",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://www.global.tsukuba.ac.jp/undergraduate/biology/"
+        }
+      ],
+      "exceptions": {},
+      "deadline2028": null
+    },
+    "kyushu": {
+      "programId": "kyushu",
+      "routeId": "kyushu",
+      "intake": "October 2028",
+      "planningWindow": "December 2027",
+      "eligibility": "Type B route accepts IB students from international schools in Japan. Confirm exact 2028 subject and score requirements.",
+      "academicCategory": "applied",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://ag.kyushu-u.ac.jp/english/undergraduate_school/for_examinee/"
+        }
+      ],
+      "exceptions": {},
+      "deadline2028": null
+    },
+    "tmu": {
+      "programId": "tmu",
+      "routeId": "tmu",
+      "intake": "April / October 2028",
+      "planningWindow": "Spring route: around August 2027; fall route: around April 2028",
+      "eligibility": "Spring IB method: diploma expected by March 31, 2028; mathematics and two of biology, chemistry, physics (any level). Your HL combination meets these subject requirements. TOEFL iBT or IELTS Academic taken from April 1, 2026; home tests not accepted.",
+      "academicCategory": "direct",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://globale.biol.se.tmu.ac.jp/page/admission"
+        },
+        {
+          "label": "2028 preliminary eligibility (pp. 1–2, 17–19)",
+          "url": "https://www.tmu.ac.jp/extra/download.html?d=assets%2Ffiles%2Fdownload%2Fentrance%2Fyokoku%2F2026%2F2028_tayou_EN.pdf"
+        }
+      ],
+      "exceptions": {
+        "ibSubjects": "Mathematics plus two of Biology, Chemistry, Physics (any level)."
+      },
+      "deadline2028": null
+    },
+    "tohoku": {
+      "programId": "tohoku",
+      "routeId": "tohoku",
+      "intake": "October 2028",
+      "planningWindow": "December 2027–January 2028 (fall route)",
+      "eligibility": "Current fall route accepts IB predicted scores; STEM includes two sciences with at least one HL. IELTS 6.0 minimum or eligible English exemption (2027).",
+      "academicCategory": "related",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://admissions.tohoku.ac.jp/en/admissions/undergraduate/gateway_college/"
+        }
+      ],
+      "exceptions": {},
+      "deadline2028": null
+    },
+    "hokkaido": {
+      "programId": "hokkaido",
+      "routeId": "hokkaido",
+      "intake": "October 2028",
+      "planningWindow": "November 2027 (estimate from 2027 entry schedule)",
+      "eligibility": "IB or another accepted qualification; 2027 eligibility restricts Japanese citizens and permanent residents. IB awarded in Japan may require another eligibility category.",
+      "academicCategory": "direct",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://www.oia.hokudai.ac.jp/isp/prospective-students/how-to-apply/"
+        }
+      ],
+      "exceptions": {},
+      "deadline2028": null
+    },
+    "tsukuba-agro": {
+      "programId": "tsukuba-agro",
+      "routeId": "tsukuba",
+      "intake": "September 2028",
+      "planningWindow": "October–November 2027 (estimate)",
+      "eligibility": "English TILES route. No fixed IB total verified. Check eligibility for an IB student residing in Japan.",
+      "academicCategory": "applied",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://www.global.tsukuba.ac.jp/undergraduate/agro-bio/"
+        },
+        {
+          "label": "Official TILES application guidelines",
+          "url": "https://ac.tsukuba.ac.jp/en/examinations/application-guidelines/"
+        }
+      ],
+      "exceptions": {},
+      "deadline2028": null
+    },
+    "kuas-applied": {
+      "programId": "kuas-applied",
+      "routeId": "kuas",
+      "intake": "September 2028",
+      "planningWindow": "October 2027–February 2028 (estimate; rolling)",
+      "eligibility": "IB accepted. High-school biology or chemistry; chemistry recommended for this department. No verified IB cutoff.",
+      "academicCategory": "applied",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://www.kuas.ac.jp/en/academics/bio/"
+        },
+        {
+          "label": "Official undergraduate eligibility",
+          "url": "https://www.kuas.ac.jp/en/admission/ug-eligibility/"
+        }
+      ],
+      "exceptions": {
+        "note": "High-school biology or chemistry; chemistry recommended."
+      },
+      "deadline2028": null
+    },
+    "kuas-environment": {
+      "programId": "kuas-environment",
+      "routeId": "kuas",
+      "intake": "September 2028",
+      "planningWindow": "October 2027–February 2028 (estimate; rolling)",
+      "eligibility": "IB accepted; high-school biology or chemistry. No fixed IB total verified.",
+      "academicCategory": "applied",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://www.kuas.ac.jp/en/academics/bio/"
+        },
+        {
+          "label": "Official undergraduate eligibility",
+          "url": "https://www.kuas.ac.jp/en/admission/ug-eligibility/"
+        }
+      ],
+      "exceptions": {
+        "note": "High-school biology or chemistry; verify department choice."
+      },
+      "deadline2028": null
+    },
+    "nag-chem": {
+      "programId": "nag-chem",
+      "routeId": "nagoya",
+      "intake": "October 2028",
+      "planningWindow": "November–December 2027 (estimate)",
+      "eligibility": "Recommended IB 38/42 and Mathematics HL and Chemistry HL 6 or 7; not a mandatory cutoff.",
+      "academicCategory": "related",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/chemistry/"
+        }
+      ],
+      "exceptions": {
+        "referenceSubject": "Math, Physics, Chemistry or Biology",
+        "note": "Chemistry rather than biology."
+      },
+      "deadline2028": null
+    },
+    "sophia-dgtech": {
+      "programId": "sophia-dgtech",
+      "routeId": "sophia",
+      "intake": "April / September 2028",
+      "planningWindow": "Check spring / fall application rounds for 2028",
+      "eligibility": "IB Math AA or AI HL and at least one of Physics, Chemistry or Biology HL. Your subject combination fits. No published minimum score/GPA.",
+      "academicCategory": "related",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://www.sophia.ac.jp/eng/academics/ug/ug_st/dgtech/"
+        },
+        {
+          "label": "Official eligibility",
+          "url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/dgtech/qual"
+        },
+        {
+          "label": "Application dates",
+          "url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/dgtech/w_h/"
+        }
+      ],
+      "exceptions": {},
+      "deadline2028": null
+    },
+    "hiroshima-igs": {
+      "programId": "hiroshima-igs",
+      "routeId": "hiroshima",
+      "intake": "April 2028",
+      "planningWindow": "Around October 2027 (estimate; routes vary)",
+      "eligibility": "English interdisciplinary undergraduate degree. Check IB route and eligibility for applicants studying in Japan; no verified IB cutoff.",
+      "academicCategory": "related",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://www.hiroshima-u.ac.jp/en/igs/curriculum/page02"
+        },
+        {
+          "label": "2027 admissions reference",
+          "url": "https://www.hiroshima-u.ac.jp/en/igs/admissions_2027"
+        }
+      ],
+      "exceptions": {},
+      "deadline2028": null
+    },
+    "tsukuba-geo": {
+      "programId": "tsukuba-geo",
+      "routeId": "tsukuba",
+      "intake": "September 2028",
+      "planningWindow": "October–November 2027 (estimate)",
+      "eligibility": "English BSc route aimed at non-Japanese passport holders. Check IB/education eligibility and requirements; no verified cutoff.",
+      "academicCategory": "related",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://www.global.tsukuba.ac.jp/undergraduate/geoscience/"
+        },
+        {
+          "label": "TILES admissions",
+          "url": "https://ac.tsukuba.ac.jp/en/examinations/application-guidelines/"
+        }
+      ],
+      "exceptions": {
+        "note": "Confirm program passport eligibility and science curriculum; geoscience rather than biology."
+      },
+      "deadline2028": null
+    },
+    "tmu-applied-chem": {
+      "programId": "tmu-applied-chem",
+      "routeId": "tmu",
+      "intake": "April / October 2028",
+      "planningWindow": "2027 for April 2028; 2028 for October intake (exact dates pending)",
+      "eligibility": "Preliminary 2028 rules accept IB chemistry, mathematics and physics or biology at any level. Your combination meets the subject rule. English test taken from April 1, 2026.",
+      "academicCategory": "related",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://www.tmu.ac.jp/english/education/english-taught_degree_programs/new-initiatives.html"
+        },
+        {
+          "label": "2028 preliminary eligibility (pp. 9–10, 26–27)",
+          "url": "https://www.tmu.ac.jp/extra/download.html?d=assets%2Ffiles%2Fdownload%2Fentrance%2Fyokoku%2F2026%2F2028_tayou_EN.pdf"
+        }
+      ],
+      "exceptions": {
+        "ibSubjects": "Mathematics, Chemistry and Physics or Biology (any level)."
+      },
+      "deadline2028": null
+    },
+    "tmu-geo": {
+      "programId": "tmu-geo",
+      "routeId": "tmu",
+      "intake": "April / October 2028",
+      "planningWindow": "2027 for April 2028; 2028 for October intake (exact dates pending)",
+      "eligibility": "2028 spring IB route requires mathematics plus two of geography, chemistry, physics and ESS. Current subjects include only chemistry from that list. SAT/ACT is an alternative.",
+      "academicCategory": "related",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://www.tmu.ac.jp/english/education/english-taught_degree_programs/new-initiatives.html"
+        },
+        {
+          "label": "2028 preliminary eligibility (pp. 3–5, 20–22)",
+          "url": "https://www.tmu.ac.jp/extra/download.html?d=assets%2Ffiles%2Fdownload%2Fentrance%2Fyokoku%2F2026%2F2028_tayou_EN.pdf"
+        }
+      ],
+      "exceptions": {
+        "ibSubjects": "Mathematics and two of Geography, Chemistry, Physics, ESS; a different qualification route may be necessary."
+      },
+      "deadline2028": null
+    },
+    "okayama-discovery": {
+      "programId": "okayama-discovery",
+      "routeId": "okayama",
+      "intake": "Check 2028 intake",
+      "planningWindow": "October 2027 or December 2027–January 2028 (estimate from 2027 reference)",
+      "eligibility": "English-track interdisciplinary undergraduate degree. Confirm eligibility for IB students in Japan; no verified IB cutoff.",
+      "academicCategory": "related",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://discovery.okayama-u.ac.jp/en/about_discovery/%E3%80%80program-overview/program_overview/transdisciplinary_sciences/"
+        }
+      ],
+      "exceptions": {},
+      "deadline2028": null
+    },
+    "nag-chem-eng": {
+      "programId": "nag-chem-eng",
+      "routeId": "nagoya",
+      "intake": "October 2028",
+      "planningWindow": "November–December 2027 or January 2028 (estimate)",
+      "eligibility": "Recommended IB 38/42 and Mathematics, Chemistry and Biology HL 6 or 7. Not a mandatory cutoff.",
+      "academicCategory": "related",
+      "programSources": [
+        {
+          "label": "Official program",
+          "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/chemistry_se/"
+        }
+      ],
+      "exceptions": {
+        "referenceSubject": "Math, Physics or Chemistry",
+        "note": "Engineering chemistry rather than biology."
+      },
+      "deadline2028": null
+    }
+  }
+}
