@@ -211,7 +211,7 @@ function rememberToken(token,remember){
 }
 function setupHeader(){
  document.body.classList.remove('connected');
- document.getElementById('shell').innerHTML='<div class="header-inner"><div><p class="eyebrow">JAPAN · 2028 ADMISSION</p><h1>My University</h1></div><span class="version">v4.1</span></div>';
+ document.getElementById('shell').innerHTML='<div class="header-inner"><div><p class="eyebrow">JAPAN · 2028 ADMISSION</p><h1>My University</h1></div><span class="version">v4.2</span></div>';
 }
 function setup(message=''){
  setupHeader();
