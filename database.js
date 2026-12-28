@@ -88,6 +88,47 @@ const TrackerDB=(()=>{
     if(g!==generation||!ready)throw Error('Disconnected.');
     return new Blob([bytes],{type:'application/pdf'});
   }
-  function disconnect(){generation++;ready=false;token="";branch="";sha=null;current=null;queue=Promise.resolve();schoolSHA=null;schoolReadOK=false;schoolCurrent=null;schoolQueue=Promise.resolve()}
-  return {connect,initialize,save,history,recover,disconnect,schoolRead,schoolAppend,schoolArchiveRead,schoolReportRead,repo:REPO};
+  // Study progress lives in a distinct private file. Never modify any marks or school archive.
+  const STUDY_PATH='study.json';
+  let studySHA=null,studyReadOK=false,studyCurrent=null,studyQueue=Promise.resolve();
+  function checkStudy(d){
+    const obj=x=>!!x&&typeof x==='object'&&!Array.isArray(x), date=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x);
+    const key=x=>typeof x==='string'&&/^[a-z0-9:_-]{1,180}$/i.test(x);
+    if(!obj(d)||d.format!=='ibstudy-study-v1'||!Array.isArray(d.terms)||!obj(d.topics)||!(d.japaneseVariant===null||['language-b','ab-initio','language-a-langlit','language-a-lit'].includes(d.japaneseVariant)))throw Error('Unknown study data format. Nothing overwritten.');
+    if(d.terms.some(t=>!obj(t)||typeof t.id!=='string'||!t.id||typeof t.label!=='string'||!t.label||!(t.recordId===null||typeof t.recordId==='string')||!(t.date===''||date(t.date))||!obj(t.topics)||Object.values(t.topics).some(a=>!Array.isArray(a)||a.some(k=>!key(k))))||new Set(d.terms.map(t=>t.id)).size!==d.terms.length)throw Error('Invalid study term data. Nothing overwritten.');
+    for(const [k,t] of Object.entries(d.topics)){
+      if(!key(k)||!obj(t)||!['not-started','studying','understood','practiced','exam-ready'].includes(t.status)||!Array.isArray(t.attempts)||typeof t.note!=='string'||
+      t.attempts.some(a=>!obj(a)||typeof a.id!=='string'||!date(a.date)||typeof a.recordedAt!=='string'||!Number.isFinite(Date.parse(a.recordedAt))||!Number.isFinite(a.score)||!Number.isFinite(a.max)||a.score<0||a.max<=0||a.score>a.max||!(a.termId===null||typeof a.termId==='string'))||new Set(t.attempts.map(a=>a.id)).size!==t.attempts.length)throw Error('Invalid topic progress. Nothing overwritten.');
+    }
+  }
+  async function studyRead(){
+    if(!ready)throw Error('Connect to GitHub first.');
+    const g=generation;await studyQueue.catch(()=>{});studyReadOK=false;await verifyPrivate();
+    let f;try{f=await api('/contents/'+STUDY_PATH+'?ref='+encodeURIComponent(branch))}catch(e){
+      if(e.status!==404)throw e;
+      const root=await api('/contents?ref='+encodeURIComponent(branch));
+      if(!Array.isArray(root)||root.some(x=>x.name===STUDY_PATH))throw Error('Study data could not be read. No changes made.');
+      if(g!==generation||!ready)throw Error('Disconnected.');
+      studySHA=null;studyCurrent=null;studyReadOK=true;return null;
+    }
+    if(g!==generation||!ready)throw Error('Disconnected.');
+    const d=decodeSchool(f);checkStudy(d);studySHA=f.sha;studyCurrent=clone(d);studyReadOK=true;return clone(d);
+  }
+  function studySave(value){
+    const snapshot=clone(value),g=generation;
+    const job=studyQueue.catch(()=>{}).then(async()=>{
+      if(!ready||g!==generation||!studyReadOK)throw Error('Reload study data first.');
+      checkStudy(snapshot);
+      if(studyCurrent&&(studyCurrent.terms.some(t=>!snapshot.terms.some(n=>n.id===t.id))||Object.entries(studyCurrent.topics).some(([k,t])=>!snapshot.topics[k]||t.attempts.some(a=>!snapshot.topics[k].attempts.some(n=>n.id===a.id)))))throw Error('Save blocked: would remove existing study progress.');
+      if(studyCurrent&&JSON.stringify(studyCurrent)===JSON.stringify(snapshot))return clone(studyCurrent);
+      await verifyPrivate();if(g!==generation||!ready)throw Error('Disconnected.');
+      const result=await api('/contents/'+STUDY_PATH,{method:'PUT',body:{message:'Save IB study progress',content:encode(snapshot),branch,...(studySHA?{sha:studySHA}:{})}});
+      if(!result.content?.sha)throw Error('GitHub did not confirm study save. Reload before continuing.');
+      if(g!==generation||!ready)throw Error('Disconnected.');
+      studySHA=result.content.sha;studyCurrent=snapshot;return clone(snapshot);
+    });studyQueue=job;return job;
+  }
+  function disconnect(){generation++;ready=false;token="";branch="";sha=null;current=null;queue=Promise.resolve();schoolSHA=null;schoolReadOK=false;schoolCurrent=null;schoolQueue=Promise.resolve();studySHA=null;studyReadOK=false;studyCurrent=null;studyQueue=Promise.resolve()}
+  return {connect,initialize,save,history,recover,disconnect,schoolRead,schoolAppend,schoolArchiveRead,schoolReportRead,studyRead,studySave,repo:REPO};
 })();
+
