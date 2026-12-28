@@ -211,3 +211,8 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
 :root[data-theme="dark"] .button.danger{background:var(--surface);color:var(--danger-ink)}
 :root[data-theme="dark"] .hero{background:#163b3d;color:#fff}
 :root[data-theme="dark"] .hero .button{background:#d0f3e4;color:#102821;border-color:#d0f3e4}
+
+/* v4.4 — one full-width row per profile field. */
+.formgrid.profile-fields{grid-template-columns:minmax(0,1fr);gap:14px}
+.profile-fields .field{min-width:0}
+.profile-fields .field input,.profile-fields .field select{width:100%;min-width:0}
