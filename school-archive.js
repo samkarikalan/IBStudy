@@ -43,8 +43,40 @@ const SchoolArchive=(()=>{
   }
   return rows.filter(x=>!rows.some(y=>y!==x&&x.includes(y)));
  }
+
+ function attendance(s){
+  const t=source(s),semesterMatch=t.match(/Semester Attendance[\s\S]{0,40}?(\d+(?:\.\d+)?)\s*%/i);
+  const percent=x=>x!=null&&x!==''&&Number.isFinite(Number(x))&&Number(x)>=0&&Number(x)<=100?Number(x):null;
+  const block=t.match(/CURRENT MONTH ATTENDANCE([\s\S]*?)(?:MONTH AT A GLANCE|$)/i)?.[1]||'';
+  const lines=block.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  const metrics=[['working','Working days'],['holidays','Holidays'],['present','Days present'],['absent','Days absent'],['overall','Overall attendance till date %']].map(([key,label])=>{
+   const pattern=label.replace(/\s+/g,'\\s+'),exact=new RegExp('^'+pattern+'$','i');
+   const same=new RegExp('^'+pattern+'\\s*:?\\s*(\\d+(?:\\.\\d+)?)(?:\\s*%)?$','i');
+   const before=new RegExp('^(\\d+(?:\\.\\d+)?)(?:\\s*%)?\\s+'+pattern+'$','i');
+   let value=null;
+   for(let i=0;i<lines.length;i++){
+    const m=lines[i].match(same)||lines[i].match(before);
+    const next=exact.test(lines[i])?lines[i+1]?.match(/^(\d+(?:\.\d+)?)\s*%?$/):null;
+    if(m||next){const n=Number((m||next)[1]);if(key==='overall'?percent(n)!=null:Number.isInteger(n)&&n>=0&&n<=31){value=n;break}}
+   }
+   return {key,label:key==='overall'?'Overall attendance':label,value};
+  });
+  const monthMatch=t.match(/MONTH AT A GLANCE\s+([A-Za-z]+)\s+(\d{4})/i);
+  let calendar=null;
+  if(monthMatch){
+   const short=monthMatch[1].slice(0,3).toLowerCase(),month=months.findIndex(x=>x.toLowerCase()===short),year=Number(monthMatch[2]);
+   if(month>=0&&year>=1900&&year<=2200){
+    const first=new Date(Date.UTC(year,month,1)).getUTCDay(),last=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+    const size=Math.ceil((first+last)/7)*7;
+    calendar={label:new Date(Date.UTC(year,month,1)).toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}),days:Array.from({length:size},(_,i)=>i-first>=0&&i-first<last?i-first+1:null)};
+   }
+  }
+  const semester=percent(semesterMatch?.[1]),hasCounts=metrics.some(x=>['working','present','absent'].includes(x.key)&&x.value!==null);
+  return {semester,metrics,calendar,hasCounts};
+ }
+
  function raw(s){return [s?.rawText,s?.visibleFrameView].filter(Boolean).join('\n\n');}
- return {labels,section,status,schedule,fees,notices,raw};
+ return {labels,section,status,schedule,fees,notices,raw,attendance};
 })();
 
 // Archive-facing screens share the existing navigation, theme and card styles.
@@ -107,6 +139,7 @@ function schoolServices(){return archiveRows(['fees-summary','bus-details'])}
 function schoolArchive(){const keys=[...new Set([...(archiveData()?.sections||[]).map(s=>s.key),...(archiveData()?.coverage?.unavailable||[]).map(s=>s.key)])];return archiveStateCard()+archiveRows(keys)}
 function schoolDetail(){
  const k=archiveSelected,s=SchoolArchive.section(archiveData(),k),st=SchoolArchive.status(archiveData(),k);
+ if(k==='attendance')return schoolAttendance();
  let body='';
  if(k==='fees-summary'&&s){
   const f=SchoolArchive.fees(s),yen=x=>'¥'+Number(x.replace(/,/g,'')).toLocaleString('en-US');
