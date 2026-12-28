@@ -59,6 +59,35 @@ const TrackerDB=(()=>{
       schoolSHA=result.content.sha;schoolCurrent=clone(next);return clone(next);
     });schoolQueue=job;return job;
   }
+  // The raw archive and report files are read-only, separate from tracker.json and school.json.
+  async function schoolArchiveRead(){
+    if(!ready)throw Error('Connect to GitHub first.');
+    const g=generation;await verifyPrivate();
+    let f;try{f=await api('/contents/mygiis-raw.json?ref='+encodeURIComponent(branch))}catch(e){
+      if(e.status!==404)throw e;
+      const root=await api('/contents?ref='+encodeURIComponent(branch));
+      if(!Array.isArray(root)||root.some(x=>x.name==='mygiis-raw.json'))throw Error('Archive cannot be read.');
+      if(g!==generation||!ready)throw Error('Disconnected.');return null;
+    }
+    if(g!==generation||!ready)throw Error('Disconnected.');
+    const data=decodeSchool(f);
+    if(data?.format!=='ibstudy-mygiis-raw-v1'||!Array.isArray(data.sections)||!Array.isArray(data.documents)||!Number.isFinite(Date.parse(data.capturedAt)))throw Error('Unknown school archive format.');
+    return {sha:f.sha,data};
+  }
+  async function schoolReportRead(doc){
+    if(!ready)throw Error('Connect to GitHub first.');
+    const g=generation;
+    if(!doc||!/^reports\/mygiis\/[a-zA-Z0-9._-]+\.pdf$/.test(doc.path)||!/^([a-f0-9]{40})$/.test(doc.gitBlobSha)||!/^([a-f0-9]{64})$/.test(doc.sha256)||!Number.isSafeInteger(doc.bytes)||doc.bytes<5||doc.bytes>20*1024*1024)throw Error('Invalid archived PDF metadata.');
+    const f=await api('/git/blobs/'+doc.gitBlobSha);
+    if(g!==generation||!ready)throw Error('Disconnected.');
+    if(f.sha!==doc.gitBlobSha||f.encoding!=='base64'||typeof f.content!=='string')throw Error('Invalid PDF response.');
+    const bytes=Uint8Array.from(atob(f.content.replace(/\s/g,'')),c=>c.charCodeAt(0));
+    if(bytes.length!==doc.bytes||new TextDecoder().decode(bytes.slice(0,5))!=='%PDF-')throw Error('Archived PDF size or type mismatch.');
+    const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+    if(digest!==doc.sha256)throw Error('Archived PDF checksum mismatch.');
+    if(g!==generation||!ready)throw Error('Disconnected.');
+    return new Blob([bytes],{type:'application/pdf'});
+  }
   function disconnect(){generation++;ready=false;token="";branch="";sha=null;current=null;queue=Promise.resolve();schoolSHA=null;schoolReadOK=false;schoolCurrent=null;schoolQueue=Promise.resolve()}
-  return {connect,initialize,save,history,recover,disconnect,schoolRead,schoolAppend,repo:REPO};
+  return {connect,initialize,save,history,recover,disconnect,schoolRead,schoolAppend,schoolArchiveRead,schoolReportRead,repo:REPO};
 })();

@@ -228,3 +228,7 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
 
 /* v4.7 — school sync controls use full-width rows. */
 .school-action+.button,.school-status .button+.button{margin-top:10px}
+
+/* School archive: preserve phone-first single-column navigation and both themes. */
+.archive-text{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;max-width:100%;font-size:var(--type-body,16px);line-height:1.55;padding:10px 0}
+.archive-raw summary{padding:10px 0;cursor:pointer;font-weight:600}
