@@ -1,6 +1,6 @@
 {
   "format": "ibstudy-materials-pilot-v1",
-  "version": "2026-12-29.1",
+  "version": "2026-12-29.2",
   "reviewed": "2026-12-29",
   "syllabusCatalogVersion": "2026-12-28.1",
   "scope": {
@@ -517,5 +517,184 @@
       "type": "official-IB"
     }
   ],
-  "licenseNote": "Original notes and self-checks authored for this pilot. External resources remain on their own websites; no proprietary question banks, textbook files, or school-owned worksheets are copied. No student details."
+  "licenseNote": "Original notes and self-checks authored for this pilot. External resources remain on their own websites; no proprietary question banks, textbook files, or school-owned worksheets are copied. No student details.",
+  "schoolReferenceReview": {
+    "reviewed": "2026-12-29",
+    "purpose": "Public IB DP school curriculum and teaching-sequence cross-check for supplementary next-term resources, not school-specific GIIS syllabus confirmation.",
+    "termSequenceVerified": false,
+    "primaryProvisionalSequence": "Tokyo Metropolitan Kokusai High School remains the reference for the existing provisional DP1 schedule. None of the seven additional schools reviewed supplied a verified Jan–Mar DP1 topic sequence in sources reviewed.",
+    "schools": [
+      {
+        "id": "kist",
+        "name": "K. International School Tokyo",
+        "dp": true,
+        "match": "all-six-subject-levels-listed-individually",
+        "subjects": [
+          "bio",
+          "chem",
+          "math",
+          "eng",
+          "jpn",
+          "bus"
+        ],
+        "sources": [
+          {
+            "title": "Diploma subject options 2025–27",
+            "url": "https://www.kist.ed.jp/learning-at-kist/dp/diploma-subject-options/"
+          },
+          {
+            "title": "School profile 2025–26",
+            "url": "https://www.kist.ed.jp/wp-content/uploads/2026/05/KIST-School-Profile-2025-2026.pdf"
+          }
+        ],
+        "finding": "All six subject areas at relevant levels listed individually; elective blocks may prevent identical combinations. January–June second semester identified, no detailed DP1 topic sequence verified.",
+        "use": "Subject/level cross-check"
+      },
+      {
+        "id": "tis",
+        "name": "Tokyo International School",
+        "dp": true,
+        "match": "all-six-subject-levels-listed-individually",
+        "subjects": [
+          "bio",
+          "chem",
+          "math",
+          "eng",
+          "jpn",
+          "bus"
+        ],
+        "sources": [
+          {
+            "title": "DP programme",
+            "url": "https://tokyois.com/learning/dp/"
+          },
+          {
+            "title": "2026–27 DP guide (school-linked PDF), pages 4–7",
+            "url": "https://drive.google.com/file/d/1TsijnF13DNYa5KVKIU0d0e1rFazZd6OG/view"
+          },
+          {
+            "title": "IB school directory",
+            "url": "https://ibo.org/programmes/find-an-ib-school/ibap/t/tokyo-international-school/"
+          }
+        ],
+        "finding": "Guide confirms all relevant individual levels, lists Japanese A/B/ab initio variants; school uses Toddle for course units, resources and assessments. Public guide has no DP1 topic-by-term sequence.",
+        "use": "Subject/level and assessment approach cross-check"
+      },
+      {
+        "id": "aoba",
+        "name": "Aoba-Japan International School",
+        "dp": true,
+        "match": "all-six-subject-areas-registered-levels-not-confirmed",
+        "subjects": [
+          "bio",
+          "chem",
+          "math",
+          "eng",
+          "jpn",
+          "bus"
+        ],
+        "sources": [
+          {
+            "title": "IB Diploma Programme",
+            "url": "https://japaninternationalschool.com/academic-programs/ibdp"
+          },
+          {
+            "title": "IB school directory",
+            "url": "https://www.ibo.org/school/049127/"
+          }
+        ],
+        "finding": "IB listing includes all six subject areas; exact levels and January–March teaching order not established by reviewed sources.",
+        "use": "Subject-area cross-check"
+      },
+      {
+        "id": "malvern",
+        "name": "Malvern College Tokyo",
+        "dp": true,
+        "match": "subject-match-not-verified",
+        "subjects": [],
+        "sources": [
+          {
+            "title": "Sixth form curriculum",
+            "url": "https://www.malverncollegetokyo.jp/curriculum-en/sixthform/"
+          },
+          {
+            "title": "IB school directory",
+            "url": "https://ibo.org/en/school/063505"
+          }
+        ],
+        "finding": "DP authorization dated 21 April 2026; detailed subject-level options and term topic plan not verified.",
+        "use": "Monitor new programme"
+      },
+      {
+        "id": "seisen",
+        "name": "Seisen International School",
+        "dp": true,
+        "match": "partial-level-match",
+        "subjects": [
+          "bio",
+          "chem",
+          "math",
+          "jpn"
+        ],
+        "sources": [
+          {
+            "title": "DP course descriptions (Chemistry HL and course index)",
+            "url": "https://www.seisen.com/academics/international-baccalaureate/curriculum/~board/dp-courses/post/chemistry-hl"
+          },
+          {
+            "title": "Public DP handbook (older edition; course overviews only)",
+            "url": "https://resources.finalsite.net/images/v1661134341/seisencom/ixztftdjli3ggdqmhvxt/DPHandbook.pdf"
+          },
+          {
+            "title": "IB school directory",
+            "url": "https://ibo.org/school/000399/"
+          }
+        ],
+        "finding": "Public course index lists Biology HL, Chemistry HL, Mathematics AA HL and Japanese options. English Literature SL is not identical to English A Language & Literature SL; Business Management not verified in course index. No term-level topic sequence verified.",
+        "use": "Science and mathematics course descriptions; older handbook not authoritative for current exam rules"
+      },
+      {
+        "id": "cis",
+        "name": "Canadian International School Tokyo",
+        "dp": false,
+        "match": "not-ib-dp",
+        "subjects": [],
+        "sources": [
+          {
+            "title": "Accreditation",
+            "url": "https://www.cisjapan.net/accreditation/"
+          }
+        ],
+        "finding": "IB Primary Years Programme; high school uses Prince Edward Island Canadian curriculum.",
+        "use": "Exclude from IB DP term-sequence evidence"
+      },
+      {
+        "id": "yis",
+        "name": "Yokohama International School",
+        "dp": true,
+        "match": "all-six-subject-areas-registered-levels-not-confirmed",
+        "subjects": [
+          "bio",
+          "chem",
+          "math",
+          "eng",
+          "jpn",
+          "bus"
+        ],
+        "sources": [
+          {
+            "title": "High school learning",
+            "url": "https://yis.ac.jp/learning/high-school/"
+          },
+          {
+            "title": "IB school directory",
+            "url": "https://www.ibo.org/programmes/find-an-ib-school/ibap/y/yokohama-international-school/"
+          }
+        ],
+        "finding": "IB directory lists all six subject areas; exact level combinations and DP1 term topic order not verified. Public learning guide on high-school page is MYP, not DP.",
+        "use": "Subject-area cross-check"
+      }
+    ],
+    "materialPolicy": "Links and original review summaries only. No school worksheets, protected textbooks, credentials or student data collected."
+  }
 }
