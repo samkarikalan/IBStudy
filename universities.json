@@ -1,0 +1,740 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026-12-28.1",
+  "lastReviewed": "2026-12-28",
+  "admissionYear": 2028,
+  "programs": [
+    {
+      "id": "nag-sci",
+      "name": "Nagoya University",
+      "city": "Nagoya · National",
+      "program": "Biological Science — School of Science",
+      "fit": "Direct biology degree",
+      "target": 38,
+      "hl": 6,
+      "window": "November 2027",
+      "intake": "October 2028",
+      "official": "Recommended 38/42 (six subjects); HL Biology, Chemistry and Mathematics 6 or 7. Not a mandatory cutoff.",
+      "selection": "Academic records, essays, recommendations, interview and oral examination. SAT optional; English proof or eligible exemption.",
+      "caution": "2027 first round only. G30 eligibility depends on education background; confirm your school qualifies. Published 2026 biology admission rate: 5%.",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/biological_ss/",
+      "category": "direct",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "language": "English-taught degree route",
+      "cycle": "2027 reference",
+      "reviewed": "2026-12-28",
+      "satPolicy": "IB route accepted; SAT not additionally mandatory",
+      "english": "English proof or eligible exemption",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/biological_ss/"
+        }
+      ],
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "nag-agr",
+      "name": "Nagoya University",
+      "city": "Nagoya · National",
+      "program": "Biological Science — Agricultural Sciences",
+      "fit": "Applied biology / biotechnology",
+      "target": 38,
+      "hl": 6,
+      "window": "November 2027 or January 2028",
+      "intake": "October 2028",
+      "official": "Recommended 38/42; HL Biology, Chemistry and Mathematics 6 or 7. Not a mandatory cutoff.",
+      "selection": "Document screening, interview and oral examination. SAT optional; English proof or eligible exemption.",
+      "caution": "Check whether both application rounds are offered for 2028. Published 2026 admission rate: 5%. Nagoya may restrict multiple program applications.",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/biological/",
+      "category": "applied",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "language": "English-taught degree route",
+      "cycle": "2027 reference",
+      "reviewed": "2026-12-28",
+      "satPolicy": "IB route accepted; SAT not additionally mandatory",
+      "english": "English proof or eligible exemption",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/biological/"
+        }
+      ],
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "tsukuba",
+      "name": "University of Tsukuba",
+      "city": "Ibaraki · National",
+      "program": "Biological Sciences",
+      "fit": "Direct biology degree",
+      "window": "October–November 2027",
+      "intake": "September 2028",
+      "official": "Strong academic record and interest in biology. No fixed IB total verified. Confirm IB route and eligibility.",
+      "selection": "Documents, study plan and interview. English proficiency evidence may be required.",
+      "caution": "Human and medical biology are not available in English. Some advanced fields are Japanese-medium.",
+      "url": "https://www.global.tsukuba.ac.jp/undergraduate/biology/",
+      "category": "direct",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "language": "English-taught degree route",
+      "cycle": "2027 reference",
+      "reviewed": "2026-12-28",
+      "satPolicy": "Check official IB method; no separate SAT threshold recorded",
+      "english": "Check accepted English test or exemption in current guide",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://www.global.tsukuba.ac.jp/undergraduate/biology/"
+        }
+      ],
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "kyushu",
+      "name": "Kyushu University",
+      "city": "Fukuoka · National",
+      "program": "Bioresource and Bioenvironment",
+      "fit": "Applied biological sciences",
+      "window": "December 2027",
+      "intake": "October 2028",
+      "official": "Type B route accepts IB students from international schools in Japan. Confirm exact 2028 subject and score requirements.",
+      "selection": "Standardized qualification (IB route), documents and interview; verify English testing requirements.",
+      "caution": "No verified IB cutoff in this tracker; check official Type B guide.",
+      "url": "https://ag.kyushu-u.ac.jp/english/undergraduate_school/for_examinee/",
+      "category": "applied",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "language": "English-taught degree route",
+      "cycle": "2027 reference",
+      "reviewed": "2026-12-28",
+      "satPolicy": "Check official IB method; no separate SAT threshold recorded",
+      "english": "Check accepted English test or exemption in current guide",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://ag.kyushu-u.ac.jp/english/undergraduate_school/for_examinee/"
+        }
+      ],
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "tmu",
+      "name": "Tokyo Metropolitan University",
+      "city": "Tokyo · Public",
+      "program": "Biological Sciences",
+      "fit": "Direct biology degree",
+      "window": "Spring route: around August 2027; fall route: around April 2028",
+      "intake": "April / October 2028",
+      "official": "Spring IB method: diploma expected by March 31, 2028; mathematics and two of biology, chemistry, physics (any level). Your HL combination meets these subject requirements. TOEFL iBT or IELTS Academic taken from April 1, 2026; home tests not accepted.",
+      "selection": "IB final or predicted score, essay and interview including oral questions. No numerical IB cutoff verified.",
+      "caution": "Spring route fits March diploma completion. Fall route has different qualification dates; March 2028 may qualify under Japanese school education route but not the April–September IB qualification window alone. Confirm your school classification and diploma award date.",
+      "url": "https://globale.biol.se.tmu.ac.jp/page/admission",
+      "category": "direct",
+      "verified": "2028 preliminary eligibility · reviewed 2026-12-28",
+      "language": "English-taught degree route",
+      "cycle": "2028 preliminary",
+      "reviewed": "2026-12-28",
+      "satPolicy": "SAT/ACT alternative to IB; not both",
+      "english": "TOEFL iBT or IELTS Academic required; home tests not accepted.",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://globale.biol.se.tmu.ac.jp/page/admission"
+        },
+        {
+          "label": "2028 preliminary eligibility (pp. 1–2, 17–19)",
+          "url": "https://www.tmu.ac.jp/extra/download.html?d=assets%2Ffiles%2Fdownload%2Fentrance%2Fyokoku%2F2026%2F2028_tayou_EN.pdf"
+        }
+      ],
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "tohoku",
+      "name": "Tohoku University",
+      "city": "Sendai · National",
+      "program": "Gateway College — STEM pathway",
+      "fit": "Interdisciplinary / later specialization",
+      "window": "December 2027–January 2028 (fall route)",
+      "intake": "October 2028",
+      "official": "Current fall route accepts IB predicted scores; STEM includes two sciences with at least one HL. IELTS 6.0 minimum or eligible English exemption (2027).",
+      "selection": "Documents, online written exam and interview in English for fall route. Spring route is mainly Japanese.",
+      "caution": "English Gateway program begins in 2027; specialized major from third year. Biology specialization and full English delivery need confirmation. Previous FGL Marine Biology stopped admitting after 2026.",
+      "url": "https://admissions.tohoku.ac.jp/en/admissions/undergraduate/gateway_college/",
+      "category": "related",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "language": "English-taught Gateway pathway; biology major language/availability to confirm",
+      "cycle": "2027 reference",
+      "reviewed": "2026-12-28",
+      "satPolicy": "IB predicted grades accepted as an alternative to SAT/ACT etc.",
+      "english": "IELTS 6.0 or TOEFL iBT 80 (4.0 new scale), DET 110 or other listed alternatives; eligible official-format exemption. IB English SL alone is not evidence.",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://admissions.tohoku.ac.jp/en/admissions/undergraduate/gateway_college/"
+        }
+      ],
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "hokkaido",
+      "name": "Hokkaido University",
+      "city": "Sapporo · National",
+      "program": "Integrated Science Program — Biology",
+      "fit": "Science / later specialization",
+      "window": "December 2027",
+      "intake": "October 2028",
+      "official": "IB or another accepted qualification; 2027 eligibility restricts Japanese citizens and permanent residents. IB awarded in Japan may require another eligibility category.",
+      "selection": "Check official ISP guideline for academic/English evidence and screening.",
+      "caution": "Confirm nationality, residency and school accreditation before considering this option.",
+      "url": "https://www.oia.hokudai.ac.jp/isp/prospective-students/how-to-apply/",
+      "category": "direct",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "language": "English-taught degree route",
+      "cycle": "2027 reference",
+      "reviewed": "2026-12-28",
+      "satPolicy": "Check official IB method; no separate SAT threshold recorded",
+      "english": "Check accepted English test or exemption in current guide",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://www.oia.hokudai.ac.jp/isp/prospective-students/how-to-apply/"
+        }
+      ],
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "tsukuba-agro",
+      "name": "University of Tsukuba",
+      "city": "Ibaraki · National",
+      "program": "Agro-Biological Resource Sciences",
+      "category": "applied",
+      "fit": "Agriculture, food science, biotechnology",
+      "window": "October–November 2027 (estimate)",
+      "intake": "September 2028",
+      "official": "English TILES route. No fixed IB total verified. Check eligibility for an IB student residing in Japan.",
+      "selection": "Academic records, study plan, financial plan and online interview; confirm English evidence.",
+      "caution": "2028 application dates not yet confirmed.",
+      "url": "https://www.global.tsukuba.ac.jp/undergraduate/agro-bio/",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://www.global.tsukuba.ac.jp/undergraduate/agro-bio/"
+        },
+        {
+          "label": "Official TILES application guidelines",
+          "url": "https://ac.tsukuba.ac.jp/en/examinations/application-guidelines/"
+        }
+      ],
+      "cycle": "2027 reference",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "reviewed": "2026-12-28",
+      "language": "English-taught degree route",
+      "english": "Check English test requirements and exemptions in the official guide",
+      "satPolicy": "Check accepted IB route and alternatives in official guide",
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "kuas-applied",
+      "name": "Kyoto University of Advanced Science",
+      "city": "Kameoka, Kyoto · Private",
+      "program": "Applied Biological Sciences — Bioenvironmental Sciences",
+      "category": "applied",
+      "fit": "Microbiology, biotechnology, food and life sciences",
+      "window": "October 2027–February 2028 (estimate; rolling)",
+      "intake": "September 2028",
+      "official": "IB accepted. High-school biology or chemistry; chemistry recommended for this department. No verified IB cutoff.",
+      "selection": "Academic documents, English evidence and screening according to admission outline.",
+      "caution": "Both departments award Bachelor of Bioenvironmental Sciences; confirm department choice and deadlines. Early applications recommended.",
+      "url": "https://www.kuas.ac.jp/en/academics/bio/",
+      "english": "IELTS 6.0 or TOEFL iBT 80; alternative accepted tests or qualifying English-taught IB exemption",
+      "satPolicy": "IB qualification accepted; consult current standardized test policy",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://www.kuas.ac.jp/en/academics/bio/"
+        },
+        {
+          "label": "Official undergraduate eligibility",
+          "url": "https://www.kuas.ac.jp/en/admission/ug-eligibility/"
+        }
+      ],
+      "cycle": "2027 reference",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "reviewed": "2026-12-28",
+      "language": "English-taught degree route",
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "kuas-environment",
+      "name": "Kyoto University of Advanced Science",
+      "city": "Kameoka, Kyoto · Private",
+      "program": "Environmental and Bioresource Sciences — Bioenvironmental Sciences",
+      "category": "applied",
+      "fit": "Ecology, agriculture, biodiversity and environmental biology",
+      "window": "October 2027–February 2028 (estimate; rolling)",
+      "intake": "September 2028",
+      "official": "IB accepted; high-school biology or chemistry. No fixed IB total verified.",
+      "selection": "Academic documents, English evidence and screening.",
+      "caution": "Same English bachelor faculty as Applied Biological Sciences; confirm department choice.",
+      "url": "https://www.kuas.ac.jp/en/academics/bio/",
+      "english": "IELTS 6.0 or TOEFL iBT 80; alternative tests or qualifying English-taught IB exemption",
+      "satPolicy": "IB qualification accepted; consult current standardized test policy",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://www.kuas.ac.jp/en/academics/bio/"
+        },
+        {
+          "label": "Official undergraduate eligibility",
+          "url": "https://www.kuas.ac.jp/en/admission/ug-eligibility/"
+        }
+      ],
+      "cycle": "2027 reference",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "reviewed": "2026-12-28",
+      "language": "English-taught degree route",
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "nag-chem",
+      "name": "Nagoya University",
+      "city": "Nagoya · National",
+      "program": "Chemistry — School of Science (biological chemistry research)",
+      "category": "related",
+      "fit": "Chemistry, biochemistry and molecular research",
+      "window": "November–December 2027 (estimate)",
+      "intake": "October 2028",
+      "official": "Recommended IB 38/42 and Mathematics HL and Chemistry HL 6 or 7; not a mandatory cutoff.",
+      "selection": "Documents, interview and oral examination. English proof or eligible exemption.",
+      "caution": "Chemistry degree, not a biology degree. Check 2028 application rounds and school eligibility.",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/chemistry/",
+      "target": 38,
+      "hl": 6,
+      "hlSubjects": [
+        "chem",
+        "math"
+      ],
+      "satPolicy": "IB route accepted; SAT not additionally mandatory",
+      "cycle": "2027 reference",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "reviewed": "2026-12-28",
+      "language": "English-taught degree route",
+      "english": "Check English test requirements and exemptions in the official guide",
+      "thresholdType": "recommended",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/chemistry/"
+        }
+      ],
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "sophia-dgtech",
+      "name": "Sophia University",
+      "city": "Tokyo · Private",
+      "program": "Digital Green Technology (DGTech)",
+      "category": "related",
+      "fit": "Engineering, life sciences, applied chemistry and data science",
+      "window": "Check spring / fall application rounds for 2028",
+      "intake": "April / September 2028",
+      "official": "IB Math AA or AI HL and at least one of Physics, Chemistry or Biology HL. Your subject combination fits. No published minimum score/GPA.",
+      "selection": "Predicted or final IB, transcripts, essay, two recommendations and English test evidence (check exemptions).",
+      "caution": "Bachelor of Engineering, not biology. New program starts April 2027.",
+      "url": "https://www.sophia.ac.jp/eng/academics/ug/ug_st/dgtech/",
+      "satPolicy": "SAT, ACT, EJU, IB or A-levels: alternatives",
+      "english": "TOEFL or IELTS; check test exemptions",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://www.sophia.ac.jp/eng/academics/ug/ug_st/dgtech/"
+        },
+        {
+          "label": "Official eligibility",
+          "url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/dgtech/qual"
+        },
+        {
+          "label": "Application dates",
+          "url": "https://adm.sophia.ac.jp/eng/admissions/ug_p/en_ug/dgtech/w_h/"
+        }
+      ],
+      "cycle": "2027 reference",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "reviewed": "2026-12-28",
+      "language": "English-taught degree route",
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "hiroshima-igs",
+      "name": "Hiroshima University",
+      "city": "Higashihiroshima · National",
+      "program": "Integrated Global Studies",
+      "category": "related",
+      "fit": "Ecology, environment and sustainability in interdisciplinary studies",
+      "window": "Around October 2027 (estimate; routes vary)",
+      "intake": "April 2028",
+      "official": "English interdisciplinary undergraduate degree. Check IB route and eligibility for applicants studying in Japan; no verified IB cutoff.",
+      "selection": "Document screening and interview depending on route.",
+      "caution": "Bachelor of Arts and Sciences, not a laboratory biology major.",
+      "url": "https://www.hiroshima-u.ac.jp/en/igs/curriculum/page02",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://www.hiroshima-u.ac.jp/en/igs/curriculum/page02"
+        },
+        {
+          "label": "2027 admissions reference",
+          "url": "https://www.hiroshima-u.ac.jp/en/igs/admissions_2027"
+        }
+      ],
+      "cycle": "2027 reference",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "reviewed": "2026-12-28",
+      "language": "English-taught degree route",
+      "english": "Check English test requirements and exemptions in the official guide",
+      "satPolicy": "Check accepted IB route and alternatives in official guide",
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "tsukuba-geo",
+      "name": "University of Tsukuba",
+      "city": "Ibaraki · National",
+      "program": "Geoscience",
+      "category": "related",
+      "fit": "Earth science, environmental processes and paleontology",
+      "window": "October–November 2027 (estimate)",
+      "intake": "September 2028",
+      "official": "English BSc route aimed at non-Japanese passport holders. Check IB/education eligibility and requirements; no verified cutoff.",
+      "selection": "Review TILES admissions guidelines and interview.",
+      "caution": "Geoscience degree, not biology. Confirm passport eligibility.",
+      "url": "https://www.global.tsukuba.ac.jp/undergraduate/geoscience/",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://www.global.tsukuba.ac.jp/undergraduate/geoscience/"
+        },
+        {
+          "label": "TILES admissions",
+          "url": "https://ac.tsukuba.ac.jp/en/examinations/application-guidelines/"
+        }
+      ],
+      "cycle": "2027 reference",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "reviewed": "2026-12-28",
+      "language": "English-taught degree route",
+      "english": "Check English test requirements and exemptions in the official guide",
+      "satPolicy": "Check accepted IB route and alternatives in official guide",
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "tmu-applied-chem",
+      "name": "Tokyo Metropolitan University",
+      "city": "Tokyo · Public",
+      "program": "Applied Chemistry for Environment — T-GLIPs",
+      "category": "related",
+      "fit": "Environmental chemistry, materials and applied science",
+      "window": "2027 for April 2028; 2028 for October intake (exact dates pending)",
+      "intake": "April / October 2028",
+      "official": "Preliminary 2028 rules accept IB chemistry, mathematics and physics or biology at any level. Your combination meets the subject rule. English test taken from April 1, 2026.",
+      "selection": "IB predicted/final, English test, essay, online interview/oral examination in English.",
+      "caution": "Chemistry degree rather than biology. Confirm exact application period and final admission guide.",
+      "url": "https://www.tmu.ac.jp/english/education/english-taught_degree_programs/new-initiatives.html",
+      "cycle": "2028 preliminary",
+      "verified": "2028 preliminary eligibility · reviewed 2026-12-28",
+      "satPolicy": "SAT/ACT alternative to IB",
+      "english": "TOEFL iBT or IELTS Academic required; home tests not accepted",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://www.tmu.ac.jp/english/education/english-taught_degree_programs/new-initiatives.html"
+        },
+        {
+          "label": "2028 preliminary eligibility (pp. 9–10, 26–27)",
+          "url": "https://www.tmu.ac.jp/extra/download.html?d=assets%2Ffiles%2Fdownload%2Fentrance%2Fyokoku%2F2026%2F2028_tayou_EN.pdf"
+        }
+      ],
+      "reviewed": "2026-12-28",
+      "language": "English-taught degree route",
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "tmu-geo",
+      "name": "Tokyo Metropolitan University",
+      "city": "Tokyo · Public",
+      "program": "Geography — T-GLIPs",
+      "category": "related",
+      "fit": "Environmental geography and natural systems",
+      "window": "2027 for April 2028; 2028 for October intake (exact dates pending)",
+      "intake": "April / October 2028",
+      "official": "2028 spring IB route requires mathematics plus two of geography, chemistry, physics and ESS. Current subjects include only chemistry from that list. SAT/ACT is an alternative.",
+      "selection": "English test (TOEFL iBT or IELTS Academic), documents and interview.",
+      "caution": "IB subjects alone do not match spring requirements; investigate SAT/ACT route before shortlisting. Geography, not biology.",
+      "url": "https://www.tmu.ac.jp/english/education/english-taught_degree_programs/new-initiatives.html",
+      "cycle": "2028 preliminary",
+      "verified": "2028 preliminary eligibility · reviewed 2026-12-28",
+      "satPolicy": "SAT/ACT alternative; investigate if IB combination does not fit",
+      "english": "TOEFL iBT or IELTS Academic required; home tests not accepted",
+      "subjectWarning": "IB subject combination does not meet spring route; alternative SAT/ACT route may be possible.",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://www.tmu.ac.jp/english/education/english-taught_degree_programs/new-initiatives.html"
+        },
+        {
+          "label": "2028 preliminary eligibility (pp. 3–5, 20–22)",
+          "url": "https://www.tmu.ac.jp/extra/download.html?d=assets%2Ffiles%2Fdownload%2Fentrance%2Fyokoku%2F2026%2F2028_tayou_EN.pdf"
+        }
+      ],
+      "reviewed": "2026-12-28",
+      "language": "English-taught degree route",
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "okayama-discovery",
+      "name": "Okayama University",
+      "city": "Okayama · National",
+      "program": "Discovery Program for Global Learners — science track",
+      "category": "related",
+      "fit": "Environmental chemistry and transdisciplinary science",
+      "window": "Check official 2028 dates",
+      "intake": "Check 2028 intake",
+      "official": "English-track interdisciplinary undergraduate degree. Confirm eligibility for IB students in Japan; no verified IB cutoff.",
+      "selection": "Check application screening, documents and English proficiency in current admission guidelines.",
+      "caution": "Not a dedicated biology degree; verify English-track course and research options.",
+      "url": "https://discovery.okayama-u.ac.jp/en/about_discovery/%E3%80%80program-overview/program_overview/transdisciplinary_sciences/",
+      "cycle": "2027 reference",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "reviewed": "2026-12-28",
+      "language": "English-taught degree route",
+      "english": "Check English test requirements and exemptions in the official guide",
+      "satPolicy": "Check accepted IB route and alternatives in official guide",
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://discovery.okayama-u.ac.jp/en/about_discovery/%E3%80%80program-overview/program_overview/transdisciplinary_sciences/"
+        }
+      ],
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    },
+    {
+      "id": "nag-chem-eng",
+      "name": "Nagoya University",
+      "city": "Nagoya · National",
+      "program": "Chemistry — School of Engineering",
+      "category": "related",
+      "fit": "Applied chemistry, biomaterials and chemical engineering",
+      "window": "November–December 2027 or January 2028 (estimate)",
+      "intake": "October 2028",
+      "official": "Recommended IB 38/42 and Mathematics, Chemistry and Biology HL 6 or 7. Not a mandatory cutoff.",
+      "selection": "Academic documents and interview/oral examination; verify exact 2028 guide.",
+      "caution": "Engineering chemistry degree, not a biology degree. Verify G30 school eligibility and whether both rounds are available.",
+      "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/chemistry_se/",
+      "cycle": "2027 reference",
+      "verified": "2027 reference · reviewed 2026-12-28",
+      "reviewed": "2026-12-28",
+      "language": "English-taught degree route",
+      "satPolicy": "IB route accepted; SAT not additionally mandatory",
+      "english": "English proof or eligible exemption",
+      "target": 38,
+      "hl": 6,
+      "hlSubjects": [
+        "bio",
+        "chem",
+        "math"
+      ],
+      "thresholdType": "recommended",
+      "sources": [
+        {
+          "label": "Official program",
+          "url": "https://admissions.g30.nagoya-u.ac.jp/undergraduate/chemistry_se/"
+        }
+      ],
+      "applicationFee": null,
+      "annualTuition": null,
+      "seats": null,
+      "scholarships": null,
+      "admissionYear": 2028,
+      "applicationDeadline": null
+    }
+  ]
+}

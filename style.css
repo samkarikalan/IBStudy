@@ -54,3 +54,14 @@ summary{display:list-item;cursor:pointer;color:var(--primary);font-weight:650;pa
 .save-status{font-size:12px;margin:0 0 8px;min-height:24px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}.save-status .button{padding:5px 8px;font-size:12px}.save-status .hint{width:100%;margin:0}
 
 .remember-device{display:flex;align-items:flex-start;gap:10px;margin:15px 0 4px;cursor:pointer;color:var(--ink)}.remember-device input{flex:0 0 auto;width:19px;height:19px;margin-top:3px;accent-color:var(--primary)}.remember-device span{display:flex;flex-direction:column;gap:2px}.remember-device small{font-size:12px;color:var(--muted)}
+
+/* University catalog — three subject groups, mobile-first. */
+.category-nav{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0 18px}
+.category-option{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card,#fff);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 14px;text-align:left;font:inherit;cursor:pointer}
+.category-option.active{background:#e0f2ee;border-color:var(--primary);color:#124e49;box-shadow:inset 3px 0 var(--primary)}
+.category-option span{font-variant-numeric:tabular-nums;font-size:.9rem}
+.category-head{margin:20px 0 10px}
+.category-head h2{display:flex;align-items:center;gap:9px;margin:0;font-size:1.18rem}
+.category-head p{margin:4px 0}
+.category-section{margin:14px 0 22px}
+@media(min-width:690px){.category-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}

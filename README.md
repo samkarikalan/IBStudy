@@ -1,6 +1,6 @@
-# IBStudy v3.1 — GitHub-only personal tracker
+# IBStudy v3.2 — GitHub-only personal tracker
 
-The public repository contains application code only. The private repository
+The public repository contains application code and public university catalog only. The private repository
 `samkarikalan/IBStudy-Data` holds `tracker.json` on its default branch.
 The application does not use IndexedDB, localStorage, sessionStorage, caches,
 cookies, or offline persistence for student data. LocalStorage is used only
@@ -44,3 +44,32 @@ code or in Git history. Do not make the data repository public. If a token
 expires, generate a replacement restricted to the private data repository.
 Do not start entering data until an actual save and subsequent read have
 been tested on the private repository.
+
+## University master database (v3.2)
+
+The public IBStudy repository contains **universities.json**: a separate,
+versioned reference database. It is loaded from GitHub Pages on each connection
+and by using Refresh in University Finder or University Manager. It contains
+official public program facts only; it has no student information or token.
+No new GitHub repository or token permission is needed.
+
+To update eligibility, edit only universities.json in the public IBStudy
+repository, keeping existing program IDs stable. Update the catalogVersion,
+lastReviewed, per-program reviewed, verified, cycle, official criteria and
+source links. Preserve older program IDs even if admissions close (annotate
+the status in the caution field instead of deleting the row). Publish the
+change normally through GitHub Pages. Unknown fees, seats, deadlines and scores
+are left blank. All 2028 estimates must be checked against official guides.
+The app does not automatically scrape admission sites.
+
+Existing private marks, applications and custom programs remain unchanged.
+Old personal university edits are retained in the private database and visible
+under University Manager, but do not override newer official catalog criteria.
+Personal additional programs remain editable in University Manager. To edit
+the official database use its GitHub link (requires existing GitHub account
+access to IBStudy, not the private tracker token).
+
+Upload the six application files to IBStudy, never to IBStudy-Data.
+The database.js file is byte-identical to v3.1; tracker.json is not supplied
+or modified. If the public catalog is unavailable, personal records remain
+accessible and a retry button is shown.
