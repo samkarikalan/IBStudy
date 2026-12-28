@@ -1,0 +1,19 @@
+IBStudy v4.7 — iPhone MyGIIS shortcut
+One-time setup in Apple Shortcuts (not an installable signed .shortcut file):
+1. Open Shortcuts. Add a new shortcut named IBStudy School Sync.
+2. Open shortcut Details. Enable Show in Share Sheet and accept Safari webpages.
+3. Add "Run JavaScript on Web Page". Set Web Page to Shortcut Input.
+4. In IBStudy > MyGIIS > Sync MyGIIS > First-time shortcut setup, copy shortcut script.
+   Replace the default JavaScript in the action with this complete script.
+5. Add "Copy to Clipboard", using the JavaScript result as input. Enable Local Only
+   and a short expiration if offered. Don't share the clipboard contents externally.
+6. Save. If requested, allow running scripts for Shortcuts and MyGIIS.
+Use:
+1. IBStudy > MyGIIS > Sync MyGIIS > Open MyGIIS. Sign in only if needed.
+2. In Safari, open the home page with upcoming exams visible OR Results > View a
+   semester PDF.
+3. Safari Share > IBStudy School Sync, then return to the Home Screen IBStudy app.
+4. Tap Receive school update. Allow Paste if requested, review and Save.
+   Report dates and grades must be checked against the school report.
+This is not OAuth, not a background sync; no school password is stored.
+If report retrieval fails, use MyGIIS Download and IBStudy Import report PDF.

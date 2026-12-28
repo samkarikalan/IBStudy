@@ -225,3 +225,6 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
 #schoolReportForm input,#schoolReportForm select{width:100%;min-width:0}
 #schoolReportForm .school-grade .hint{margin:5px 0 0}
 #schoolReportForm .button+.button{margin-top:10px}
+
+/* v4.7 — school sync controls use full-width rows. */
+.school-action+.button,.school-status .button+.button{margin-top:10px}
