@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "2026-12-30.1",
+  "lastReviewed": "2026-12-30",
+  "notice": "Publisher links and supplementary resources; no copyrighted textbook files or student information. Not confirmed as GIIS-assigned books.",
+  "subjects": {
+    "bio": [
+      {
+        "title": "Oxford IB DP Biology (2023)",
+        "access": "Paid textbook",
+        "description": "Current 2025 assessment syllabus; confirm school digital licence.",
+        "links": [
+          {
+            "label": "Publisher book",
+            "url": "https://www.oup.com.au/books/secondary-education/biology/9781382016339"
+          },
+          {
+            "label": "Kerboodle",
+            "url": "https://www.kerboodle.com/"
+          }
+        ]
+      },
+      {
+        "title": "OpenStax Biology 2e",
+        "access": "Free online / PDF",
+        "description": "Supplementary biology reading and practice, not an IB-specific coursebook.",
+        "links": [
+          {
+            "label": "Read book",
+            "url": "https://openstax.org/details/books/biology-2e"
+          }
+        ]
+      }
+    ],
+    "chem": [
+      {
+        "title": "Oxford IB DP Chemistry (2023)",
+        "access": "Paid textbook",
+        "description": "Current 2025 assessment syllabus; confirm school digital licence.",
+        "links": [
+          {
+            "label": "Publisher book",
+            "url": "https://www.oup.com.au/books/secondary-education/chemistry/9781382016469"
+          },
+          {
+            "label": "Kerboodle",
+            "url": "https://www.kerboodle.com/"
+          }
+        ]
+      },
+      {
+        "title": "OpenStax Chemistry 2e",
+        "access": "Free online / PDF",
+        "description": "Supplementary general chemistry reading and practice.",
+        "links": [
+          {
+            "label": "Read book",
+            "url": "https://openstax.org/details/books/chemistry-2e"
+          }
+        ]
+      }
+    ],
+    "math": [
+      {
+        "title": "Haese Mathematics: Analysis and Approaches HL",
+        "access": "Paid digital textbook",
+        "description": "First edition for the 2028 examination; confirm companion core book requirements. Avoid the 2029 syllabus edition.",
+        "links": [
+          {
+            "label": "Publisher book",
+            "url": "https://www.haesemathematics.com/books/mathematics-analysis-and-approaches-hl"
+          }
+        ]
+      },
+      {
+        "title": "OpenStax mathematics",
+        "access": "Free online / PDF",
+        "description": "Supplementary mathematics books, not an IB-specific syllabus.",
+        "links": [
+          {
+            "label": "Browse books",
+            "url": "https://openstax.org/"
+          }
+        ]
+      }
+    ],
+    "eng": [
+      {
+        "title": "Cambridge English A: Language and Literature, Brad Philpot",
+        "access": "Paid book with digital access",
+        "description": "Second edition; check school access before purchase.",
+        "links": [
+          {
+            "label": "Publisher book",
+            "url": "https://www.cambridgebookshop.co.uk/products/english-a-language-and-literature-for-the-ib-diploma-coursebook-with-digital-access-2-years"
+          },
+          {
+            "label": "Cambridge GO",
+            "url": "https://www.cambridge.org/go/"
+          }
+        ]
+      },
+      {
+        "title": "Cambridge Dictionary",
+        "access": "Free online",
+        "description": "Vocabulary, word class and examples.",
+        "links": [
+          {
+            "label": "Dictionary",
+            "url": "https://dictionary.cambridge.org/"
+          }
+        ]
+      },
+      {
+        "title": "Project Gutenberg",
+        "access": "Free online / downloads",
+        "description": "Public-domain literary works; use only titles assigned by school for assessed literature.",
+        "links": [
+          {
+            "label": "Library",
+            "url": "https://www.gutenberg.org/"
+          }
+        ]
+      }
+    ],
+    "jpn": [
+      {
+        "title": "Irodori Pre-Intermediate (A2/B1)",
+        "access": "Free official PDFs and audio",
+        "description": "18 lessons, transcripts, kanji, grammar, vocabulary, worksheets and answers. Supplementary Japanese B study.",
+        "links": [
+          {
+            "label": "All 18 lessons",
+            "url": "https://www.irodori.jpf.go.jp/en/pre-intermediate/pdf.html"
+          },
+          {
+            "label": "Worksheets and lists",
+            "url": "https://www.irodori.jpf.go.jp/en/resources.html"
+          },
+          {
+            "label": "Usage terms",
+            "url": "https://www.irodori.jpf.go.jp/en/privacy.html"
+          }
+        ]
+      },
+      {
+        "title": "Marugoto Intermediate 1 & 2",
+        "access": "Paid books / free supplementary resources",
+        "description": "Reading, listening, writing and conversation with cultural themes.",
+        "links": [
+          {
+            "label": "Textbook resources",
+            "url": "https://www.marugoto.org/en/"
+          },
+          {
+            "label": "Online courses",
+            "url": "https://www.marugoto-online.jp/info/index.html"
+          }
+        ]
+      },
+      {
+        "title": "QUARTET Intermediate Japanese",
+        "access": "Paid books / supplementary resources",
+        "description": "Reading, writing, listening and speaking plus vocabulary and kanji.",
+        "links": [
+          {
+            "label": "Official resources",
+            "url": "https://quartet.japantimes.co.jp/en/"
+          }
+        ]
+      },
+      {
+        "title": "GENKI I & II",
+        "access": "Paid books / free online drills",
+        "description": "Foundational grammar, conjugation, vocabulary, kanji and audio.",
+        "links": [
+          {
+            "label": "Self-study room",
+            "url": "https://genki3.japantimes.co.jp/en/student/"
+          }
+        ]
+      },
+      {
+        "title": "Tadoku graded readers",
+        "access": "Free books available",
+        "description": "Reading practice with graded texts, PDFs and audio for selected books.",
+        "links": [
+          {
+            "label": "Free reading library",
+            "url": "https://tadoku.org/japanese/free-books/"
+          }
+        ]
+      },
+      {
+        "title": "IB Language B guide",
+        "access": "Official assessment reference",
+        "description": "Use the assessment syllabus first examined in 2020 for May 2028; 2029 revision is not applicable.",
+        "links": [
+          {
+            "label": "IB curriculum",
+            "url": "https://www.ibo.org/programmes/diploma-programme/curriculum/language-acquisition/language-b/"
+          }
+        ]
+      }
+    ],
+    "bus": [
+      {
+        "title": "Paul Hoang Business Management, fifth edition",
+        "access": "Paid eBook",
+        "description": "2024 assessment syllabus; publisher availability and school licence need checking.",
+        "links": [
+          {
+            "label": "Publisher eBook",
+            "url": "https://www.ibid.com.au/products/business-management-5th-edition-ebook"
+          }
+        ]
+      }
+    ]
+  }
+}
