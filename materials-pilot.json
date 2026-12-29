@@ -1,6 +1,6 @@
 {
   "format": "ibstudy-materials-pilot-v1",
-  "version": "2026-12-29.7",
+  "version": "2026-12-29.8",
   "reviewed": "2026-12-29",
   "syllabusCatalogVersion": "2026-12-28.1",
   "scope": {
@@ -415,7 +415,7 @@
       ],
       "studyPack": {
         "format": "ibstudy-subject-study-pack-v1",
-        "version": "2026-12-29.5",
+        "version": "2026-12-29.6",
         "subject": "English A: Language and Literature SL",
         "reviewed": "2026-12-29",
         "intakeAim": "May 2028 IB exams",
@@ -638,7 +638,8 @@
               "Avoid assuming all readers react identically. Explain a plausible effect grounded in specific wording.",
               "Useful verbs: positions, persuades, reassures, urges, appeals to, challenges. Tone adjectives: reassuring, urgent, authoritative, inclusive.",
               "Model sentence: The inclusive pronoun ‘we’ positions commuters as participants in a shared responsibility.",
-              "Mark-improvement tip: Identify the likely audience and explain which specific choice suits that audience; do not simply state ‘the writer persuades people’."
+              "Mark-improvement tip: Identify the likely audience and explain which specific choice suits that audience; do not simply state ‘the writer persuades people’.",
+              "Lesson conclusion: Audience is who the text addresses; purpose is what it aims to achieve; context is the situation in which it is produced and received. A strong analytical answer connects all three to specific language or structural choices and explains their effect. Read the full sample response in this week’s guided school-announcement practice after attempting it yourself."
             ],
             "exercises": [
               {
@@ -974,7 +975,13 @@
               "The headline establishes calm; the opening contrasts distractions with focus.",
               "The student consultation presents the policy as responsive to students.",
               "Short rules are balanced by assurances and an accessible invitation.",
-              "The final measured promise avoids exaggeration and asks for feedback."
+              "The final measured promise avoids exaggeration and asks for feedback.",
+              "Sample response — introduction: The school newsletter announcement ‘The Quiet Hour’ introduces a silent-study area in the library. Its intended audience is students, particularly those who find it difficult to concentrate. Rather than presenting silence as another school rule, the writer uses student consultation, reassuring language and a carefully structured invitation to encourage voluntary participation.",
+              "Body paragraph 1 — audience and purpose: The headline ‘The Quiet Hour’ creates a calm tone, while the opening list of ‘deadlines, messages and notifications’ foregrounds familiar pressures in students’ daily lives. The statement ‘we asked students’ positions the school as responsive to its audience. By presenting the initiative as a consequence of student feedback, the writer frames the new arrangement as a practical solution to a shared problem rather than a restriction imposed by authority.",
+              "Body paragraph 2 — language: Although the short sentence ‘Phones stay in bags’ establishes a clear expectation, it is followed by the reassurance that ‘Headphones are optional’. The subsequent statement ‘You do not need to book a desk or explain why you have come’ explicitly removes barriers to participation. The second-person pronoun ‘you’ directly addresses students, while the absence of complicated procedures makes the initiative appear accessible and considerate.",
+              "Body paragraph 3 — structure: The announcement progresses from identifying a problem to explaining the arrangement and finally inviting action. The contrast between ‘may not change your whole week’ and ‘can change the way you begin it’ qualifies the writer’s promise, making the benefit seem realistic. The final imperative ‘Try the quiet hour once’ encourages a low-commitment experiment, and the invitation to provide feedback reinforces the collaborative relationship between the school and its students.",
+              "Conclusion: Ultimately, the announcement balances necessary rules with flexibility, reassurance and a sense of student involvement. Its progression from a familiar problem to an achievable action reinforces the central purpose: persuading students to see the quiet hour as an opportunity to improve concentration rather than an obligation.",
+              "Why this response works: It answers the guiding question throughout; identifies the likely audience, purpose and context; supports each claim with short quotations; analyzes specific choices and their effects; and concludes by synthesizing the argument instead of introducing new evidence. This is an original illustrative response for a 25-minute practice drill, not an official IB exemplar or a guaranteed grade."
             ],
             "scoring": "Use feedback on thesis, evidence and analysis; short drill is not a full exam."
           },
