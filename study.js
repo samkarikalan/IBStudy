@@ -13,7 +13,12 @@ const Study=(()=>{
  const list=id=>(subjectDef(id)?.units||[]).flatMap(u=>u.topics.map(t=>({...t,key:topicKey(id,t),group:u.title})));
  const allTopics=id=>[...list(id),...(subjectDef(id)?.skills||[]).flatMap(u=>u.topics.map(t=>({...t,key:topicKey(id,t),group:u.title})) )];
  const labelStatus=x=>statuses.find(([k])=>k===x)?.[1]||'Not started';
- const progress=t=>data?.topics[t.key]||{status:'not-started',attempts:[]};
+ const progress=t=>{
+  const r=data?.topics[t.key]||{status:'not-started',attempts:[]},id=t.key.split(':')[0];
+  if(r.status!=='not-started')return r;
+  const related=materials?.subjects?.[id]?.studyPack?.lessons||[];
+  return related.some(l=>l.topicIds?.includes(t.id)&&['understood','practiced','exam-ready'].includes(data?.topics[id+':pack:'+l.id]?.status))?{...r,status:'studying'}:r;
+ };
  const latestPractice=t=>(progress(t).attempts||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)||a.recordedAt.localeCompare(b.recordedAt)).at(-1);
  const actualRecord=id=>state.terms.find(t=>t.id===id&&t.kind==='Term'&&!t.archived)||null;
  const activeTerms=()=>{
@@ -52,12 +57,12 @@ const Study=(()=>{
   const p=complete.map(t=>({label:dateLabel(t.date),value:full?calc(t).full:calc(t).total})).slice(-12);
   return '<div class="card"><h3>School marks trend</h3>'+plot(p,max,target,'School term scores out of '+max)+'<p class="hint">'+(full?'Six subjects and recorded core /45.':'Six subjects /42; core excluded for a consistent comparison.')+' Dashed line = personal target '+target+'/'+max+'. No practice scores included.</p></div>';
  }
- function attempts(ts,termOnly=false){
-  return ts.flatMap(t=>(progress(t).attempts||[]).filter(a=>!termOnly||a.termId===termId).map(a=>({...a,topic:t.title}))).sort((a,b)=>a.date.localeCompare(b.date)||a.recordedAt.localeCompare(b.recordedAt));
+ function attempts(ts,termOnly=false,filterTerm=termId){
+  return ts.flatMap(t=>(progress(t).attempts||[]).filter(a=>!termOnly||a.termId===filterTerm).map(a=>({...a,topic:t.title}))).sort((a,b)=>a.date.localeCompare(b.date)||a.recordedAt.localeCompare(b.recordedAt));
  }
- function practiceChart(ts){
-  const a=attempts(ts,mode==='giis'),p=a.slice(-12).map(t=>({label:dateLabel(t.date),value:pct(t.score/t.max*100)}));
-  return '<div class="card"><h3>Practice test trend</h3>'+plot(p,100,null,'Practice percentages')+'<p class="hint">'+(mode==='giis'?'Practice attempts recorded in this selected term.':'All recorded practice attempts for these topics.')+' Percentages are not IB grades.</p></div>';
+ function practiceChart(ts,filterTerm=null){
+  const a=attempts(ts,filterTerm!==null,filterTerm),p=a.slice(-12).map(t=>({label:dateLabel(t.date),value:pct(t.score/t.max*100)}));
+  return '<div class="card"><h3>Practice test trend</h3>'+plot(p,100,null,'Practice percentages')+'<p class="hint">'+(filterTerm!==null?'Practice attempts recorded in this selected term.':'All recorded practice attempts for these topics.')+' Percentages are not IB grades.</p></div>';
  }
  function cardButton(key,title,desc,meta='',ico='guide',m=null){
   return '<button class="module-card" data-study-subject="'+esc(key)+'"><span class="module-icon '+ico+'">'+icon(ico)+'</span><span class="module-text"><strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span>'+(m&&m.total?'<span class="study-mini" aria-label="Syllabus studied '+m.coverage+' percent"><span class="bar study-cover"><span style="width:'+m.coverage+'%"></span></span><small>'+m.coverage+'% studied</small></span>'+(m.mastery!==null?'<span class="study-mini" aria-label="Practice mastery '+m.mastery+' percent"><span class="bar study-mastery"><span style="width:'+m.mastery+'%"></span></span><small>'+m.mastery+'% practice</small></span>':''):'')+'</span>'+(meta?'<span class="study-card-meta">'+esc(meta)+'</span>':'')+'<span class="chevron" aria-hidden="true">›</span></button>';
@@ -375,38 +380,75 @@ const Study=(()=>{
   }
   return '';
  }
+
+ let topicParent='subject-all',formReturn='home',semesterChoice=null;
+ function semesterTerm(){
+  const terms=activeTerms();
+  if(semesterChoice!==null)return terms.find(t=>t.id===semesterChoice)||null;
+  return terms.filter(t=>t.date&&t.date>=localDate()).sort((a,b)=>a.date.localeCompare(b.date))[0]||null;
+ }
+ function semesterTopics(){
+  const ts=list(subjectId),term=semesterTerm(),keys=new Set(term?.topics?.[subjectId]||[]),confirmed=ts.filter(t=>keys.has(t.key));
+  if(confirmed.length)return {confirmed:true,topics:confirmed};
+  const p=pack(),lessonIds=new Set((p?.studyPlan?.weeks||[]).flatMap(w=>w.lessonIds||[])),ids=new Set((p?.lessons||[]).filter(l=>lessonIds.has(l.id)).flatMap(l=>l.topicIds||[]));
+  return {confirmed:false,topics:ts.filter(t=>ids.has(t.id))};
+ }
+ function subjectCard(title,desc,action){
+  return '<button class="module-card" data-study-action="'+action+'"><span class="module-icon guide">'+icon('guide')+'</span><span class="module-text"><strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span></span><span class="chevron">›</span></button>';
+ }
+ function japaneseSelect(){
+  return subjectId==='jpn'?'<div class="card"><div class="field"><label for="studyJapanese">Exact Japanese course</label><select id="studyJapanese"><option value="">Not confirmed</option>'+Object.entries(catalog.subjects.jpn.variants).map(([id,v])=>'<option value="'+esc(id)+'" '+(data.japaneseVariant===id?'selected':'')+'>'+esc(v.title)+'</option>').join('')+'</select></div><p class="hint">Choose the course confirmed by GIIS.</p></div>':'';
+ }
  function subject(){
-  const def=subjectDef(subjectId),s=subjects().find(x=>x.id===subjectId)||core().find(x=>x.id===subjectId),term=selected(),ts=scoped(subjectId);
-  let html='<div class="card"><h2>'+esc(s.name+(s.level?' '+s.level:''))+'</h2><p class="hint">'+esc(mode==='giis'?(term?.label||'Select a school term'):'Complete IB syllabus')+'</p>';
-  if(subjectId==='jpn'){
-   html+='<div class="field"><label for="studyJapanese">Exact Japanese course</label><select id="studyJapanese"><option value="">Not confirmed</option>'+Object.entries(catalog.subjects.jpn.variants).map(([id,v])=>'<option value="'+esc(id)+'" '+(data.japaneseVariant===id?'selected':'')+'>'+esc(v.title)+'</option>').join('')+'</select></div><p class="hint">Choose the course confirmed by GIIS. Other variants remain separate.</p>';
-  }
-  if(!def)return html+'</div>';
-  if(mode==='giis'&&!term)return html+'<p>Select or add a school term first for school progress.</p></div>'+packEntry();
-  let r=mode==='giis'?actualRecord(term?.recordId):sorted().filter(t=>t.kind==='Term').at(-1);
-  if(s.target!==null)html+='<div class="row"><span>School grade</span><strong>'+esc(validGrade(r?.grades?.[s.id])?r.grades[s.id]+'/7':'Not entered')+'</strong></div><div class="row"><span>Subject target</span><strong>'+s.target+'/7</strong></div>';
-  html+=metricsHTML(ts);
-  if(mode==='giis')html+='<button class="button secondary full" data-study-action="assign">Assign term topics</button>';
-  html+='</div>'+packEntry();
-  if(ts.length){
-    const weak=ts.map(t=>({t,a:latestPractice(t)})).filter(x=>x.a&&x.a.score/x.a.max<0.7).sort((a,b)=>a.a.score/a.a.max-b.a.score/b.a.max);
-    const next=weak[0]?.t||ts.find(t=>progress(t).status==='not-started')||ts.find(t=>progress(t).status!=='exam-ready');
-    if(next)html+='<div class="card"><h3>'+ (weak.length?'Review next':'Study next')+'</h3><button class="study-topic-row" data-study-topic="'+esc(next.key)+'"><span><strong>'+esc(next.title)+'</strong><small>'+(weak.length?'Latest practice below 70% (study planning threshold only)':esc(labelStatus(progress(next).status)))+'</small></span><span class="chevron">›</span></button></div>';
-    html+=practiceChart(ts)+markChart(s.id)+groupRows(ts);
-  }else html+='<div class="card"><p class="muted">'+(mode==='giis'?'No term topics assigned yet.':'No verified numbered topics for this course variant yet.')+'</p></div>';
-  if(mode==='ib'&&(def.skills||[]).length){const skillTopics=allTopics(subjectId).filter(t=>!ts.some(s=>s.key===t.key));html+='<div class="section-label">Coursework & skills</div>'+groupRows(skillTopics)}
+  if(!subjects().some(s=>s.id===subjectId))return subjectAll();
+  const ts=list(subjectId),scope=semesterTopics();
+  return '<div class="module-list">'+subjectCard('All of the units for IB',ts.length?ts.length+' syllabus topics · complete course':'Confirm course syllabus','subject-all')+subjectCard('Units for the upcoming semester',scope.topics.length?scope.topics.length+' topics · '+(scope.confirmed?'School term selection':'Provisional revision plan'):'School term not confirmed','subject-semester')+'</div>';
+ }
+ function subjectAll(){
+  const def=subjectDef(subjectId),s=subjects().find(x=>x.id===subjectId)||core().find(x=>x.id===subjectId),ts=list(subjectId);
+  let html=japaneseSelect();
+  if(!def)return html+'<div class="card">Confirm the exact course first.</div>';
+  const r=sorted().filter(t=>t.kind==='Term').at(-1);
+  html+='<div class="card"><h2>'+esc(s.name+(s.level?' '+s.level:''))+'</h2>'+ (s.target!==null?'<div class="row"><span>School grade</span><strong>'+esc(validGrade(r?.grades?.[s.id])?r.grades[s.id]+'/7':'Not entered')+'</strong></div><div class="row"><span>Subject target</span><strong>'+s.target+'/7</strong></div>':'')+metricsHTML(ts)+'</div>'+groupRows(ts);
+  if(def.skills?.length){const skillTopics=allTopics(subjectId).filter(t=>!ts.some(x=>x.key===t.key));html+='<div class="section-label">Coursework & skills</div>'+groupRows(skillTopics)}
+  if(s.target!==null)html+=markChart(s.id);
   return html+sourceLinks(def);
  }
+ function subjectSemester(){
+  const term=semesterTerm(),scope=semesterTopics(),p=pack(),choices=activeTerms(),def=subjectDef(subjectId);
+  let html=japaneseSelect();
+  html+='<div class="card"><div class="field"><label for="semesterTerm">GIIS semester</label><select id="semesterTerm"><option value="" '+(!term?'selected':'')+'>Not confirmed</option>'+choices.map(t=>'<option value="'+esc(t.id)+'" '+(term?.id===t.id?'selected':'')+'>'+esc(t.label)+(t.date?' · '+esc(dateLabel(t.date)):'')+'</option>').join('')+'</select></div>';
+  if(term&&def)html+='<button class="button secondary full" data-study-action="semester-assign">Select confirmed school topics</button>';
+  else if(!term)html+='<button class="button secondary full" data-study-action="semester-new-term">Add upcoming semester</button>';
+  html+='<p class="hint">'+(scope.confirmed?'Showing topics assigned to '+esc(term.label)+'.':scope.topics.length?'Provisional topics for the suggested January–March 2027 revision plan. GIIS has not confirmed this semester scope.':'No confirmed semester syllabus yet. Add the school term and select its topics.')+'</p>';
+  if(p)html+=packRow('Weekly study plan',p.studyPlan.weeks.length+' weeks · supplementary revision','pack-home');
+  if(scope.topics.length)html+=metricsHTML(scope.topics);
+  html+='</div>'+groupRows(scope.topics);
+  if(scope.topics.length)html+=practiceChart(scope.topics,scope.confirmed?term.id:null);
+  return html;
+ }
  function assign(){
-  const term=selected(),def=subjectDef(subjectId);
+  const term=formReturn==='subject-semester'?semesterTerm():selected(),def=subjectDef(subjectId);
   if(!term||!def)return '<div class="card">Select a term and subject first.</div>';
   const saved=new Set(term.topics?.[subjectId]||[]);
   return '<div class="card"><h2>Assign term syllabus</h2><p class="hint">'+esc(term.label)+' · '+esc(def.title)+'. Select only topics confirmed by the school. No topic sequence is assumed.</p></div><form id="studyAssignForm">'+(def.units||[]).map((u,i)=>'<details class="card study-details" '+(i===0?'open':'')+'><summary>'+esc(u.title)+'</summary>'+u.topics.map(t=>{let k=topicKey(subjectId,t);return '<label class="study-check"><input type="checkbox" name="topic" value="'+esc(k)+'" '+(saved.has(k)?'checked':'')+'><span><small>'+esc(t.code)+'</small><strong>'+esc(t.title)+'</strong></span></label>'}).join('')+'</details>').join('')+'<button type="submit" class="button full">Save term syllabus</button></form>';
  }
+ function topicMaterials(t){
+  const p=pack(),linked=(p?.lessons||[]).filter(x=>x.topicIds?.includes(t.id));
+  if(!linked.length)return '<div class="card"><h3>Study materials</h3><p class="hint">Materials for this syllabus topic have not been prepared yet. Use GIIS school materials for now.</p></div>';
+  const ids=new Set(linked.map(x=>x.id)),weeks=p.studyPlan.weeks.filter(w=>(w.lessonIds||[]).some(id=>ids.has(id)));
+  return '<div class="card"><h3>Study materials</h3>'+linked.map(x=>packRow(x.title,done(x.id)?'Completed':x.minutes+' min · Lesson','pack-lesson',x.id)).join('')+weeks.map(w=>packRow('Week of '+dateLabel(w.start),'Related practice, flashcards and tips','pack-week',w.start)).join('')+'<p class="hint">These lessons are shared with the weekly plan. Completing one counts as study started, not mastery of the entire topic.</p></div>';
+ }
+ function recordTerm(){
+  const contexts=[view,...packTrail.map(x=>x.view)];
+  if(contexts.includes('subject-semester')||(contexts.includes('topic')&&topicParent==='subject-semester'))return semesterTerm()?.id||null;
+  if(contexts.includes('subject-all')||(contexts.includes('topic')&&topicParent==='subject-all'))return null;
+  return mode==='giis'?termId||null:null;
+ }
  function topic(){
   const t=allTopics(subjectId).find(t=>t.key===topicId);if(!t)return '<div class="card">This topic is not available in the current syllabus.</div>';
   const v=progress(t),a=(v.attempts||[]).slice().sort((x,y)=>x.date.localeCompare(y.date)||x.recordedAt.localeCompare(y.recordedAt));
-  return '<div class="card"><p class="hint">'+esc(subjectDef(subjectId)?.title)+' · '+esc(t.code)+'</p><h2>'+esc(t.title)+'</h2><p class="muted">'+esc(t.group)+'</p><form id="studyTopicForm"><div class="field"><label for="studyStatus">Study status</label><select id="studyStatus" name="status">'+statuses.map(([k,n])=>'<option value="'+k+'" '+(v.status===k?'selected':'')+'>'+n+'</option>').join('')+'</select></div><div class="divider"></div><h3>Record a practice result (optional)</h3><div class="field"><label>Marks earned</label><input name="score" type="number" min="0" max="10000" step="any" inputmode="decimal" placeholder="e.g. 18"></div><div class="field"><label>Maximum marks</label><input name="max" type="number" min="0.01" max="10000" step="any" inputmode="decimal" placeholder="e.g. 25"></div><div class="field"><label>Practice date</label><input name="date" type="date" value="'+localDate()+'"></div><div class="field"><label>Revision note (optional)</label><textarea name="note" maxlength="2000" rows="3">'+esc(v.note||'')+'</textarea></div><button type="submit" class="button full">Save progress</button></form></div>'+practiceChart([t])+(a.length?'<details class="card study-details"><summary>Practice history ('+a.length+')</summary>'+a.slice(-15).reverse().map(x=>'<div class="subject row"><span>'+esc(dateLabel(x.date))+'</span><strong>'+esc(x.score+'/'+x.max)+' · '+pct(x.score/x.max*100)+'%</strong></div>').join('')+'</details>':'')+(pack()?'<div class="card"><h3>Study materials</h3>'+pack().lessons.filter(x=>x.topicIds.includes(t.id)).map(x=>packRow(x.title,done(x.id)?'Completed':'Study lesson','pack-lesson',x.id)).join('')+packRow('Full study plan','Lessons, practice and revision','pack-home')+'</div>':'<div class="card"><h3>Study materials</h3><p class="hint">Topic-specific materials and practice questions will be added separately. Use your school materials for now.</p></div>');
+  return topicMaterials(t)+'<div class="card"><p class="hint">'+esc(subjectDef(subjectId)?.title)+' · '+esc(t.code)+'</p><h2>'+esc(t.title)+'</h2><p class="muted">'+esc(t.group)+'</p><form id="studyTopicForm"><div class="field"><label for="studyStatus">Study status</label><select id="studyStatus" name="status">'+statuses.map(([k,n])=>'<option value="'+k+'" '+(v.status===k?'selected':'')+'>'+n+'</option>').join('')+'</select></div><div class="divider"></div><h3>Record a practice result (optional)</h3><div class="field"><label>Marks earned</label><input name="score" type="number" min="0" max="10000" step="any" inputmode="decimal" placeholder="e.g. 18"></div><div class="field"><label>Maximum marks</label><input name="max" type="number" min="0.01" max="10000" step="any" inputmode="decimal" placeholder="e.g. 25"></div><div class="field"><label>Practice date</label><input name="date" type="date" value="'+localDate()+'"></div><div class="field"><label>Revision note (optional)</label><textarea name="note" maxlength="2000" rows="3">'+esc(v.note||'')+'</textarea></div><button type="submit" class="button full">Save progress</button></form></div>'+practiceChart([t],recordTerm())+(a.length?'<details class="card study-details"><summary>Practice history ('+a.length+')</summary>'+a.slice(-15).reverse().map(x=>'<div class="subject row"><span>'+esc(dateLabel(x.date))+'</span><strong>'+esc(x.score+'/'+x.max)+' · '+pct(x.score/x.max*100)+'%</strong></div>').join('')+'</details>':'');
  }
  function termForm(link=false){
   const term=selected(),records=sorted().filter(t=>t.kind==='Term'),used=new Set((data.terms||[]).filter(t=>t.id!==termId).map(t=>t.recordId).filter(Boolean));
@@ -416,7 +458,7 @@ const Study=(()=>{
   if(loading)return '<div class="card" role="status">Loading syllabus and private study progress…</div>';
   if(error&&!data)return '<div class="card"><h3>Study data unavailable</h3><p class="notice">'+esc(error)+'</p><button class="button full" data-study-action="refresh">Retry</button></div>';
   if(!catalog||!data)return '<div class="card"><p>Study data has not been loaded.</p><button class="button full" data-study-action="refresh">Load study data</button></div>';
-  const html=view==='planner'?plannerOverview():view==='planner-session'?plannerSession():view.startsWith('pack-')?packScreen():view==='subject'?subject():view==='assign'?assign():view==='topic'?topic():view==='new-term'?termForm():view==='link-term'?termForm(true):root();
+  const html=view==='subject-all'?subjectAll():view==='subject-semester'?subjectSemester():view==='planner'?plannerOverview():view==='planner-session'?plannerSession():view.startsWith('pack-')?packScreen():view==='subject'?subject():view==='assign'?assign():view==='topic'?topic():view==='new-term'?termForm():view==='link-term'?termForm(true):root();
   return '<div class="study-layout" id="studyLayout"><div id="studyMessage" role="status">'+(error?'<p class="notice">'+esc(error)+'</p>':'')+'</div>'+html+'</div>';
  }
  function repaint(){if(page==='study'){render();window.scrollTo(0,0)}}
@@ -439,7 +481,7 @@ const Study=(()=>{
   }catch(e){if(g===epoch){data=null;error=e.message||'Could not load study data.'}}
   finally{if(g===epoch){loading=false;repaint()}}
  }
- function reset(){plannerWeek='';plannerKey='';plannerReturn=false;epoch++;catalog=null;materials=null;materialsError='';packId='';packTrail=[];data=null;loading=false;busy=false;error='';view='home';mode='giis';termId='';subjectId='';topicId='';pendingRecordId=null}
+ function reset(){topicParent='subject-all';formReturn='home';semesterChoice=null;plannerWeek='';plannerKey='';plannerReturn=false;epoch++;catalog=null;materials=null;materialsError='';packId='';packTrail=[];data=null;loading=false;busy=false;error='';view='home';mode='giis';termId='';subjectId='';topicId='';pendingRecordId=null}
  function back(){
   if(busy)return true;
   if(view==='home')return false;
@@ -447,7 +489,7 @@ const Study=(()=>{
   if(view==='planner'){view='home';error='';repaint();return true}
   if(view==='subject'&&plannerReturn){plannerReturn=false;view='planner-session';repaint();return true}
   if(view.startsWith('pack-')){const last=packTrail.pop();view=last?.view||'subject';packId=last?.id||'';error='';repaint();return true}
-  view=(view==='topic'||view==='assign')?'subject':'home';error='';repaint();return true;
+  view=view==='topic'?topicParent:(view==='assign'||view==='new-term')?formReturn:(view==='subject-all'||view==='subject-semester')?'subject':'home';error='';repaint();return true;
  }
  function openTerm(id){if(busy)return;mode='giis';pendingRecordId=id;termId='record:'+id;view='home';go('study')}
  function status(message){const el=document.getElementById('studyMessage');if(el)el.innerHTML='<p class="notice">'+esc(message)+'</p>'}
@@ -477,9 +519,12 @@ const Study=(()=>{
   }
   if(studyMode){mode=studyMode;view='home';packTrail=[];repaint()}
   else if(studySubject){plannerReturn=false;subjectId=studySubject;view='subject';packTrail=[];packId='';repaint()}
-  else if(studyTopic){topicId=studyTopic;view='topic';repaint()}
-  else if(studyAction==='assign'){view='assign';repaint()}
-  else if(studyAction==='new-term'){view='new-term';repaint()}
+  else if(studyTopic){topicParent=view;topicId=studyTopic;view='topic';repaint()}
+  else if(studyAction==='subject-all'||studyAction==='subject-semester'){view=studyAction;repaint()}
+  else if(studyAction==='semester-assign'){formReturn='subject-semester';view='assign';repaint()}
+  else if(studyAction==='semester-new-term'){formReturn='subject-semester';view='new-term';repaint()}
+  else if(studyAction==='assign'){formReturn='subject';view='assign';repaint()}
+  else if(studyAction==='new-term'){formReturn='home';view='new-term';repaint()}
   else if(studyAction==='link-term'){view='link-term';repaint()}
   else if(studyAction==='refresh'){view='home';enter()}
   return true;
@@ -487,6 +532,7 @@ const Study=(()=>{
  function change(x){
   if(page!=='study')return false;
   if(x.id==='plannerWeekDate'){plannerWeek=clampWeek(x.value);repaint();return true}
+  if(x.id==='semesterTerm'){semesterChoice=x.value;repaint();return true}
   if(x.id==='studyTerm'){termId=x.value;view='home';repaint();return true}
   if(x.id==='studyJapanese'){
    if(busy||!data)return true;const next=copy(data);next.japaneseVariant=x.value||null;commit(next);return true;
@@ -509,19 +555,19 @@ const Study=(()=>{
    const marks={},date=String(f.get('date')||''),scoreSource=String(f.get('scoreSource')||'');
    for(const [k,label,max] of c.criteria){const raw=f.get('criterion-'+k),v=Number(raw);if(raw===null||raw===''||!Number.isInteger(v)||v<0||v>max){status('Enter valid marks for '+label+'.');return true}marks[k]=v}
    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!['Teacher feedback','Self-assessed'].includes(scoreSource)){status('Enter the practice date and marking source.');return true}
-   const record=copy(packRecord(item.id)),feedback=String(f.get('note')||'').slice(0,2000);record.status='practiced';record.updatedAt=new Date().toISOString();record.attempts.push({id:uniqueID(),date,recordedAt:record.updatedAt,score:Object.values(marks).reduce((a,b)=>a+b,0),max:c.maxMarks,criteriaMarks:marks,scoreSource,feedback,termId:mode==='giis'?termId||null:null});next.topics[packKey(item.id)]=record;commit(next);
+   const record=copy(packRecord(item.id)),feedback=String(f.get('note')||'').slice(0,2000);record.status='practiced';record.updatedAt=new Date().toISOString();record.attempts.push({id:uniqueID(),date,recordedAt:record.updatedAt,score:Object.values(marks).reduce((a,b)=>a+b,0),max:c.maxMarks,criteriaMarks:marks,scoreSource,feedback,termId:recordTerm()});next.topics[packKey(item.id)]=record;commit(next);
   }else if(e.target.id==='studyAssignForm'){
-   const t=copy(selected());if(!t)return true;
+   const selectedTerm=formReturn==='subject-semester'?semesterTerm():selected();if(!selectedTerm)return true;const t=copy(selectedTerm);
    const valid=new Set(list(subjectId).map(x=>x.key)),old=t.topics[subjectId]||[];
    t.topics[subjectId]=[...new Set([...old.filter(x=>!valid.has(x)),...f.getAll('topic').filter(x=>valid.has(x))])];
-   storeTerm(next,t);commit(next,()=>{view='subject'});
+   storeTerm(next,t);commit(next,()=>{view=formReturn==='subject-semester'?'subject-semester':'subject'});
   }else if(e.target.id==='studyTopicForm'){
    const t=allTopics(subjectId).find(t=>t.key===topicId);if(!t)return true;
    const current=copy(progress(t)),score=f.get('score'),max=f.get('max');
    if(score!==''||max!==''){
     const n=Number(score),m=Number(max),date=String(f.get('date')||'');
     if(score===''||max===''||!Number.isFinite(n)||!Number.isFinite(m)||n<0||m<=0||n>m||!/^\d{4}-\d{2}-\d{2}$/.test(date)){status('Enter both valid marks earned and maximum marks, with a date.');return true}
-    current.attempts.push({id:uniqueID(),date,recordedAt:new Date().toISOString(),score:n,max:m,termId:mode==='giis'?termId:null});
+    current.attempts.push({id:uniqueID(),date,recordedAt:new Date().toISOString(),score:n,max:m,termId:recordTerm()});
    }
    current.status=String(f.get('status'));current.note=String(f.get('note')||'').slice(0,2000);current.updatedAt=new Date().toISOString();next.topics[t.key]=current;
    commit(next);
@@ -534,9 +580,9 @@ const Study=(()=>{
    // If a record already has an explicit term mapping, never merge or replace its topics silently.
    if(recordId&&next.terms.some(x=>x.id!==t.id&&x.recordId===recordId)){status('That marks record is already linked to a saved study term.');return true}
    t.recordId=recordId;t.label=record?.name||label;t.date=record?.date||t.date||'';storeTerm(next,t);
-   commit(next,()=>{termId=t.id;view='home'});
+   commit(next,()=>{termId=t.id;if(!link&&formReturn==='subject-semester'){semesterChoice=t.id;view='subject-semester'}else view='home'});
   }
   return true;
  }
- return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,title:()=>view==='planner'?'Master Study Planner':view==='planner-session'?'Study session':view.startsWith('pack-')?({'pack-home':'Study plan','pack-weeks':'Weekly plan','pack-extra':'Extra revision','pack-week':'Study week','pack-week-print':'Weekly study booklet','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?(subjects().find(s=>s.id===subjectId)?.name||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
+ return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,title:()=>view==='subject-all'?'All IB units':view==='subject-semester'?'Upcoming semester':view==='planner'?'Master Study Planner':view==='planner-session'?'Study session':view.startsWith('pack-')?({'pack-home':'Study plan','pack-weeks':'Weekly plan','pack-extra':'Extra revision','pack-week':'Study week','pack-week-print':'Weekly study booklet','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?(subjects().find(s=>s.id===subjectId)?.name||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
 })();
