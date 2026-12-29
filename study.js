@@ -104,6 +104,8 @@ const Study=(()=>{
  const done=id=>['understood','practiced','exam-ready'].includes(packRecord(id).status);
  const items=(p)=>[...p.lessons,...p.practice,...p.flashcards];
  const packItem=(id)=>items(pack()).find(x=>x.id===id);
+ const weekCards=(p,w)=>(w?.flashcardIds||[]).map(id=>p.flashcards.find(x=>x.id===id)).filter(Boolean);
+ const flashDeck=p=>{const parent=packTrail.at(-1);return parent?.view==='pack-week-flash'?weekCards(p,p.studyPlan.weeks.find(w=>w.start===parent.id)):p.flashcards};
  const component=(id)=>pack()?.assessment.components.find(c=>c.id===id);
  const packButton=(title,desc,action,id='')=>'<button class="module-card" data-study-action="'+esc(action)+'" data-pack-id="'+esc(id)+'"><span class="module-icon guide">'+icon('guide')+'</span><span class="module-text"><strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span></span><span class="chevron">›</span></button>';
  const packRow=(title,desc,action,id='')=>'<button class="study-topic-row" data-study-action="'+esc(action)+'" data-pack-id="'+esc(id)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(desc)+'</small></span><span class="chevron">›</span></button>';
@@ -149,7 +151,17 @@ const Study=(()=>{
   if(view==='pack-weeks')return '<div class="card"><h3>Weekly revision</h3><p class="hint">Suggested plan · about '+esc(p.studyPlan.weeklyMinutes)+' minutes per week; adjust for school deadlines.</p>'+p.studyPlan.weeks.map((w,i)=>{const ids=[...(w.lessonIds||[]),...(w.practiceIds||[])];return packRow('Week '+(i+1)+' · '+dateLabel(w.start),w.focus+(ids.length?' · '+ids.filter(done).length+'/'+ids.length+' complete':''),'pack-week',w.start)}).join('')+'</div>';
   if(view==='pack-week'){
    const w=p.studyPlan.weeks.find(x=>x.start===packId);if(!w)return '';
-   return '<div class="card"><p class="hint">'+esc(dateLabel(w.start))+'</p><h2>'+esc(w.focus)+'</h2>'+(w.lessonIds||[]).map(id=>{const x=packItem(id);return packRow(x.title,done(id)?'Completed':x.minutes+' min · lesson','pack-lesson',id)}).join('')+(w.practiceIds||[]).map(id=>{const x=packItem(id);return packRow(x.title,done(id)?'Completed':x.minutes+' min · practice','pack-practice-one',id)}).join('')+(!(w.lessonIds?.length||w.practiceIds?.length)?'<p>Review weak areas and follow the school exam instructions.</p>':'')+'</div>';
+   return '<div class="card"><p class="hint">'+esc(dateLabel(w.start))+'</p><h2>'+esc(w.focus)+'</h2>'+(w.lessonIds||[]).map(id=>{const x=packItem(id);return packRow(x.title,done(id)?'Completed':x.minutes+' min · lesson','pack-lesson',id)}).join('')+(w.practiceIds||[]).map(id=>{const x=packItem(id);return packRow(x.title,done(id)?'Completed':x.minutes+' min · practice','pack-practice-one',id)}).join('')+(!(w.lessonIds?.length||w.practiceIds?.length)?'<p>Review weak areas and follow the school exam instructions.</p>':'')+'</div>'+(weekCards(p,w).length?packButton('Vocabulary flashcards',weekCards(p,w).filter(x=>done(x.id)).length+'/'+weekCards(p,w).length+' reviewed · parts of speech','pack-week-flash',w.start):'')+(w.examTips?.length?packButton('Exam tips',w.examTips.length+' practical writing and revision tips','pack-week-tips',w.start):'');
+  }
+  if(view==='pack-week-flash'){
+   const w=p.studyPlan.weeks.find(x=>x.start===packId),cards=weekCards(p,w);
+   if(!cards.length)return '<div class="card">No vocabulary cards for this week yet.</div>';
+   return '<div class="card"><p class="hint">'+esc(dateLabel(w.start))+'</p><h2>Vocabulary flashcards</h2><p class="hint">Recall the meaning and an example before revealing the answer.</p>'+cards.map(x=>packRow((x.category?x.category+' · ':'')+x.front,done(x.id)?'Reviewed':'Tap to review','pack-flash-one',x.id)).join('')+'</div>';
+  }
+  if(view==='pack-week-tips'){
+   const w=p.studyPlan.weeks.find(x=>x.start===packId);
+   if(!w?.examTips?.length)return '<div class="card">No exam tips for this week yet.</div>';
+   return '<div class="card"><p class="hint">'+esc(dateLabel(w.start))+'</p><h2>'+esc(w.focus)+'</h2><h3>Exam tips</h3><ul>'+w.examTips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p class="hint">These are revision strategies, not guaranteed marks.</p></div>';
   }
   if(view==='pack-lessons')return packList(p,'lessons');
   if(view==='pack-practice')return packList(p,'practice');
@@ -159,8 +171,8 @@ const Study=(()=>{
   if(!item)return '<div class="card">This item is not available.</div>';
   if(view==='pack-lesson')return '<div class="card"><p class="hint">'+esc(item.minutes)+' min · '+esc(done(item.id)?'Completed':'Lesson')+'</p><h2>'+esc(item.title)+'</h2><h3>Learning objectives</h3><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Study notes</h3>'+paragraphs(item.notes)+'</div><div class="card"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+'</div><div class="card"><h3>Related resources</h3>'+sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)))+'</div>'+packCompletion(item);
   if(view==='pack-flash-one'){
-   const i=p.flashcards.findIndex(x=>x.id===item.id),prev=p.flashcards[i-1],next=p.flashcards[i+1];
-   return '<div class="card"><p class="hint">Card '+(i+1)+' of '+p.flashcards.length+'</p><h2>'+esc(item.front)+'</h2>'+answer(item.back)+'</div>'+packCompletion(item)+'<div class="row pack-nav">'+(prev?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(prev.id)+'">Previous</button>':'')+(next?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(next.id)+'">Next</button>':'')+'</div>';
+   const deck=flashDeck(p),i=deck.findIndex(x=>x.id===item.id),prev=deck[i-1],next=deck[i+1];
+   return '<div class="card"><p class="hint">Card '+(i+1)+' of '+deck.length+(item.category?' · '+esc(item.category):'')+'</p><h2>'+esc(item.front)+'</h2>'+(item.meaning&&item.example?'<details class="study-answer"><summary>Show meaning and example</summary><h3>Meaning</h3><p>'+esc(item.meaning)+'</p><h3>Example</h3><p>'+esc(item.example)+'</p></details>':answer(item.back))+'</div>'+packCompletion(item)+'<div class="row pack-nav">'+(prev?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(prev.id)+'">Previous</button>':'')+(next?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(next.id)+'">Next</button>':'')+'</div>';
   }
   if(view==='pack-practice-one'){
    const c=component(item.component),prev=packRecord(item.id),graded=!!item.criteriaId&&!!c&&item.maxMarks===c.maxMarks;
@@ -269,7 +281,7 @@ const Study=(()=>{
   if(studyAction?.startsWith('pack-')){
    const p=pack(),id=b.dataset.packId||'';if(!p)return true;
    if(studyAction==='pack-complete'){const x=packItem(id);if(!x||done(id))return true;const next=copy(data),record=copy(packRecord(id));record.status='understood';record.updatedAt=new Date().toISOString();next.topics[packKey(id)]=record;commit(next);return true}
-   if(studyAction==='pack-flash-step'){if(p.flashcards.some(x=>x.id===id)){packId=id;repaint()}return true}
+   if(studyAction==='pack-flash-step'){if(flashDeck(p).some(x=>x.id===id)){packId=id;repaint()}return true}
    packGo(studyAction,id);return true;
   }
   if(studyMode){mode=studyMode;view='home';packTrail=[];repaint()}
@@ -327,5 +339,5 @@ const Study=(()=>{
   }
   return true;
  }
- return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,title:()=>view.startsWith('pack-')?({'pack-home':'Study plan','pack-weeks':'Weekly plan','pack-week':'Study week','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?(subjects().find(s=>s.id===subjectId)?.name||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
+ return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,title:()=>view.startsWith('pack-')?({'pack-home':'Study plan','pack-weeks':'Weekly plan','pack-week':'Study week','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?(subjects().find(s=>s.id===subjectId)?.name||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
 })();
