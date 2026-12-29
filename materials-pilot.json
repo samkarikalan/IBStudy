@@ -1,6 +1,6 @@
 {
   "format": "ibstudy-materials-pilot-v1",
-  "version": "2026-12-29.3",
+  "version": "2026-12-29.4",
   "reviewed": "2026-12-29",
   "syllabusCatalogVersion": "2026-12-28.1",
   "scope": {
@@ -356,16 +356,6 @@
           },
           "resources": [
             {
-              "title": "IB English Guys paper guidance",
-              "url": "https://ibenglishguys.com/",
-              "type": "reference"
-            },
-            {
-              "title": "IB English Guys — Paper 1",
-              "url": "https://ibenglishguys.com/paper-one/",
-              "type": "video-index"
-            },
-            {
               "title": "Taughtly free IB English A resources",
               "url": "https://www.taughtly.co.uk/resources/free-ib-english-a-teaching-resources/",
               "type": "reference"
@@ -374,6 +364,16 @@
               "title": "Official 2026 IB assessment guide",
               "url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/language-a-language-and-literature-first-assessment-2026.pdf",
               "type": "reference"
+            },
+            {
+              "title": "IB English Guys — Paper 1: ten tips",
+              "url": "https://www.youtube.com/watch?v=fF9hXL-vcYo",
+              "type": "video"
+            },
+            {
+              "title": "IB English Guys — analysing advertisements: academic writing",
+              "url": "https://www.youtube.com/watch?v=q3mDM63x1H0",
+              "type": "video"
             }
           ]
         },
@@ -396,31 +396,26 @@
           },
           "resources": [
             {
-              "title": "IB English Guys paper and oral guidance",
-              "url": "https://ibenglishguys.com/",
-              "type": "reference"
-            },
-            {
-              "title": "IB English Guys — Paper 2",
-              "url": "https://ibenglishguys.com/paper-two/",
-              "type": "video-index"
-            },
-            {
               "title": "Official IB Paper 2 sample questions (older examples)",
               "url": "https://www.ibo.org/programmes/diploma-programme/assessment-and-exams/sample-exam-papers/",
               "type": "reference"
             },
             {
-              "title": "IB English Guys — Individual Oral",
-              "url": "https://ibenglishguys.com/individual-oral/",
-              "type": "video-index"
+              "title": "IB English Guys — Paper 2: sample essay",
+              "url": "https://www.youtube.com/watch?v=I9G4oP6mCwA",
+              "type": "video"
+            },
+            {
+              "title": "IB English Guys — Individual Oral: texts and global issue",
+              "url": "https://www.youtube.com/watch?v=NM0O6YhOth8",
+              "type": "video"
             }
           ]
         }
       ],
       "studyPack": {
         "format": "ibstudy-subject-study-pack-v1",
-        "version": "2026-12-29.1",
+        "version": "2026-12-29.2",
         "subject": "English A: Language and Literature SL",
         "reviewed": "2026-12-29",
         "intakeAim": "May 2028 IB exams",
@@ -561,27 +556,27 @@
           },
           {
             "id": "paper1-guys",
-            "title": "IB English Guys — Paper 1",
-            "url": "https://ibenglishguys.com/paper-one/",
-            "type": "videos-and-examples",
-            "access": "mixed-free-and-paid",
-            "note": "Public page lists analysis videos and samples; use available free sections."
+            "title": "IB English Guys — Paper 1: ten tips",
+            "url": "https://www.youtube.com/watch?v=fF9hXL-vcYo",
+            "type": "video",
+            "access": "free-video",
+            "note": "Direct video instead of the website that failed on iPhone. Use the current IB guide for assessment rules."
           },
           {
             "id": "paper2-guys",
-            "title": "IB English Guys — Paper 2",
-            "url": "https://ibenglishguys.com/paper-two/",
-            "type": "videos-and-examples",
-            "access": "mixed-free-and-paid",
-            "note": "Comparative writing videos and organizers; older scoring examples need checking against 2026 guide."
+            "title": "IB English Guys — Paper 2: sample essay",
+            "url": "https://www.youtube.com/watch?v=I9G4oP6mCwA",
+            "type": "video",
+            "access": "free-video",
+            "note": "Comparative writing example; older marking guidance must be checked against the 2026 /25 rubric."
           },
           {
             "id": "io-guys",
-            "title": "IB English Guys — Individual Oral",
-            "url": "https://ibenglishguys.com/individual-oral/",
-            "type": "videos-and-examples",
-            "access": "mixed-free-and-paid",
-            "note": "Global issue, extracts and full-work analysis; practice only."
+            "title": "IB English Guys — Individual Oral: texts and global issue",
+            "url": "https://www.youtube.com/watch?v=NM0O6YhOth8",
+            "type": "video",
+            "access": "free-video",
+            "note": "Direct video about selecting texts and defining a global issue; practice guidance."
           },
           {
             "id": "taughtly",
@@ -612,6 +607,14 @@
             "type": "exam-samples",
             "access": "public",
             "note": "Use shared English A Paper 2 sample questions for practice; the listed English A Literature Paper 1 is not a Language and Literature specimen. Check current rubric separately."
+          },
+          {
+            "id": "paper1-ads-video",
+            "title": "IB English Guys — analysing advertisements: academic writing",
+            "url": "https://www.youtube.com/watch?v=q3mDM63x1H0",
+            "type": "video",
+            "access": "free-video",
+            "note": "Direct Paper 1 Language and Literature video discussing a sample of analytical writing about print advertising."
           }
         ],
         "lessons": [
@@ -681,7 +684,8 @@
             "resourceIds": [
               "purdue-visual",
               "paper1-guys",
-              "taughtly"
+              "taughtly",
+              "paper1-ads-video"
             ]
           },
           {
@@ -715,7 +719,8 @@
             ],
             "resourceIds": [
               "paper1-guys",
-              "taughtly"
+              "taughtly",
+              "paper1-ads-video"
             ]
           },
           {
@@ -857,7 +862,8 @@
             ],
             "resourceIds": [
               "paper1-guys",
-              "paper2-guys"
+              "paper2-guys",
+              "paper1-ads-video"
             ]
           },
           {
