@@ -291,3 +291,6 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
 .study-mini .study-cover>span{background:#4c8fc9}
 .study-mini .study-mastery>span{background:var(--primary)}
 .study-mini small{font-size:12px;white-space:nowrap;color:var(--muted)}
+
+/* v5.4 — study pack pages, using the existing mobile themes. */
+.pack-entry{margin:12px 0 16px}.pack-source{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.pack-source:first-of-type{margin-top:8px}.pack-source p:last-child{margin-bottom:0}.pack-passage{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border:1px solid var(--line);padding:14px;border-radius:12px;margin:12px 0;line-height:1.65}.study-answer{margin:12px 0 4px}.study-answer summary{color:var(--primary);font-weight:650;cursor:pointer}.study-answer p{margin-top:10px}.pack-nav{margin-top:12px}.study-layout .card ul{padding-left:1.25em}.study-layout .card li{margin:8px 0}.study-layout input[type=date]{min-width:0;max-width:100%}.study-layout #studyPackResultForm input,.study-layout #studyPackResultForm select,.study-layout #studyPackResultForm textarea{width:100%;min-width:0;max-width:100%}.study-layout .module-card .module-text{grid-row:1/-1}
