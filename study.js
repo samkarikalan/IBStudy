@@ -105,6 +105,20 @@ const Study=(()=>{
  const items=(p)=>[...p.lessons,...p.practice,...p.flashcards];
  const packItem=(id)=>items(pack()).find(x=>x.id===id);
  const weekCards=(p,w)=>(w?.flashcardIds||[]).map(id=>p.flashcards.find(x=>x.id===id)).filter(Boolean);
+ const flashTitle=x=>x.word&&x.pos?x.word+' ('+x.pos+')':x.front;
+ const dictionaryReference=(x,printed=false)=>{
+  const r=x.dictionary;if(!r||typeof r.url!=='string'||!/^https:\/\//i.test(r.url))return '';
+  return '<p class="'+(printed?'bk-source':'hint')+'"><strong>Dictionary reference:</strong> <a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">'+esc((r.provider||'Dictionary')+(r.headword?' · '+r.headword:''))+'</a>'+(printed?'<br>'+esc(r.url):'')+'</p>';
+ };
+ const vocabularyDetails=(x,printed=false)=>{
+  if(!x.meaning||!x.example)return '<p>'+esc(x.back)+'</p>';
+  let h='<p><strong>Meaning:</strong> '+esc(x.meaning)+'</p><p><strong>Example:</strong> '+esc(x.example)+'</p>';
+  for(const [key,label] of [['synonyms','Similar words (in context)'],['antonyms','Opposites (in context)'],['wordFamily','Word forms / family']]){
+   if(Array.isArray(x[key])&&x[key].length)h+='<p><strong>'+label+':</strong> '+esc(x[key].join(' · '))+'</p>';
+  }
+  if(x.usage)h+='<p><strong>Usage:</strong> '+esc(x.usage)+'</p>';
+  return h+dictionaryReference(x,printed);
+ };
  const flashDeck=p=>{const parent=packTrail.at(-1);return parent?.view==='pack-week-flash'?weekCards(p,p.studyPlan.weeks.find(w=>w.start===parent.id)):p.flashcards};
  const component=(id)=>pack()?.assessment.components.find(c=>c.id===id);
  const packButton=(title,desc,action,id='')=>'<button class="module-card" data-study-action="'+esc(action)+'" data-pack-id="'+esc(id)+'"><span class="module-icon guide">'+icon('guide')+'</span><span class="module-text"><strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span></span><span class="chevron">›</span></button>';
@@ -120,7 +134,7 @@ const Study=(()=>{
  function packGo(v,id=''){packTrail.push({view,id:packId});view=v;packId=id;repaint()}
  function packList(p,kind){
   const arr=p[kind];
-  return '<div class="card"><h3>'+({lessons:'Lessons',practice:'Practice assessments',flashcards:'Flashcards'}[kind])+'</h3>'+arr.map(x=>packRow(x.title||x.front,(done(x.id)?'Completed · ':'')+(x.minutes?x.minutes+' min':kind==='flashcards'?'Tap to review':'Practice'),kind==='lessons'?'pack-lesson':kind==='practice'?'pack-practice-one':'pack-flash-one',x.id)).join('')+'</div>';
+  return '<div class="card"><h3>'+({lessons:'Lessons',practice:'Practice assessments',flashcards:'Flashcards'}[kind])+'</h3>'+arr.map(x=>packRow(x.title||flashTitle(x),(done(x.id)?'Completed · ':'')+(x.minutes?x.minutes+' min':kind==='flashcards'?'Tap to review':'Practice'),kind==='lessons'?'pack-lesson':kind==='practice'?'pack-practice-one':'pack-flash-one',x.id)).join('')+'</div>';
  }
  function packCompletion(item){
   return '<button class="button '+(done(item.id)?'secondary ':'')+'full" data-study-action="pack-complete" data-pack-id="'+esc(item.id)+'" '+(done(item.id)?'disabled':'')+'>'+ (done(item.id)?'Completed · saved to GitHub':'Mark complete')+'</button>';
@@ -161,7 +175,8 @@ const Study=(()=>{
   }
   if(cards.length){
    h+='<h2>Vocabulary and examples</h2>';
-   for(const x of cards){h+='<div class="bk-vocab"><strong>'+esc((x.category?x.category+' · ':'')+x.front)+'</strong>'+(x.meaning&&x.example?'<p>'+esc(x.meaning)+'</p><p><strong>Example:</strong> '+esc(x.example)+'</p>':bkText(x.back))+'</div>'}
+   for(const x of cards){h+='<div class="bk-vocab"><strong>'+esc(flashTitle(x))+'</strong>'+vocabularyDetails(x,true)+'</div>'}
+   if(p.vocabularyNote)h+='<p class="bk-meta">'+esc(p.vocabularyNote)+'</p>';
   }
   if(w.examTips?.length)h+='<h2>Exam tips</h2>'+bkList(w.examTips);
   if(practices.length){
@@ -214,7 +229,7 @@ const Study=(()=>{
   if(view==='pack-week-flash'){
    const w=p.studyPlan.weeks.find(x=>x.start===packId),cards=weekCards(p,w);
    if(!cards.length)return '<div class="card">No vocabulary cards for this week yet.</div>';
-   return '<div class="card"><p class="hint">'+esc(dateLabel(w.start))+'</p><h2>Vocabulary flashcards</h2><p class="hint">Recall the meaning and an example before revealing the answer.</p>'+cards.map(x=>packRow((x.category?x.category+' · ':'')+x.front,done(x.id)?'Reviewed':'Tap to review','pack-flash-one',x.id)).join('')+'</div>';
+   return '<div class="card"><p class="hint">'+esc(dateLabel(w.start))+'</p><h2>Vocabulary flashcards</h2><p class="hint">Recall the meaning and an example before revealing the answer.</p>'+cards.map(x=>packRow(flashTitle(x),(x.category?x.category+' · ':'')+(done(x.id)?'Reviewed':'Tap to review'),'pack-flash-one',x.id)).join('')+'</div>';
   }
   if(view==='pack-week-tips'){
    const w=p.studyPlan.weeks.find(x=>x.start===packId);
@@ -230,7 +245,7 @@ const Study=(()=>{
   if(view==='pack-lesson')return '<div class="card"><p class="hint">'+esc(item.minutes)+' min · '+esc(done(item.id)?'Completed':'Lesson')+'</p><h2>'+esc(item.title)+'</h2><h3>Learning objectives</h3><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Study notes</h3>'+paragraphs(item.notes)+'</div><div class="card"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+'</div><div class="card"><h3>Related resources</h3>'+sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)))+'</div>'+packCompletion(item);
   if(view==='pack-flash-one'){
    const deck=flashDeck(p),i=deck.findIndex(x=>x.id===item.id),prev=deck[i-1],next=deck[i+1];
-   return '<div class="card"><p class="hint">Card '+(i+1)+' of '+deck.length+(item.category?' · '+esc(item.category):'')+'</p><h2>'+esc(item.front)+'</h2>'+(item.meaning&&item.example?'<details class="study-answer"><summary>Show meaning and example</summary><h3>Meaning</h3><p>'+esc(item.meaning)+'</p><h3>Example</h3><p>'+esc(item.example)+'</p></details>':answer(item.back))+'</div>'+packCompletion(item)+'<div class="row pack-nav">'+(prev?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(prev.id)+'">Previous</button>':'')+(next?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(next.id)+'">Next</button>':'')+'</div>';
+   return '<div class="card"><p class="hint">Card '+(i+1)+' of '+deck.length+(item.category?' · '+esc(item.category):'')+'</p><h2>'+esc(flashTitle(item))+'</h2>'+(item.meaning&&item.example?'<details class="study-answer"><summary>Show meaning, example and word forms</summary>'+vocabularyDetails(item)+'</details>':answer(item.back))+'</div>'+packCompletion(item)+'<div class="row pack-nav">'+(prev?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(prev.id)+'">Previous</button>':'')+(next?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(next.id)+'">Next</button>':'')+'</div>';
   }
   if(view==='pack-practice-one'){
    const c=component(item.component),prev=packRecord(item.id),graded=!!item.criteriaId&&!!c&&item.maxMarks===c.maxMarks;
