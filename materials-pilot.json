@@ -1,6 +1,6 @@
 {
   "format": "ibstudy-materials-pilot-v1",
-  "version": "2026-12-29.6",
+  "version": "2026-12-29.7",
   "reviewed": "2026-12-29",
   "syllabusCatalogVersion": "2026-12-28.1",
   "scope": {
@@ -415,7 +415,7 @@
       ],
       "studyPack": {
         "format": "ibstudy-subject-study-pack-v1",
-        "version": "2026-12-29.4",
+        "version": "2026-12-29.5",
         "subject": "English A: Language and Literature SL",
         "reviewed": "2026-12-29",
         "intakeAim": "May 2028 IB exams",
@@ -1103,207 +1103,1019 @@
           {
             "id": "eng-fc-01",
             "front": "Audience",
-            "back": "The group a text is likely designed to address."
+            "back": "The group a text is likely designed to address.",
+            "category": "Nouns",
+            "word": "audience",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "The group a text is likely designed to address.",
+            "example": "The intended audience is commuters who use the station daily.",
+            "synonyms": [
+              "readers",
+              "spectators"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "audience",
+              "url": "https://dictionary.cambridge.org/dictionary/english/audience",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-02",
             "front": "Purpose",
-            "back": "The outcome a creator seeks to achieve through communication."
+            "back": "The outcome a creator seeks to achieve through communication.",
+            "category": "Nouns",
+            "word": "purpose",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "The outcome a creator seeks to achieve through communication.",
+            "example": "The leaflet’s purpose is to encourage people to recycle.",
+            "synonyms": [
+              "aim",
+              "objective"
+            ],
+            "wordFamily": [
+              "purposeful (adj.)",
+              "purposefully (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "purpose",
+              "url": "https://dictionary.cambridge.org/dictionary/english/purpose",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-03",
             "front": "Context",
-            "back": "The circumstances that inform a text's production or reception."
+            "back": "The circumstances that inform a text's production or reception.",
+            "category": "Nouns",
+            "word": "context",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "The circumstances that inform a text's production or reception.",
+            "example": "The political context shapes how readers understand the speech.",
+            "synonyms": [
+              "setting",
+              "circumstances"
+            ],
+            "wordFamily": [
+              "contextual (adj.)",
+              "contextualize (v.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "context",
+              "url": "https://dictionary.cambridge.org/dictionary/english/context",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-04",
             "front": "Tone",
-            "back": "The attitude conveyed by choices in language or form."
+            "back": "The attitude conveyed by choices in language or form.",
+            "category": "Nouns",
+            "word": "tone",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "The attitude conveyed by choices in language or form.",
+            "example": "The short imperatives create an urgent tone.",
+            "synonyms": [
+              "attitude",
+              "manner"
+            ],
+            "wordFamily": [
+              "tonal (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "tone",
+              "url": "https://dictionary.cambridge.org/dictionary/english/tone",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-05",
             "front": "Diction",
-            "back": "A creator's choice of words."
+            "back": "A creator's choice of words.",
+            "category": "Nouns",
+            "word": "diction",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "A creator's choice of words.",
+            "example": "The informal diction makes the speaker sound approachable.",
+            "synonyms": [
+              "word choice"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "diction",
+              "url": "https://dictionary.cambridge.org/dictionary/english/diction",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-06",
             "front": "Syntax",
-            "back": "How words and clauses are arranged."
+            "back": "How words and clauses are arranged.",
+            "category": "Nouns",
+            "word": "syntax",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "How words and clauses are arranged.",
+            "example": "The abrupt syntax mirrors the narrator’s anxiety.",
+            "synonyms": [
+              "sentence structure"
+            ],
+            "wordFamily": [
+              "syntactic (adj.)",
+              "syntactically (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "syntax",
+              "url": "https://dictionary.cambridge.org/dictionary/english/syntax",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-07",
             "front": "Juxtaposition",
-            "back": "Placing elements side by side to highlight a relationship or contrast."
+            "back": "Placing elements side by side to highlight a relationship or contrast.",
+            "category": "Nouns",
+            "word": "juxtaposition",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "Placing elements side by side to highlight a relationship or contrast.",
+            "example": "The juxtaposition of the two photographs exposes inequality.",
+            "synonyms": [
+              "side-by-side contrast"
+            ],
+            "wordFamily": [
+              "juxtapose (v.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "juxtaposition",
+              "url": "https://dictionary.cambridge.org/dictionary/english/juxtaposition",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-08",
             "front": "Framing",
-            "back": "How a subject is presented so that certain interpretations become more prominent."
+            "back": "How a subject is presented so that certain interpretations become more prominent.",
+            "category": "Nouns",
+            "word": "framing",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "How a subject is presented so that certain interpretations become more prominent.",
+            "example": "The framing of the problem shifts attention toward collective responsibility.",
+            "synonyms": [
+              "presentation",
+              "shaping"
+            ],
+            "wordFamily": [
+              "frame (v.)",
+              "framing (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "frame",
+              "url": "https://dictionary.cambridge.org/dictionary/english/frame",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-09",
             "front": "Visual hierarchy",
-            "back": "The relative prominence and arrangement of design elements."
+            "back": "The relative prominence and arrangement of design elements.",
+            "category": "Nouns",
+            "word": "visual hierarchy",
+            "pos": "n. phrase",
+            "partOfSpeech": "noun phrase",
+            "meaning": "The relative prominence and arrangement of design elements.",
+            "example": "The visual hierarchy directs attention first to the headline.",
+            "synonyms": [
+              "order of visual importance"
+            ],
+            "wordFamily": [
+              "hierarchical (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "hierarchy",
+              "url": "https://dictionary.cambridge.org/dictionary/english/hierarchy",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-10",
             "front": "Register",
-            "back": "The style of language suited to a particular situation or audience."
+            "back": "The style of language suited to a particular situation or audience.",
+            "category": "Nouns",
+            "word": "register",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "The style of language suited to a particular situation or audience.",
+            "example": "The formal register establishes institutional authority.",
+            "synonyms": [
+              "language style",
+              "level of formality"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "register",
+              "url": "https://dictionary.cambridge.org/dictionary/english/register",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-11",
             "front": "Motif",
-            "back": "A recurring element that contributes to a pattern of meaning."
+            "back": "A recurring element that contributes to a pattern of meaning.",
+            "category": "Nouns",
+            "word": "motif",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "A recurring element that contributes to a pattern of meaning.",
+            "example": "The recurring window becomes a motif of restricted freedom.",
+            "synonyms": [
+              "recurring element",
+              "recurring image"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "motif",
+              "url": "https://dictionary.cambridge.org/dictionary/english/motif",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-12",
             "front": "Symbolism",
-            "back": "The use of an element to evoke significance beyond its literal role."
+            "back": "The use of an element to evoke significance beyond its literal role.",
+            "category": "Nouns",
+            "word": "symbolism",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "The use of an element to evoke significance beyond its literal role.",
+            "example": "The symbolism of the locked gate develops the theme of exclusion.",
+            "synonyms": [
+              "symbolic representation"
+            ],
+            "wordFamily": [
+              "symbol (n.)",
+              "symbolic (adj.)",
+              "symbolize (v.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "symbolism",
+              "url": "https://dictionary.cambridge.org/dictionary/english/symbolism",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-13",
             "front": "Narrative perspective",
-            "back": "The position or viewpoint from which a story is told."
+            "back": "The position or viewpoint from which a story is told.",
+            "category": "Nouns",
+            "word": "narrative perspective",
+            "pos": "n. phrase",
+            "partOfSpeech": "noun phrase",
+            "meaning": "The position or viewpoint from which a story is told.",
+            "example": "The limited narrative perspective restricts what readers can know.",
+            "synonyms": [
+              "point of view"
+            ],
+            "wordFamily": [
+              "perspective (n.)",
+              "narrative (n./adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "perspective",
+              "url": "https://dictionary.cambridge.org/dictionary/english/perspective",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-14",
             "front": "Characterization",
-            "back": "The ways a text constructs a character."
+            "back": "The ways a text constructs a character.",
+            "category": "Nouns",
+            "word": "characterization",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "The ways a text constructs a character.",
+            "example": "Indirect characterization reveals the protagonist’s insecurity through her actions.",
+            "synonyms": [
+              "portrayal",
+              "depiction"
+            ],
+            "wordFamily": [
+              "character (n.)",
+              "characterize (v.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "characterization",
+              "url": "https://dictionary.cambridge.org/dictionary/english/characterization",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-15",
             "front": "Comparative analysis",
-            "back": "Examining similarities and/or differences in choices and their effects across works."
+            "back": "Examining similarities and/or differences in choices and their effects across works.",
+            "category": "Nouns",
+            "word": "comparative analysis",
+            "pos": "n. phrase",
+            "partOfSpeech": "noun phrase",
+            "meaning": "Examining similarities and/or differences in choices and their effects across works.",
+            "example": "The comparative analysis examines how both writers present isolation.",
+            "synonyms": [
+              "comparison",
+              "examination"
+            ],
+            "wordFamily": [
+              "compare (v.)",
+              "comparison (n.)",
+              "comparative (adj.)",
+              "analyze (v.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "analysis",
+              "url": "https://dictionary.cambridge.org/dictionary/english/analysis",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-16",
             "front": "Global issue",
-            "back": "A significant issue that crosses borders and affects everyday life."
+            "back": "A significant issue that crosses borders and affects everyday life.",
+            "category": "Nouns",
+            "word": "global issue",
+            "pos": "n. phrase",
+            "partOfSpeech": "noun phrase",
+            "meaning": "A significant issue that crosses borders and affects everyday life.",
+            "example": "The oral examines the global issue of unequal access to public spaces.",
+            "synonyms": [
+              "international concern"
+            ],
+            "wordFamily": [
+              "global (adj.)",
+              "globally (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "issue",
+              "url": "https://dictionary.cambridge.org/dictionary/english/issue",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-17",
             "front": "Thesis",
-            "back": "The central interpretive argument that responds to a task."
+            "back": "The central interpretive argument that responds to a task.",
+            "category": "Nouns",
+            "word": "thesis",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "The central interpretive argument that responds to a task.",
+            "example": "The thesis connects the writer’s language choices to the guiding question.",
+            "synonyms": [
+              "central claim",
+              "argument"
+            ],
+            "wordFamily": [
+              "theses (plural n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "thesis",
+              "url": "https://dictionary.cambridge.org/dictionary/english/thesis",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-18",
             "front": "Evidence",
-            "back": "Specific textual details or accurate references supporting a claim."
+            "back": "Specific textual details or accurate references supporting a claim.",
+            "category": "Nouns",
+            "word": "evidence",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "meaning": "Specific textual details or accurate references supporting a claim.",
+            "example": "The analysis uses precise textual evidence to support its claims.",
+            "synonyms": [
+              "support",
+              "indication"
+            ],
+            "wordFamily": [
+              "evident (adj.)",
+              "evidently (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "evidence",
+              "url": "https://dictionary.cambridge.org/dictionary/english/evidence",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-19",
             "front": "Positions (verb)",
-            "back": "Presents a subject or audience in a particular role. Example: The inclusive pronoun positions readers as collaborators."
+            "back": "Presents a subject or audience in a particular role. Example: The inclusive pronoun positions readers as collaborators.",
+            "category": "Verbs",
+            "word": "position",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "meaning": "Presents a subject or audience in a particular role.",
+            "example": "The inclusive pronoun positions readers as collaborators.",
+            "synonyms": [
+              "present",
+              "situate"
+            ],
+            "wordFamily": [
+              "position (n./v.)",
+              "positioning (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "position",
+              "url": "https://dictionary.cambridge.org/dictionary/english/position",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-20",
             "front": "Foregrounds (verb)",
-            "back": "Makes something particularly prominent. Example: The headline foregrounds the urgency of the issue."
+            "back": "Makes something particularly prominent. Example: The headline foregrounds the urgency of the issue.",
+            "category": "Verbs",
+            "word": "foreground",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "meaning": "Makes something particularly prominent.",
+            "example": "The headline foregrounds the urgency of the issue.",
+            "synonyms": [
+              "highlight",
+              "emphasize"
+            ],
+            "antonyms": [
+              "downplay"
+            ],
+            "wordFamily": [
+              "foreground (n./v.)",
+              "foregrounding (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "foreground",
+              "url": "https://dictionary.cambridge.org/dictionary/english/foreground",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-21",
             "front": "Juxtaposes (verb)",
-            "back": "Places elements side by side to highlight a relationship. Example: The poster juxtaposes luxury and scarcity."
+            "back": "Places elements side by side to highlight a relationship. Example: The poster juxtaposes luxury and scarcity.",
+            "category": "Verbs",
+            "word": "juxtapose",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "meaning": "Places elements side by side to highlight a relationship.",
+            "example": "The poster juxtaposes luxury and scarcity.",
+            "synonyms": [
+              "place side by side",
+              "contrast"
+            ],
+            "wordFamily": [
+              "juxtaposition (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "juxtapose",
+              "url": "https://dictionary.cambridge.org/dictionary/english/juxtapose",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-22",
             "front": "Reinforces (verb)",
-            "back": "Strengthens an existing message or idea. Example: Repetition reinforces the appeal to act."
+            "back": "Strengthens an existing message or idea. Example: Repetition reinforces the appeal to act.",
+            "category": "Verbs",
+            "word": "reinforce",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "meaning": "Strengthens an existing message or idea.",
+            "example": "Repetition reinforces the appeal to act.",
+            "synonyms": [
+              "strengthen",
+              "support"
+            ],
+            "antonyms": [
+              "weaken",
+              "undermine"
+            ],
+            "wordFamily": [
+              "reinforcement (n.)",
+              "reinforced (adj./past participle)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "reinforce",
+              "url": "https://dictionary.cambridge.org/dictionary/english/reinforce",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-23",
             "front": "Evokes (verb)",
-            "back": "Calls up a feeling, image or association. Example: The quiet setting evokes loneliness."
+            "back": "Calls up a feeling, image or association. Example: The quiet setting evokes loneliness.",
+            "category": "Verbs",
+            "word": "evoke",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "meaning": "Calls up a feeling, image or association.",
+            "example": "The quiet setting evokes loneliness.",
+            "synonyms": [
+              "call to mind",
+              "arouse"
+            ],
+            "wordFamily": [
+              "evocation (n.)",
+              "evocative (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "evoke",
+              "url": "https://dictionary.cambridge.org/dictionary/english/evoke",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-24",
             "front": "Undermines (verb)",
-            "back": "Weakens credibility, authority or an assumption. Example: The contradiction undermines the narrator’s confidence."
+            "back": "Weakens credibility, authority or an assumption. Example: The contradiction undermines the narrator’s confidence.",
+            "category": "Verbs",
+            "word": "undermine",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "meaning": "Weakens credibility, authority or an assumption.",
+            "example": "The contradiction undermines the narrator’s confidence.",
+            "synonyms": [
+              "weaken",
+              "erode"
+            ],
+            "antonyms": [
+              "strengthen",
+              "reinforce"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "undermine",
+              "url": "https://dictionary.cambridge.org/dictionary/english/undermine",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-25",
             "front": "Frames (verb)",
-            "back": "Presents something from a particular perspective. Example: The slogan frames recycling as a civic duty."
+            "back": "Presents something from a particular perspective. Example: The slogan frames recycling as a civic duty.",
+            "category": "Verbs",
+            "word": "frame",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "meaning": "Presents something from a particular perspective.",
+            "example": "The slogan frames recycling as a civic duty.",
+            "synonyms": [
+              "present",
+              "shape"
+            ],
+            "wordFamily": [
+              "frame (n./v.)",
+              "framing (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "frame",
+              "url": "https://dictionary.cambridge.org/dictionary/english/frame",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-26",
             "front": "Qualifies (verb)",
-            "back": "Limits or modifies a claim. Example: The final clause qualifies the narrator’s earlier certainty."
+            "back": "Limits or modifies a claim. Example: The final clause qualifies the narrator’s earlier certainty.",
+            "category": "Verbs",
+            "word": "qualify",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "meaning": "Limits or modifies a claim.",
+            "example": "The final clause qualifies the narrator’s earlier certainty.",
+            "synonyms": [
+              "limit",
+              "modify"
+            ],
+            "wordFamily": [
+              "qualification (n.)",
+              "qualified (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "qualify",
+              "url": "https://dictionary.cambridge.org/dictionary/english/qualify",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-27",
             "front": "Foreshadows (verb)",
-            "back": "Hints at a later development. Example: The recurring warning foreshadows the eventual conflict."
+            "back": "Hints at a later development. Example: The recurring warning foreshadows the eventual conflict.",
+            "category": "Verbs",
+            "word": "foreshadow",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "meaning": "Hints at a later development.",
+            "example": "The recurring warning foreshadows the eventual conflict.",
+            "synonyms": [
+              "anticipate",
+              "hint at"
+            ],
+            "wordFamily": [
+              "foreshadowing (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "foreshadow",
+              "url": "https://dictionary.cambridge.org/dictionary/english/foreshadow",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-28",
             "front": "Subverts (verb)",
-            "back": "Challenges or reverses an established expectation. Example: The unexpected ending subverts the convention of a heroic victory."
+            "back": "Challenges or reverses an established expectation. Example: The unexpected ending subverts the convention of a heroic victory.",
+            "category": "Verbs",
+            "word": "subvert",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "meaning": "Challenges or reverses an established expectation.",
+            "example": "The unexpected ending subverts the convention of a heroic victory.",
+            "synonyms": [
+              "overturn",
+              "challenge"
+            ],
+            "antonyms": [
+              "uphold"
+            ],
+            "wordFamily": [
+              "subversion (n.)",
+              "subversive (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "subvert",
+              "url": "https://dictionary.cambridge.org/dictionary/english/subvert",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-29",
             "front": "Exposes (verb)",
-            "back": "Reveals something previously hidden or overlooked. Example: The contrast exposes the gap between promises and actions."
+            "back": "Reveals something previously hidden or overlooked. Example: The contrast exposes the gap between promises and actions.",
+            "category": "Verbs",
+            "word": "expose",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "meaning": "Reveals something previously hidden or overlooked.",
+            "example": "The contrast exposes the gap between promises and actions.",
+            "synonyms": [
+              "reveal",
+              "uncover"
+            ],
+            "antonyms": [
+              "conceal"
+            ],
+            "wordFamily": [
+              "exposure (n.)",
+              "exposed (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "expose",
+              "url": "https://dictionary.cambridge.org/dictionary/english/expose",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-30",
             "front": "Marginalizes (verb)",
-            "back": "Pushes a person or perspective to the edge of attention or power. Example: The layout marginalizes the smaller group’s voice."
+            "back": "Pushes a person or perspective to the edge of attention or power. Example: The layout marginalizes the smaller group’s voice.",
+            "category": "Verbs",
+            "word": "marginalize",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "meaning": "Pushes a person or perspective to the edge of attention or power.",
+            "example": "The layout marginalizes the smaller group’s voice.",
+            "synonyms": [
+              "exclude",
+              "sideline"
+            ],
+            "antonyms": [
+              "include"
+            ],
+            "wordFamily": [
+              "marginalization (n.)",
+              "marginalized (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "marginalize",
+              "url": "https://dictionary.cambridge.org/dictionary/english/marginalize",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-31",
             "front": "Nuanced (adjective)",
-            "back": "Recognizing subtle distinctions rather than oversimplifying. Example: A nuanced portrayal presents conflicting motives."
+            "back": "Recognizing subtle distinctions rather than oversimplifying. Example: A nuanced portrayal presents conflicting motives.",
+            "category": "Adjectives",
+            "word": "nuanced",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "meaning": "Recognizing subtle distinctions rather than oversimplifying.",
+            "example": "A nuanced portrayal presents conflicting motives.",
+            "synonyms": [
+              "subtle",
+              "finely differentiated"
+            ],
+            "antonyms": [
+              "simplistic"
+            ],
+            "wordFamily": [
+              "nuance (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "nuanced",
+              "url": "https://dictionary.cambridge.org/dictionary/english/nuanced",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-32",
             "front": "Ambivalent (adjective)",
-            "back": "Expressing mixed or conflicting feelings. Example: The speaker’s ambivalent attitude emerges through alternating praise and criticism."
+            "back": "Expressing mixed or conflicting feelings. Example: The speaker’s ambivalent attitude emerges through alternating praise and criticism.",
+            "category": "Adjectives",
+            "word": "ambivalent",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "meaning": "Expressing mixed or conflicting feelings.",
+            "example": "The speaker’s ambivalent attitude emerges through alternating praise and criticism.",
+            "synonyms": [
+              "conflicted",
+              "undecided"
+            ],
+            "wordFamily": [
+              "ambivalence (n.)",
+              "ambivalently (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "ambivalent",
+              "url": "https://dictionary.cambridge.org/dictionary/english/ambivalent",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-33",
             "front": "Ominous (adjective)",
-            "back": "Suggesting that something threatening may occur. Example: The ominous silence anticipates conflict."
+            "back": "Suggesting that something threatening may occur. Example: The ominous silence anticipates conflict.",
+            "category": "Adjectives",
+            "word": "ominous",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "meaning": "Suggesting that something threatening may occur.",
+            "example": "The ominous silence anticipates conflict.",
+            "synonyms": [
+              "threatening",
+              "foreboding"
+            ],
+            "antonyms": [
+              "reassuring"
+            ],
+            "wordFamily": [
+              "ominously (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "ominous",
+              "url": "https://dictionary.cambridge.org/dictionary/english/ominous",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-34",
             "front": "Restrained (adjective)",
-            "back": "Controlled or understated. Example: The restrained diction conveys grief indirectly."
+            "back": "Controlled or understated. Example: The restrained diction conveys grief indirectly.",
+            "category": "Adjectives",
+            "word": "restrained",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "meaning": "Controlled or understated.",
+            "example": "The restrained diction conveys grief indirectly.",
+            "synonyms": [
+              "understated",
+              "controlled"
+            ],
+            "antonyms": [
+              "unrestrained"
+            ],
+            "wordFamily": [
+              "restrain (v.)",
+              "restraint (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "restrained",
+              "url": "https://dictionary.cambridge.org/dictionary/english/restrained",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-35",
             "front": "Authoritative (adjective)",
-            "back": "Conveying confidence or authority. Example: The official register creates an authoritative tone."
+            "back": "Conveying confidence or authority. Example: The official register creates an authoritative tone.",
+            "category": "Adjectives",
+            "word": "authoritative",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "meaning": "Conveying confidence or authority.",
+            "example": "The official register creates an authoritative tone.",
+            "synonyms": [
+              "commanding",
+              "assured"
+            ],
+            "wordFamily": [
+              "authority (n.)",
+              "authoritatively (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "authoritative",
+              "url": "https://dictionary.cambridge.org/dictionary/english/authoritative",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-36",
             "front": "Accusatory (adjective)",
-            "back": "Suggesting blame. Example: The repeated ‘you’ creates an accusatory tone in the context of the complaint."
+            "back": "Suggesting blame. Example: The repeated ‘you’ creates an accusatory tone in the context of the complaint.",
+            "category": "Adjectives",
+            "word": "accusatory",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "meaning": "Suggesting blame.",
+            "example": "The repeated ‘you’ creates an accusatory tone in the context of the complaint.",
+            "synonyms": [
+              "blaming",
+              "reproachful"
+            ],
+            "wordFamily": [
+              "accuse (v.)",
+              "accusation (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "accusatory",
+              "url": "https://dictionary.cambridge.org/dictionary/english/accusatory",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-37",
             "front": "Ironic (adjective)",
-            "back": "Involving a meaningful discrepancy between appearance, expectation or stated meaning and reality. Example: Praise of a visibly failed plan creates an ironic effect."
+            "back": "Involving a meaningful discrepancy between appearance, expectation or stated meaning and reality. Example: Praise of a visibly failed plan creates an ironic effect.",
+            "category": "Adjectives",
+            "word": "ironic",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "meaning": "Involving a meaningful discrepancy between appearance, expectation or stated meaning and reality.",
+            "example": "Praise of a visibly failed plan creates an ironic effect.",
+            "synonyms": [
+              "contrary to expectation (in context)"
+            ],
+            "wordFamily": [
+              "irony (n.)",
+              "ironically (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "ironic",
+              "url": "https://dictionary.cambridge.org/dictionary/english/ironic",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-38",
             "front": "Sombre (adjective)",
-            "back": "Serious or subdued in mood. Example: Muted imagery contributes to a sombre atmosphere."
+            "back": "Serious or subdued in mood. Example: Muted imagery contributes to a sombre atmosphere.",
+            "category": "Adjectives",
+            "word": "sombre",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "meaning": "Serious or subdued in mood.",
+            "example": "Muted imagery contributes to a sombre atmosphere.",
+            "synonyms": [
+              "solemn",
+              "subdued"
+            ],
+            "antonyms": [
+              "cheerful"
+            ],
+            "wordFamily": [
+              "sombrely (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "sombre",
+              "url": "https://dictionary.cambridge.org/dictionary/english/sombre",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-39",
             "front": "Whereas (comparison connector)",
-            "back": "Introduces a contrast. Example: One narrator speaks openly, whereas the other withholds information."
+            "back": "Introduces a contrast. Example: One narrator speaks openly, whereas the other withholds information.",
+            "category": "Conjunctions",
+            "word": "whereas",
+            "pos": "conj.",
+            "partOfSpeech": "conjunction",
+            "meaning": "Introduces a contrast.",
+            "example": "One narrator speaks openly, whereas the other withholds information.",
+            "synonyms": [
+              "while (contrast)"
+            ],
+            "usage": "Subordinating conjunction; it contrasts two clauses.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "whereas",
+              "url": "https://dictionary.cambridge.org/dictionary/english/whereas",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-40",
             "front": "Nevertheless (contrast connector)",
-            "back": "Introduces a point despite what preceded it. Example: The speaker appears confident; nevertheless, the repeated hesitation complicates that impression."
+            "back": "Introduces a point despite what preceded it. Example: The speaker appears confident; nevertheless, the repeated hesitation complicates that impression.",
+            "category": "Adverbs",
+            "word": "nevertheless",
+            "pos": "adv.",
+            "partOfSpeech": "adverb",
+            "meaning": "Introduces a point despite what preceded it.",
+            "example": "The speaker appears confident; nevertheless, the repeated hesitation complicates that impression.",
+            "synonyms": [
+              "nonetheless",
+              "even so"
+            ],
+            "usage": "Linking adverb; use a full stop or semicolon between independent clauses.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "nevertheless",
+              "url": "https://dictionary.cambridge.org/dictionary/english/nevertheless",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-41",
             "front": "Consequently (cause–effect connector)",
-            "back": "Introduces a result that follows logically. Example: The headline dominates the layout; consequently, its warning becomes the most prominent message."
+            "back": "Introduces a result that follows logically. Example: The headline dominates the layout; consequently, its warning becomes the most prominent message.",
+            "category": "Adverbs",
+            "word": "consequently",
+            "pos": "adv.",
+            "partOfSpeech": "adverb",
+            "meaning": "Introduces a result that follows logically.",
+            "example": "The headline dominates the layout; consequently, its warning becomes the most prominent message.",
+            "synonyms": [
+              "therefore",
+              "thus"
+            ],
+            "wordFamily": [
+              "consequence (n.)",
+              "consequent (adj.)"
+            ],
+            "usage": "Linking adverb; use a full stop or semicolon between independent clauses.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "consequently",
+              "url": "https://dictionary.cambridge.org/dictionary/english/consequently",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-fc-42",
@@ -1316,7 +2128,24 @@
             "category": "Verbs",
             "meaning": "Presents someone in a particular role.",
             "example": "The inclusive slogan positions commuters as responsible citizens.",
-            "back": "Meaning: Presents someone in a particular role.\nExample: The inclusive slogan positions commuters as responsible citizens."
+            "back": "Meaning: Presents someone in a particular role.\nExample: The inclusive slogan positions commuters as responsible citizens.",
+            "word": "position",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "synonyms": [
+              "present",
+              "situate"
+            ],
+            "wordFamily": [
+              "position (n./v.)",
+              "positioning (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "position",
+              "url": "https://dictionary.cambridge.org/dictionary/english/position",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-01-2",
@@ -1324,7 +2153,20 @@
             "category": "Nouns",
             "meaning": "Style of language appropriate to a situation.",
             "example": "The formal register establishes institutional authority.",
-            "back": "Meaning: Style of language appropriate to a situation.\nExample: The formal register establishes institutional authority."
+            "back": "Meaning: Style of language appropriate to a situation.\nExample: The formal register establishes institutional authority.",
+            "word": "register",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "synonyms": [
+              "language style",
+              "level of formality"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "register",
+              "url": "https://dictionary.cambridge.org/dictionary/english/register",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-01-3",
@@ -1332,7 +2174,26 @@
             "category": "Adverbs",
             "meaning": "In a direct, clearly stated way.",
             "example": "The notice explicitly requests cooperation.",
-            "back": "Meaning: In a direct, clearly stated way.\nExample: The notice explicitly requests cooperation."
+            "back": "Meaning: In a direct, clearly stated way.\nExample: The notice explicitly requests cooperation.",
+            "word": "explicitly",
+            "pos": "adv.",
+            "partOfSpeech": "adverb",
+            "synonyms": [
+              "directly",
+              "clearly"
+            ],
+            "antonyms": [
+              "implicitly"
+            ],
+            "wordFamily": [
+              "explicit (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "explicitly",
+              "url": "https://dictionary.cambridge.org/dictionary/english/explicitly",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-01-4",
@@ -1340,7 +2201,29 @@
             "category": "Adjectives",
             "meaning": "Welcoming or involving a group.",
             "example": "The inclusive wording presents safety as a shared goal.",
-            "back": "Meaning: Welcoming or involving a group.\nExample: The inclusive wording presents safety as a shared goal."
+            "back": "Meaning: Welcoming or involving a group.\nExample: The inclusive wording presents safety as a shared goal.",
+            "word": "inclusive",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "synonyms": [
+              "welcoming",
+              "encompassing"
+            ],
+            "antonyms": [
+              "exclusive",
+              "exclusionary"
+            ],
+            "wordFamily": [
+              "include (v.)",
+              "inclusion (n.)",
+              "inclusively (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "inclusive",
+              "url": "https://dictionary.cambridge.org/dictionary/english/inclusive",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-01-5",
@@ -1348,7 +2231,17 @@
             "category": "Prepositions",
             "meaning": "Indicates a means or method.",
             "example": "The notice builds trust through familiar language.",
-            "back": "Meaning: Indicates a means or method.\nExample: The notice builds trust through familiar language."
+            "back": "Meaning: Indicates a means or method.\nExample: The notice builds trust through familiar language.",
+            "word": "through",
+            "pos": "prep.",
+            "partOfSpeech": "preposition",
+            "usage": "Here it introduces a noun phrase indicating means.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "through",
+              "url": "https://dictionary.cambridge.org/dictionary/english/through",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-01-6",
@@ -1356,7 +2249,21 @@
             "category": "Conjunctions",
             "meaning": "Introduces a reason.",
             "example": "The instruction is accessible because it uses familiar vocabulary.",
-            "back": "Meaning: Introduces a reason.\nExample: The instruction is accessible because it uses familiar vocabulary."
+            "back": "Meaning: Introduces a reason.\nExample: The instruction is accessible because it uses familiar vocabulary.",
+            "word": "because",
+            "pos": "conj.",
+            "partOfSpeech": "conjunction",
+            "synonyms": [
+              "since",
+              "as (reason)"
+            ],
+            "usage": "Follow with a clause; because of takes a noun phrase.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "because",
+              "url": "https://dictionary.cambridge.org/dictionary/english/because",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-01-7",
@@ -1364,7 +2271,17 @@
             "category": "Pronouns",
             "meaning": "First-person plural subject pronoun; can construct a collective identity.",
             "example": "‘We’ suggests that the campaign includes its audience.",
-            "back": "Meaning: First-person plural subject pronoun; can construct a collective identity.\nExample: ‘We’ suggests that the campaign includes its audience."
+            "back": "Meaning: First-person plural subject pronoun; can construct a collective identity.\nExample: ‘We’ suggests that the campaign includes its audience.",
+            "word": "we",
+            "pos": "pron.",
+            "partOfSpeech": "pronoun",
+            "usage": "Subject pronoun; us is the object form.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "we",
+              "url": "https://dictionary.cambridge.org/dictionary/english/we",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-02-1",
@@ -1372,7 +2289,23 @@
             "category": "Verbs",
             "meaning": "Places elements together to draw attention to their relationship.",
             "example": "The poster juxtaposes a crowded street with an empty park.",
-            "back": "Meaning: Places elements together to draw attention to their relationship.\nExample: The poster juxtaposes a crowded street with an empty park."
+            "back": "Meaning: Places elements together to draw attention to their relationship.\nExample: The poster juxtaposes a crowded street with an empty park.",
+            "word": "juxtapose",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "synonyms": [
+              "place side by side",
+              "contrast"
+            ],
+            "wordFamily": [
+              "juxtaposition (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "juxtapose",
+              "url": "https://dictionary.cambridge.org/dictionary/english/juxtapose",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-02-2",
@@ -1380,7 +2313,27 @@
             "category": "Nouns",
             "meaning": "A noticeable difference between elements.",
             "example": "The contrast in size draws attention to the headline.",
-            "back": "Meaning: A noticeable difference between elements.\nExample: The contrast in size draws attention to the headline."
+            "back": "Meaning: A noticeable difference between elements.\nExample: The contrast in size draws attention to the headline.",
+            "word": "contrast",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "synonyms": [
+              "difference",
+              "opposition"
+            ],
+            "antonyms": [
+              "similarity"
+            ],
+            "wordFamily": [
+              "contrast (n./v.)",
+              "contrasting (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "contrast",
+              "url": "https://dictionary.cambridge.org/dictionary/english/contrast",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-02-3",
@@ -1388,7 +2341,27 @@
             "category": "Adverbs",
             "meaning": "Intentionally; use only when the evidence supports the inference.",
             "example": "The designer appears to deliberately isolate the slogan.",
-            "back": "Meaning: Intentionally; use only when the evidence supports the inference.\nExample: The designer appears to deliberately isolate the slogan."
+            "back": "Meaning: Intentionally; use only when the evidence supports the inference.\nExample: The designer appears to deliberately isolate the slogan.",
+            "word": "deliberately",
+            "pos": "adv.",
+            "partOfSpeech": "adverb",
+            "synonyms": [
+              "intentionally",
+              "purposefully"
+            ],
+            "antonyms": [
+              "accidentally"
+            ],
+            "wordFamily": [
+              "deliberate (v./adj.)",
+              "deliberation (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "deliberately",
+              "url": "https://dictionary.cambridge.org/dictionary/english/deliberately",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-02-4",
@@ -1396,7 +2369,26 @@
             "category": "Adjectives",
             "meaning": "Especially noticeable or attention-grabbing.",
             "example": "The striking colour contrast draws the eye to the warning.",
-            "back": "Meaning: Especially noticeable or attention-grabbing.\nExample: The striking colour contrast draws the eye to the warning."
+            "back": "Meaning: Especially noticeable or attention-grabbing.\nExample: The striking colour contrast draws the eye to the warning.",
+            "word": "striking",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "synonyms": [
+              "noticeable",
+              "remarkable"
+            ],
+            "antonyms": [
+              "unremarkable"
+            ],
+            "wordFamily": [
+              "strikingly (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "striking",
+              "url": "https://dictionary.cambridge.org/dictionary/english/striking",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-02-5",
@@ -1404,7 +2396,23 @@
             "category": "Prepositions",
             "meaning": "Indicates position below something.",
             "example": "The caption beneath the photograph anchors its interpretation.",
-            "back": "Meaning: Indicates position below something.\nExample: The caption beneath the photograph anchors its interpretation."
+            "back": "Meaning: Indicates position below something.\nExample: The caption beneath the photograph anchors its interpretation.",
+            "word": "beneath",
+            "pos": "prep.",
+            "partOfSpeech": "preposition",
+            "synonyms": [
+              "below",
+              "under"
+            ],
+            "antonyms": [
+              "above"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "beneath",
+              "url": "https://dictionary.cambridge.org/dictionary/english/beneath",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-02-6",
@@ -1412,7 +2420,21 @@
             "category": "Conjunctions",
             "meaning": "Introduces a concession.",
             "example": "Although the image is playful, the warning is serious.",
-            "back": "Meaning: Introduces a concession.\nExample: Although the image is playful, the warning is serious."
+            "back": "Meaning: Introduces a concession.\nExample: Although the image is playful, the warning is serious.",
+            "word": "although",
+            "pos": "conj.",
+            "partOfSpeech": "conjunction",
+            "synonyms": [
+              "though",
+              "even though"
+            ],
+            "usage": "Subordinating conjunction; avoid adding but to the same contrast.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "although",
+              "url": "https://dictionary.cambridge.org/dictionary/english/although",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-02-7",
@@ -1420,7 +2442,17 @@
             "category": "Pronouns",
             "meaning": "Second-person pronoun; can address readers directly.",
             "example": "‘You’ makes the appeal feel personal.",
-            "back": "Meaning: Second-person pronoun; can address readers directly.\nExample: ‘You’ makes the appeal feel personal."
+            "back": "Meaning: Second-person pronoun; can address readers directly.\nExample: ‘You’ makes the appeal feel personal.",
+            "word": "you",
+            "pos": "pron.",
+            "partOfSpeech": "pronoun",
+            "usage": "Can refer to one person or several.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "you",
+              "url": "https://dictionary.cambridge.org/dictionary/english/you",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-03-1",
@@ -1428,7 +2460,27 @@
             "category": "Verbs",
             "meaning": "Makes an idea especially prominent.",
             "example": "The repeated phrase foregrounds the speaker’s concern.",
-            "back": "Meaning: Makes an idea especially prominent.\nExample: The repeated phrase foregrounds the speaker’s concern."
+            "back": "Meaning: Makes an idea especially prominent.\nExample: The repeated phrase foregrounds the speaker’s concern.",
+            "word": "foreground",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "synonyms": [
+              "highlight",
+              "emphasize"
+            ],
+            "antonyms": [
+              "downplay"
+            ],
+            "wordFamily": [
+              "foreground (n./v.)",
+              "foregrounding (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "foreground",
+              "url": "https://dictionary.cambridge.org/dictionary/english/foreground",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-03-2",
@@ -1436,7 +2488,23 @@
             "category": "Nouns",
             "meaning": "A main argument or interpretive claim.",
             "example": "The thesis connects language choices to the overall purpose.",
-            "back": "Meaning: A main argument or interpretive claim.\nExample: The thesis connects language choices to the overall purpose."
+            "back": "Meaning: A main argument or interpretive claim.\nExample: The thesis connects language choices to the overall purpose.",
+            "word": "thesis",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "synonyms": [
+              "central claim",
+              "argument"
+            ],
+            "wordFamily": [
+              "theses (plural n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "thesis",
+              "url": "https://dictionary.cambridge.org/dictionary/english/thesis",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-03-3",
@@ -1444,7 +2512,28 @@
             "category": "Adverbs",
             "meaning": "In a way that is suggested rather than directly stated.",
             "example": "The contrast implicitly questions the policy.",
-            "back": "Meaning: In a way that is suggested rather than directly stated.\nExample: The contrast implicitly questions the policy."
+            "back": "Meaning: In a way that is suggested rather than directly stated.\nExample: The contrast implicitly questions the policy.",
+            "word": "implicitly",
+            "pos": "adv.",
+            "partOfSpeech": "adverb",
+            "synonyms": [
+              "indirectly",
+              "by implication"
+            ],
+            "antonyms": [
+              "explicitly"
+            ],
+            "wordFamily": [
+              "implicit (adj.)",
+              "imply (v.)",
+              "implication (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "implicitly",
+              "url": "https://dictionary.cambridge.org/dictionary/english/implicitly",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-03-4",
@@ -1452,7 +2541,27 @@
             "category": "Adjectives",
             "meaning": "Logically connected and consistent.",
             "example": "A coherent argument links each paragraph to the thesis.",
-            "back": "Meaning: Logically connected and consistent.\nExample: A coherent argument links each paragraph to the thesis."
+            "back": "Meaning: Logically connected and consistent.\nExample: A coherent argument links each paragraph to the thesis.",
+            "word": "coherent",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "synonyms": [
+              "logical",
+              "consistent"
+            ],
+            "antonyms": [
+              "incoherent"
+            ],
+            "wordFamily": [
+              "coherence (n.)",
+              "coherently (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "coherent",
+              "url": "https://dictionary.cambridge.org/dictionary/english/coherent",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-03-5",
@@ -1460,7 +2569,23 @@
             "category": "Prepositions",
             "meaning": "Indicates location or inclusion in a boundary.",
             "example": "Within the opening paragraph, the contrast establishes tension.",
-            "back": "Meaning: Indicates location or inclusion in a boundary.\nExample: Within the opening paragraph, the contrast establishes tension."
+            "back": "Meaning: Indicates location or inclusion in a boundary.\nExample: Within the opening paragraph, the contrast establishes tension.",
+            "word": "within",
+            "pos": "prep.",
+            "partOfSpeech": "preposition",
+            "synonyms": [
+              "inside",
+              "in"
+            ],
+            "antonyms": [
+              "outside"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "within",
+              "url": "https://dictionary.cambridge.org/dictionary/english/within",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-03-6",
@@ -1468,7 +2593,20 @@
             "category": "Conjunctions",
             "meaning": "Can connect contrasting ideas.",
             "example": "While the headline creates urgency, the caption offers reassurance.",
-            "back": "Meaning: Can connect contrasting ideas.\nExample: While the headline creates urgency, the caption offers reassurance."
+            "back": "Meaning: Can connect contrasting ideas.\nExample: While the headline creates urgency, the caption offers reassurance.",
+            "word": "while",
+            "pos": "conj.",
+            "partOfSpeech": "conjunction",
+            "synonyms": [
+              "whereas (contrast)"
+            ],
+            "usage": "Conjunction here indicates contrast rather than time.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "while",
+              "url": "https://dictionary.cambridge.org/dictionary/english/while",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-03-7",
@@ -1476,7 +2614,17 @@
             "category": "Pronouns",
             "meaning": "Demonstrative pronoun when used independently; name its referent clearly.",
             "example": "The speaker repeats the warning; this reinforces urgency. Here ‘this’ refers to the repetition.",
-            "back": "Meaning: Demonstrative pronoun when used independently; name its referent clearly.\nExample: The speaker repeats the warning; this reinforces urgency. Here ‘this’ refers to the repetition."
+            "back": "Meaning: Demonstrative pronoun when used independently; name its referent clearly.\nExample: The speaker repeats the warning; this reinforces urgency. Here ‘this’ refers to the repetition.",
+            "word": "this",
+            "pos": "pron.",
+            "partOfSpeech": "pronoun",
+            "usage": "Used independently; when before a noun it is a determiner.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "this",
+              "url": "https://dictionary.cambridge.org/dictionary/english/this",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-04-1",
@@ -1484,7 +2632,23 @@
             "category": "Verbs",
             "meaning": "Hints at a later development.",
             "example": "The repeated warning foreshadows the conflict.",
-            "back": "Meaning: Hints at a later development.\nExample: The repeated warning foreshadows the conflict."
+            "back": "Meaning: Hints at a later development.\nExample: The repeated warning foreshadows the conflict.",
+            "word": "foreshadow",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "synonyms": [
+              "anticipate",
+              "hint at"
+            ],
+            "wordFamily": [
+              "foreshadowing (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "foreshadow",
+              "url": "https://dictionary.cambridge.org/dictionary/english/foreshadow",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-04-2",
@@ -1492,7 +2656,20 @@
             "category": "Nouns",
             "meaning": "A recurring element that contributes to meaning.",
             "example": "The window becomes a motif associated with freedom.",
-            "back": "Meaning: A recurring element that contributes to meaning.\nExample: The window becomes a motif associated with freedom."
+            "back": "Meaning: A recurring element that contributes to meaning.\nExample: The window becomes a motif associated with freedom.",
+            "word": "motif",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "synonyms": [
+              "recurring element",
+              "recurring image"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "motif",
+              "url": "https://dictionary.cambridge.org/dictionary/english/motif",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-04-3",
@@ -1500,7 +2677,27 @@
             "category": "Adverbs",
             "meaning": "In a delicate or not immediately obvious manner.",
             "example": "The changing imagery subtly reveals the narrator’s doubts.",
-            "back": "Meaning: In a delicate or not immediately obvious manner.\nExample: The changing imagery subtly reveals the narrator’s doubts."
+            "back": "Meaning: In a delicate or not immediately obvious manner.\nExample: The changing imagery subtly reveals the narrator’s doubts.",
+            "word": "subtly",
+            "pos": "adv.",
+            "partOfSpeech": "adverb",
+            "synonyms": [
+              "delicately",
+              "unobtrusively"
+            ],
+            "antonyms": [
+              "obviously"
+            ],
+            "wordFamily": [
+              "subtle (adj.)",
+              "subtlety (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "subtly",
+              "url": "https://dictionary.cambridge.org/dictionary/english/subtly",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-04-4",
@@ -1508,7 +2705,24 @@
             "category": "Adjectives",
             "meaning": "Having mixed or conflicting feelings.",
             "example": "The speaker’s ambivalent response complicates the ending.",
-            "back": "Meaning: Having mixed or conflicting feelings.\nExample: The speaker’s ambivalent response complicates the ending."
+            "back": "Meaning: Having mixed or conflicting feelings.\nExample: The speaker’s ambivalent response complicates the ending.",
+            "word": "ambivalent",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "synonyms": [
+              "conflicted",
+              "undecided"
+            ],
+            "wordFamily": [
+              "ambivalence (n.)",
+              "ambivalently (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "ambivalent",
+              "url": "https://dictionary.cambridge.org/dictionary/english/ambivalent",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-04-5",
@@ -1516,7 +2730,19 @@
             "category": "Prepositions",
             "meaning": "Across the whole extent or duration of something.",
             "example": "Throughout the narrative, the locked gate recurs.",
-            "back": "Meaning: Across the whole extent or duration of something.\nExample: Throughout the narrative, the locked gate recurs."
+            "back": "Meaning: Across the whole extent or duration of something.\nExample: Throughout the narrative, the locked gate recurs.",
+            "word": "throughout",
+            "pos": "prep.",
+            "partOfSpeech": "preposition",
+            "synonyms": [
+              "across the whole of"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "throughout",
+              "url": "https://dictionary.cambridge.org/dictionary/english/throughout",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-04-6",
@@ -1524,7 +2750,20 @@
             "category": "Conjunctions",
             "meaning": "Coordinates contrasting independent clauses.",
             "example": "The narrator claims certainty, yet the details contradict that claim.",
-            "back": "Meaning: Coordinates contrasting independent clauses.\nExample: The narrator claims certainty, yet the details contradict that claim."
+            "back": "Meaning: Coordinates contrasting independent clauses.\nExample: The narrator claims certainty, yet the details contradict that claim.",
+            "word": "yet",
+            "pos": "conj.",
+            "partOfSpeech": "conjunction",
+            "synonyms": [
+              "but (contrast)"
+            ],
+            "usage": "Coordinating conjunction here; it can also be an adverb.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "yet",
+              "url": "https://dictionary.cambridge.org/dictionary/english/yet",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-04-7",
@@ -1532,7 +2771,17 @@
             "category": "Pronouns",
             "meaning": "Relative pronoun that refers to a person.",
             "example": "The narrator, who misunderstands the event, offers a limited perspective.",
-            "back": "Meaning: Relative pronoun that refers to a person.\nExample: The narrator, who misunderstands the event, offers a limited perspective."
+            "back": "Meaning: Relative pronoun that refers to a person.\nExample: The narrator, who misunderstands the event, offers a limited perspective.",
+            "word": "who",
+            "pos": "pron.",
+            "partOfSpeech": "pronoun",
+            "usage": "Relative pronoun in this example; can also introduce questions.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "who",
+              "url": "https://dictionary.cambridge.org/dictionary/english/who",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-05-1",
@@ -1540,7 +2789,24 @@
             "category": "Verbs",
             "meaning": "Shows a meaningful correspondence.",
             "example": "The second work parallels the first in its portrayal of isolation.",
-            "back": "Meaning: Shows a meaningful correspondence.\nExample: The second work parallels the first in its portrayal of isolation."
+            "back": "Meaning: Shows a meaningful correspondence.\nExample: The second work parallels the first in its portrayal of isolation.",
+            "word": "parallel",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "synonyms": [
+              "correspond to",
+              "mirror"
+            ],
+            "wordFamily": [
+              "parallel (n./v./adj.)",
+              "parallelism (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "parallel",
+              "url": "https://dictionary.cambridge.org/dictionary/english/parallel",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-05-2",
@@ -1548,7 +2814,27 @@
             "category": "Nouns",
             "meaning": "A difference or departure from a common pattern.",
             "example": "Their divergence in narrative perspective shapes the comparison.",
-            "back": "Meaning: A difference or departure from a common pattern.\nExample: Their divergence in narrative perspective shapes the comparison."
+            "back": "Meaning: A difference or departure from a common pattern.\nExample: Their divergence in narrative perspective shapes the comparison.",
+            "word": "divergence",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "synonyms": [
+              "difference",
+              "departure"
+            ],
+            "antonyms": [
+              "convergence"
+            ],
+            "wordFamily": [
+              "diverge (v.)",
+              "divergent (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "divergence",
+              "url": "https://dictionary.cambridge.org/dictionary/english/divergence",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-05-3",
@@ -1556,7 +2842,27 @@
             "category": "Adverbs",
             "meaning": "In a comparable way.",
             "example": "Similarly, the second writer uses silence to suggest isolation.",
-            "back": "Meaning: In a comparable way.\nExample: Similarly, the second writer uses silence to suggest isolation."
+            "back": "Meaning: In a comparable way.\nExample: Similarly, the second writer uses silence to suggest isolation.",
+            "word": "similarly",
+            "pos": "adv.",
+            "partOfSpeech": "adverb",
+            "synonyms": [
+              "likewise",
+              "comparably"
+            ],
+            "antonyms": [
+              "differently"
+            ],
+            "wordFamily": [
+              "similar (adj.)",
+              "similarity (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "similarly",
+              "url": "https://dictionary.cambridge.org/dictionary/english/similarly",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-05-4",
@@ -1564,7 +2870,27 @@
             "category": "Adjectives",
             "meaning": "Clearly different or separate.",
             "example": "The works offer distinct interpretations of belonging.",
-            "back": "Meaning: Clearly different or separate.\nExample: The works offer distinct interpretations of belonging."
+            "back": "Meaning: Clearly different or separate.\nExample: The works offer distinct interpretations of belonging.",
+            "word": "distinct",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "synonyms": [
+              "separate",
+              "different"
+            ],
+            "antonyms": [
+              "indistinct"
+            ],
+            "wordFamily": [
+              "distinction (n.)",
+              "distinctly (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "distinct",
+              "url": "https://dictionary.cambridge.org/dictionary/english/distinct",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-05-5",
@@ -1572,7 +2898,22 @@
             "category": "Prepositions",
             "meaning": "Indicates difference from something or someone.",
             "example": "Unlike the first narrator, the second reveals her doubts openly.",
-            "back": "Meaning: Indicates difference from something or someone.\nExample: Unlike the first narrator, the second reveals her doubts openly."
+            "back": "Meaning: Indicates difference from something or someone.\nExample: Unlike the first narrator, the second reveals her doubts openly.",
+            "word": "unlike",
+            "pos": "prep.",
+            "partOfSpeech": "preposition",
+            "synonyms": [
+              "in contrast to"
+            ],
+            "antonyms": [
+              "like"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "unlike",
+              "url": "https://dictionary.cambridge.org/dictionary/english/unlike",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-05-6",
@@ -1580,7 +2921,20 @@
             "category": "Conjunctions",
             "meaning": "Introduces a contrast between clauses.",
             "example": "One writer uses public conflict, whereas the other uses private reflection.",
-            "back": "Meaning: Introduces a contrast between clauses.\nExample: One writer uses public conflict, whereas the other uses private reflection."
+            "back": "Meaning: Introduces a contrast between clauses.\nExample: One writer uses public conflict, whereas the other uses private reflection.",
+            "word": "whereas",
+            "pos": "conj.",
+            "partOfSpeech": "conjunction",
+            "synonyms": [
+              "while (contrast)"
+            ],
+            "usage": "Subordinating conjunction; it contrasts two clauses.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "whereas",
+              "url": "https://dictionary.cambridge.org/dictionary/english/whereas",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-05-7",
@@ -1588,7 +2942,17 @@
             "category": "Pronouns",
             "meaning": "Indefinite pronoun when standing in for two things.",
             "example": "Both explore belonging, but their techniques differ. Here ‘both’ refers to the two works.",
-            "back": "Meaning: Indefinite pronoun when standing in for two things.\nExample: Both explore belonging, but their techniques differ. Here ‘both’ refers to the two works."
+            "back": "Meaning: Indefinite pronoun when standing in for two things.\nExample: Both explore belonging, but their techniques differ. Here ‘both’ refers to the two works.",
+            "word": "both",
+            "pos": "pron.",
+            "partOfSpeech": "pronoun",
+            "usage": "Used independently here; it can also modify a noun.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "both",
+              "url": "https://dictionary.cambridge.org/dictionary/english/both",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-06-1",
@@ -1596,7 +2960,25 @@
             "category": "Verbs",
             "meaning": "Examines and challenges assumptions or practices.",
             "example": "The text critiques the unequal distribution of authority.",
-            "back": "Meaning: Examines and challenges assumptions or practices.\nExample: The text critiques the unequal distribution of authority."
+            "back": "Meaning: Examines and challenges assumptions or practices.\nExample: The text critiques the unequal distribution of authority.",
+            "word": "critique",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "synonyms": [
+              "examine critically",
+              "evaluate"
+            ],
+            "wordFamily": [
+              "critique (n./v.)",
+              "critical (adj.)",
+              "critically (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "critique",
+              "url": "https://dictionary.cambridge.org/dictionary/english/critique",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-06-2",
@@ -1604,7 +2986,27 @@
             "category": "Nouns",
             "meaning": "The process of excluding a person or group from influence.",
             "example": "The composition suggests the marginalization of an overlooked group.",
-            "back": "Meaning: The process of excluding a person or group from influence.\nExample: The composition suggests the marginalization of an overlooked group."
+            "back": "Meaning: The process of excluding a person or group from influence.\nExample: The composition suggests the marginalization of an overlooked group.",
+            "word": "marginalization",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "synonyms": [
+              "exclusion",
+              "sidelining"
+            ],
+            "antonyms": [
+              "inclusion"
+            ],
+            "wordFamily": [
+              "marginalize (v.)",
+              "marginalized (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "marginalization",
+              "url": "https://dictionary.cambridge.org/dictionary/english/marginalization",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-06-3",
@@ -1612,7 +3014,27 @@
             "category": "Adverbs",
             "meaning": "In an organized, patterned manner.",
             "example": "The report systematically excludes opposing viewpoints.",
-            "back": "Meaning: In an organized, patterned manner.\nExample: The report systematically excludes opposing viewpoints."
+            "back": "Meaning: In an organized, patterned manner.\nExample: The report systematically excludes opposing viewpoints.",
+            "word": "systematically",
+            "pos": "adv.",
+            "partOfSpeech": "adverb",
+            "synonyms": [
+              "methodically",
+              "in an organized way"
+            ],
+            "antonyms": [
+              "haphazardly"
+            ],
+            "wordFamily": [
+              "systematic (adj.)",
+              "system (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "systematically",
+              "url": "https://dictionary.cambridge.org/dictionary/english/systematically",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-06-4",
@@ -1620,7 +3042,27 @@
             "category": "Adjectives",
             "meaning": "Spread widely through a setting or situation.",
             "example": "The imagery suggests a pervasive sense of exclusion.",
-            "back": "Meaning: Spread widely through a setting or situation.\nExample: The imagery suggests a pervasive sense of exclusion."
+            "back": "Meaning: Spread widely through a setting or situation.\nExample: The imagery suggests a pervasive sense of exclusion.",
+            "word": "pervasive",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "synonyms": [
+              "widespread",
+              "prevalent"
+            ],
+            "antonyms": [
+              "limited"
+            ],
+            "wordFamily": [
+              "pervade (v.)",
+              "pervasiveness (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "pervasive",
+              "url": "https://dictionary.cambridge.org/dictionary/english/pervasive",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-06-5",
@@ -1628,7 +3070,17 @@
             "category": "Prepositions",
             "meaning": "Indicates movement or extent over multiple places or parts.",
             "example": "The global issue develops across the body of work.",
-            "back": "Meaning: Indicates movement or extent over multiple places or parts.\nExample: The global issue develops across the body of work."
+            "back": "Meaning: Indicates movement or extent over multiple places or parts.\nExample: The global issue develops across the body of work.",
+            "word": "across",
+            "pos": "prep.",
+            "partOfSpeech": "preposition",
+            "usage": "Here it introduces a noun phrase indicating extent.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "across",
+              "url": "https://dictionary.cambridge.org/dictionary/english/across",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-06-6",
@@ -1636,7 +3088,21 @@
             "category": "Conjunctions",
             "meaning": "Introduces a reason in this use.",
             "example": "The pattern is significant since it recurs beyond the extract.",
-            "back": "Meaning: Introduces a reason in this use.\nExample: The pattern is significant since it recurs beyond the extract."
+            "back": "Meaning: Introduces a reason in this use.\nExample: The pattern is significant since it recurs beyond the extract.",
+            "word": "since",
+            "pos": "conj.",
+            "partOfSpeech": "conjunction",
+            "synonyms": [
+              "because",
+              "as (reason)"
+            ],
+            "usage": "Conjunction here indicates reason; it can also indicate time.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "since",
+              "url": "https://dictionary.cambridge.org/dictionary/english/since",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-06-7",
@@ -1644,7 +3110,17 @@
             "category": "Pronouns",
             "meaning": "Third-person plural pronoun; can refer to groups.",
             "example": "‘They’ may create distance when the speaker contrasts it with ‘we’.",
-            "back": "Meaning: Third-person plural pronoun; can refer to groups.\nExample: ‘They’ may create distance when the speaker contrasts it with ‘we’."
+            "back": "Meaning: Third-person plural pronoun; can refer to groups.\nExample: ‘They’ may create distance when the speaker contrasts it with ‘we’.",
+            "word": "they",
+            "pos": "pron.",
+            "partOfSpeech": "pronoun",
+            "usage": "Subject pronoun; them is the object form. They can also refer to one person.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "they",
+              "url": "https://dictionary.cambridge.org/dictionary/english/they",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-07-1",
@@ -1652,7 +3128,24 @@
             "category": "Verbs",
             "meaning": "Limits or adds a condition to a claim.",
             "example": "The final clause qualifies the initial promise.",
-            "back": "Meaning: Limits or adds a condition to a claim.\nExample: The final clause qualifies the initial promise."
+            "back": "Meaning: Limits or adds a condition to a claim.\nExample: The final clause qualifies the initial promise.",
+            "word": "qualify",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "synonyms": [
+              "limit",
+              "modify"
+            ],
+            "wordFamily": [
+              "qualification (n.)",
+              "qualified (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "qualify",
+              "url": "https://dictionary.cambridge.org/dictionary/english/qualify",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-07-2",
@@ -1660,7 +3153,24 @@
             "category": "Nouns",
             "meaning": "A suggested association beyond literal meaning.",
             "example": "The word ‘home’ carries connotations of belonging.",
-            "back": "Meaning: A suggested association beyond literal meaning.\nExample: The word ‘home’ carries connotations of belonging."
+            "back": "Meaning: A suggested association beyond literal meaning.\nExample: The word ‘home’ carries connotations of belonging.",
+            "word": "connotation",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "synonyms": [
+              "association",
+              "implication"
+            ],
+            "wordFamily": [
+              "connote (v.)",
+              "connotative (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "connotation",
+              "url": "https://dictionary.cambridge.org/dictionary/english/connotation",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-07-3",
@@ -1668,7 +3178,27 @@
             "category": "Adverbs",
             "meaning": "With exactness.",
             "example": "The quotation precisely identifies the speaker’s change in attitude.",
-            "back": "Meaning: With exactness.\nExample: The quotation precisely identifies the speaker’s change in attitude."
+            "back": "Meaning: With exactness.\nExample: The quotation precisely identifies the speaker’s change in attitude.",
+            "word": "precisely",
+            "pos": "adv.",
+            "partOfSpeech": "adverb",
+            "synonyms": [
+              "exactly",
+              "accurately"
+            ],
+            "antonyms": [
+              "imprecisely"
+            ],
+            "wordFamily": [
+              "precise (adj.)",
+              "precision (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "precisely",
+              "url": "https://dictionary.cambridge.org/dictionary/english/precisely",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-07-4",
@@ -1676,7 +3206,26 @@
             "category": "Adjectives",
             "meaning": "Recognizing subtle distinctions and complexities.",
             "example": "The conflicting images create a nuanced portrayal of identity.",
-            "back": "Meaning: Recognizing subtle distinctions and complexities.\nExample: The conflicting images create a nuanced portrayal of identity."
+            "back": "Meaning: Recognizing subtle distinctions and complexities.\nExample: The conflicting images create a nuanced portrayal of identity.",
+            "word": "nuanced",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "synonyms": [
+              "subtle",
+              "finely differentiated"
+            ],
+            "antonyms": [
+              "simplistic"
+            ],
+            "wordFamily": [
+              "nuance (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "nuanced",
+              "url": "https://dictionary.cambridge.org/dictionary/english/nuanced",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-07-5",
@@ -1684,7 +3233,20 @@
             "category": "Prepositions",
             "meaning": "Indicates concession before a noun or noun phrase.",
             "example": "Despite the cheerful image, the caption conveys anxiety.",
-            "back": "Meaning: Indicates concession before a noun or noun phrase.\nExample: Despite the cheerful image, the caption conveys anxiety."
+            "back": "Meaning: Indicates concession before a noun or noun phrase.\nExample: Despite the cheerful image, the caption conveys anxiety.",
+            "word": "despite",
+            "pos": "prep.",
+            "partOfSpeech": "preposition",
+            "synonyms": [
+              "in spite of"
+            ],
+            "usage": "Follow with a noun phrase or -ing form, not a finite clause directly.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "despite",
+              "url": "https://dictionary.cambridge.org/dictionary/english/despite",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-07-6",
@@ -1692,7 +3254,20 @@
             "category": "Conjunctions",
             "meaning": "Introduces a condition or exception.",
             "example": "An interpretation is weak unless evidence supports it.",
-            "back": "Meaning: Introduces a condition or exception.\nExample: An interpretation is weak unless evidence supports it."
+            "back": "Meaning: Introduces a condition or exception.\nExample: An interpretation is weak unless evidence supports it.",
+            "word": "unless",
+            "pos": "conj.",
+            "partOfSpeech": "conjunction",
+            "synonyms": [
+              "except if"
+            ],
+            "usage": "Avoid a double negative unless the intended meaning is clear.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "unless",
+              "url": "https://dictionary.cambridge.org/dictionary/english/unless",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-07-7",
@@ -1700,7 +3275,17 @@
             "category": "Pronouns",
             "meaning": "Relative pronoun that can refer to things or an earlier clause.",
             "example": "The image, which dominates the layout, reinforces the warning.",
-            "back": "Meaning: Relative pronoun that can refer to things or an earlier clause.\nExample: The image, which dominates the layout, reinforces the warning."
+            "back": "Meaning: Relative pronoun that can refer to things or an earlier clause.\nExample: The image, which dominates the layout, reinforces the warning.",
+            "word": "which",
+            "pos": "pron.",
+            "partOfSpeech": "pronoun",
+            "usage": "Relative pronoun here; can also introduce questions.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "which",
+              "url": "https://dictionary.cambridge.org/dictionary/english/which",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-08-1",
@@ -1708,7 +3293,24 @@
             "category": "Verbs",
             "meaning": "Makes a reasoned judgment about something.",
             "example": "The response evaluates the effectiveness of the visual contrast.",
-            "back": "Meaning: Makes a reasoned judgment about something.\nExample: The response evaluates the effectiveness of the visual contrast."
+            "back": "Meaning: Makes a reasoned judgment about something.\nExample: The response evaluates the effectiveness of the visual contrast.",
+            "word": "evaluate",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "synonyms": [
+              "assess",
+              "judge"
+            ],
+            "wordFamily": [
+              "evaluation (n.)",
+              "evaluative (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "evaluate",
+              "url": "https://dictionary.cambridge.org/dictionary/english/evaluate",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-08-2",
@@ -1716,7 +3318,27 @@
             "category": "Nouns",
             "meaning": "The linking of elements into a connected whole.",
             "example": "Clear transitions improve cohesion between paragraphs.",
-            "back": "Meaning: The linking of elements into a connected whole.\nExample: Clear transitions improve cohesion between paragraphs."
+            "back": "Meaning: The linking of elements into a connected whole.\nExample: Clear transitions improve cohesion between paragraphs.",
+            "word": "cohesion",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "synonyms": [
+              "connectedness",
+              "unity"
+            ],
+            "antonyms": [
+              "fragmentation"
+            ],
+            "wordFamily": [
+              "cohesive (adj.)",
+              "cohesively (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "cohesion",
+              "url": "https://dictionary.cambridge.org/dictionary/english/cohesion",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-08-3",
@@ -1724,7 +3346,25 @@
             "category": "Adverbs",
             "meaning": "Introduces a result; a linking adverb, not a conjunction.",
             "example": "The evidence is specific; consequently, the claim is easier to justify.",
-            "back": "Meaning: Introduces a result; a linking adverb, not a conjunction.\nExample: The evidence is specific; consequently, the claim is easier to justify."
+            "back": "Meaning: Introduces a result; a linking adverb, not a conjunction.\nExample: The evidence is specific; consequently, the claim is easier to justify.",
+            "word": "consequently",
+            "pos": "adv.",
+            "partOfSpeech": "adverb",
+            "synonyms": [
+              "therefore",
+              "thus"
+            ],
+            "wordFamily": [
+              "consequence (n.)",
+              "consequent (adj.)"
+            ],
+            "usage": "Linking adverb; use a full stop or semicolon between independent clauses.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "consequently",
+              "url": "https://dictionary.cambridge.org/dictionary/english/consequently",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-08-4",
@@ -1732,7 +3372,27 @@
             "category": "Adjectives",
             "meaning": "Supported by evidence.",
             "example": "A substantiated interpretation is more convincing than a generalization.",
-            "back": "Meaning: Supported by evidence.\nExample: A substantiated interpretation is more convincing than a generalization."
+            "back": "Meaning: Supported by evidence.\nExample: A substantiated interpretation is more convincing than a generalization.",
+            "word": "substantiated",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "synonyms": [
+              "supported",
+              "verified"
+            ],
+            "antonyms": [
+              "unsubstantiated"
+            ],
+            "wordFamily": [
+              "substantiate (v.)",
+              "substantiation (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "substantiate",
+              "url": "https://dictionary.cambridge.org/dictionary/english/substantiate",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-08-5",
@@ -1740,7 +3400,17 @@
             "category": "Prepositions",
             "meaning": "Indicates a relationship involving distinct elements.",
             "example": "The tension between image and caption creates irony.",
-            "back": "Meaning: Indicates a relationship involving distinct elements.\nExample: The tension between image and caption creates irony."
+            "back": "Meaning: Indicates a relationship involving distinct elements.\nExample: The tension between image and caption creates irony.",
+            "word": "between",
+            "pos": "prep.",
+            "partOfSpeech": "preposition",
+            "usage": "Use between for distinct entities; it is not limited to two.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "between",
+              "url": "https://dictionary.cambridge.org/dictionary/english/between",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-08-6",
@@ -1748,7 +3418,20 @@
             "category": "Conjunctions",
             "meaning": "Introduces a condition.",
             "example": "The claim is convincing if the evidence directly supports it.",
-            "back": "Meaning: Introduces a condition.\nExample: The claim is convincing if the evidence directly supports it."
+            "back": "Meaning: Introduces a condition.\nExample: The claim is convincing if the evidence directly supports it.",
+            "word": "if",
+            "pos": "conj.",
+            "partOfSpeech": "conjunction",
+            "synonyms": [
+              "provided that (condition)"
+            ],
+            "usage": "Introduces a conditional clause.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "if",
+              "url": "https://dictionary.cambridge.org/dictionary/english/if",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-08-7",
@@ -1756,7 +3439,17 @@
             "category": "Pronouns",
             "meaning": "Third-person singular pronoun; ensure its referent is clear.",
             "example": "The headline sets the tone; it also establishes the main appeal.",
-            "back": "Meaning: Third-person singular pronoun; ensure its referent is clear.\nExample: The headline sets the tone; it also establishes the main appeal."
+            "back": "Meaning: Third-person singular pronoun; ensure its referent is clear.\nExample: The headline sets the tone; it also establishes the main appeal.",
+            "word": "it",
+            "pos": "pron.",
+            "partOfSpeech": "pronoun",
+            "usage": "Make the referent clear; it can also serve as a dummy subject.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "it",
+              "url": "https://dictionary.cambridge.org/dictionary/english/it",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-09-1",
@@ -1764,7 +3457,23 @@
             "category": "Verbs",
             "meaning": "Combines ideas into a coherent whole.",
             "example": "The conclusion synthesizes the essay’s main findings.",
-            "back": "Meaning: Combines ideas into a coherent whole.\nExample: The conclusion synthesizes the essay’s main findings."
+            "back": "Meaning: Combines ideas into a coherent whole.\nExample: The conclusion synthesizes the essay’s main findings.",
+            "word": "synthesize",
+            "pos": "v.",
+            "partOfSpeech": "verb",
+            "synonyms": [
+              "integrate",
+              "combine"
+            ],
+            "wordFamily": [
+              "synthesis (n.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "synthesize",
+              "url": "https://dictionary.cambridge.org/dictionary/english/synthesize",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-09-2",
@@ -1772,7 +3481,24 @@
             "category": "Nouns",
             "meaning": "A clear or perceptive understanding.",
             "example": "The comparison offers insight into the writers’ different approaches.",
-            "back": "Meaning: A clear or perceptive understanding.\nExample: The comparison offers insight into the writers’ different approaches."
+            "back": "Meaning: A clear or perceptive understanding.\nExample: The comparison offers insight into the writers’ different approaches.",
+            "word": "insight",
+            "pos": "n.",
+            "partOfSpeech": "noun",
+            "synonyms": [
+              "understanding",
+              "perception"
+            ],
+            "wordFamily": [
+              "insightful (adj.)",
+              "insightfully (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "insight",
+              "url": "https://dictionary.cambridge.org/dictionary/english/insight",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-09-3",
@@ -1780,7 +3506,23 @@
             "category": "Adverbs",
             "meaning": "In the end or at the most fundamental level.",
             "example": "Ultimately, the recurring motif connects personal loss with social change.",
-            "back": "Meaning: In the end or at the most fundamental level.\nExample: Ultimately, the recurring motif connects personal loss with social change."
+            "back": "Meaning: In the end or at the most fundamental level.\nExample: Ultimately, the recurring motif connects personal loss with social change.",
+            "word": "ultimately",
+            "pos": "adv.",
+            "partOfSpeech": "adverb",
+            "synonyms": [
+              "finally",
+              "in the end"
+            ],
+            "wordFamily": [
+              "ultimate (adj.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "ultimately",
+              "url": "https://dictionary.cambridge.org/dictionary/english/ultimately",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-09-4",
@@ -1788,7 +3530,28 @@
             "category": "Adjectives",
             "meaning": "Showing thoughtful understanding of subtle details.",
             "example": "A perceptive analysis addresses the tension between the two images.",
-            "back": "Meaning: Showing thoughtful understanding of subtle details.\nExample: A perceptive analysis addresses the tension between the two images."
+            "back": "Meaning: Showing thoughtful understanding of subtle details.\nExample: A perceptive analysis addresses the tension between the two images.",
+            "word": "perceptive",
+            "pos": "adj.",
+            "partOfSpeech": "adjective",
+            "synonyms": [
+              "insightful",
+              "discerning"
+            ],
+            "antonyms": [
+              "unperceptive"
+            ],
+            "wordFamily": [
+              "perception (n.)",
+              "perceive (v.)",
+              "perceptively (adv.)"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "perceptive",
+              "url": "https://dictionary.cambridge.org/dictionary/english/perceptive",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-09-5",
@@ -1796,7 +3559,20 @@
             "category": "Prepositions",
             "meaning": "Indicates going further than a limit or boundary.",
             "example": "The interpretation moves beyond the literal meaning of the image.",
-            "back": "Meaning: Indicates going further than a limit or boundary.\nExample: The interpretation moves beyond the literal meaning of the image."
+            "back": "Meaning: Indicates going further than a limit or boundary.\nExample: The interpretation moves beyond the literal meaning of the image.",
+            "word": "beyond",
+            "pos": "prep.",
+            "partOfSpeech": "preposition",
+            "synonyms": [
+              "past",
+              "further than"
+            ],
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "beyond",
+              "url": "https://dictionary.cambridge.org/dictionary/english/beyond",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-09-6",
@@ -1804,7 +3580,17 @@
             "category": "Conjunctions",
             "meaning": "Joins words, phrases or clauses of equal grammatical status.",
             "example": "The headline creates urgency, and the image emphasizes loss.",
-            "back": "Meaning: Joins words, phrases or clauses of equal grammatical status.\nExample: The headline creates urgency, and the image emphasizes loss."
+            "back": "Meaning: Joins words, phrases or clauses of equal grammatical status.\nExample: The headline creates urgency, and the image emphasizes loss.",
+            "word": "and",
+            "pos": "conj.",
+            "partOfSpeech": "conjunction",
+            "usage": "Coordinating conjunction; joins grammatically similar structures.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "and",
+              "url": "https://dictionary.cambridge.org/dictionary/english/and",
+              "type": "headword-lookup"
+            }
           },
           {
             "id": "eng-week-09-7",
@@ -1812,7 +3598,17 @@
             "category": "Pronouns",
             "meaning": "Demonstrative pronoun when standing alone for plural things.",
             "example": "The first work’s images are intimate; those in the second are public.",
-            "back": "Meaning: Demonstrative pronoun when standing alone for plural things.\nExample: The first work’s images are intimate; those in the second are public."
+            "back": "Meaning: Demonstrative pronoun when standing alone for plural things.\nExample: The first work’s images are intimate; those in the second are public.",
+            "word": "those",
+            "pos": "pron.",
+            "partOfSpeech": "pronoun",
+            "usage": "Demonstrative pronoun here; before a noun it is a determiner.",
+            "dictionary": {
+              "provider": "Cambridge Dictionary",
+              "headword": "those",
+              "url": "https://dictionary.cambridge.org/dictionary/english/those",
+              "type": "headword-lookup"
+            }
           }
         ],
         "studyPlan": {
@@ -2038,7 +3834,8 @@
           "note": "Store any future student attempts only in the existing private database through the app; no attempts created here. Marks on original exercises are not official IB grades."
         },
         "license": "Original lesson notes, passages, prompts and flashcards written for IBStudy. Third-party resources linked only; no copied worksheets or paid question banks.",
-        "qualityNote": "Original exercises cover transferable skills, not all possible text types or the GIIS prescribed works. Full essay grading needs teacher feedback."
+        "qualityNote": "Original exercises cover transferable skills, not all possible text types or the GIIS prescribed works. Full essay grading needs teacher feedback.",
+        "vocabularyNote": "Meanings, examples and related words are original study guidance. Cambridge Dictionary links are headword lookups for further reference; individual links and definitions have not all been independently verified. Synonyms and contrasts are context-dependent."
       }
     },
     "jpn": {
