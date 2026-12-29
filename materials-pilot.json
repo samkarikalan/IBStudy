@@ -1,6 +1,6 @@
 {
   "format": "ibstudy-materials-pilot-v1",
-  "version": "2026-12-29.8",
+  "version": "2026-12-29.9",
   "reviewed": "2026-12-29",
   "syllabusCatalogVersion": "2026-12-28.1",
   "scope": {
@@ -415,7 +415,7 @@
       ],
       "studyPack": {
         "format": "ibstudy-subject-study-pack-v1",
-        "version": "2026-12-29.6",
+        "version": "2026-12-29.7",
         "subject": "English A: Language and Literature SL",
         "reviewed": "2026-12-29",
         "intakeAim": "May 2028 IB exams",
@@ -680,7 +680,8 @@
               "Use specific evidence, explain its effect and connect it to the guiding question.",
               "Useful verbs: foregrounds, juxtaposes, reinforces, evokes, emphasizes, undermines. Tone adjectives: ironic, accusatory, playful, sombre, emphatic.",
               "Model sentence: The stark contrast between the oversized headline and the small figure foregrounds the character’s vulnerability.",
-              "Mark-improvement tip: Explain how two choices work together, such as image size and wording; avoid listing techniques without interpreting them."
+              "Mark-improvement tip: Explain how two choices work together, such as image size and wording; avoid listing techniques without interpreting them.",
+              "Lesson conclusion: Language and design are choices that work together. Identify a specific feature, describe the contrast or pattern it creates, and explain how that feature supports the text’s audience and purpose. Naming a technique without interpreting it is not sufficient."
             ],
             "exercises": [
               {
@@ -723,7 +724,8 @@
               "A conclusion synthesizes what the analysis has established instead of adding a list of new devices.",
               "Useful verbs: constructs, frames, establishes, develops, qualifies, reinforces. Academic adjectives: coherent, nuanced, compelling, explicit, implicit.",
               "Sentence structure: By [specific choice], the creator [analytical verb] [meaning], thereby [connection to the purpose or question]. Adapt it instead of repeating it mechanically.",
-              "Mark-improvement tip: Use a claim, short evidence, analysis of the choice, and a link to the guiding question. Check that every paragraph advances the thesis."
+              "Mark-improvement tip: Use a claim, short evidence, analysis of the choice, and a link to the guiding question. Check that every paragraph advances the thesis.",
+              "Lesson conclusion: A strong Paper 1 argument begins with a direct thesis, develops evidence-based paragraphs and ends by synthesizing the writer’s purpose. Every paragraph should answer the guiding question through a meaningful choice, not simply name a device."
             ],
             "exercises": [
               {
@@ -765,7 +767,8 @@
               "A symbol gathers significance through context and repetition; do not assign a fixed meaning without evidence.",
               "Useful verbs: characterizes, foreshadows, symbolizes, complicates, subverts, exposes. Descriptive adjectives: ominous, nostalgic, ambivalent, restrained, alienated.",
               "Model sentence: The recurring image of a closed window symbolizes the character’s constrained freedom, if its contexts consistently support that reading.",
-              "Mark-improvement tip: Distinguish narrator from author and support symbolic interpretations using at least two relevant moments where possible."
+              "Mark-improvement tip: Distinguish narrator from author and support symbolic interpretations using at least two relevant moments where possible.",
+              "Lesson conclusion: Narrative voice, structure, imagery and recurring motifs shape interpretation. Distinguish author from narrator, use precise textual evidence and explain why a pattern matters rather than assigning a fixed meaning to a symbol."
             ],
             "exercises": [
               {
@@ -806,7 +809,8 @@
               "Build an evidence matrix: moment, choice, interpretation, link to question, comparative connection.",
               "Useful verbs: parallels, diverges from, contrasts, echoes, reconfigures, challenges. Comparison phrases: similarly, whereas, by contrast, in both works, to a different extent.",
               "Model sentence: While both writers expose social exclusion, one foregrounds public conflict whereas the other conveys isolation through private reflection.",
-              "Mark-improvement tip: Compare specific authorial choices and their effects, not just similar themes. Use evidence from both studied works in each major argument where appropriate."
+              "Mark-improvement tip: Compare specific authorial choices and their effects, not just similar themes. Use evidence from both studied works in each major argument where appropriate.",
+              "Lesson conclusion: A comparative essay should connect both works through shared arguments while explaining differences in authorial choices. Compare evidence and effects in each main paragraph; finish by synthesizing the significance of the comparison."
             ],
             "exercises": [
               {
@@ -850,7 +854,8 @@
               "Practice explaining ideas aloud without memorizing a script; use texts different from the submitted oral for drills.",
               "Useful verbs: interrogates, critiques, marginalizes, legitimizes, reveals, perpetuates. Analytical adjectives: systemic, restrictive, exclusionary, pervasive, dehumanizing (only if justified).",
               "Oral signposts: ‘This choice is significant because…’, ‘Beyond the extract…’, ‘A parallel can be seen in…’, ‘Returning to the global issue…’.",
-              "Mark-improvement tip: Explain the relationship between a precise textual choice and the global issue. Maintain balanced coverage of the literary and non-literary material."
+              "Mark-improvement tip: Explain the relationship between a precise textual choice and the global issue. Maintain balanced coverage of the literary and non-literary material.",
+              "Lesson conclusion: A successful oral links a specific global issue to precise choices in both extracts and, in the actual assessment, to each wider work or body of work. Balance coverage, signpost the argument and explain meaning rather than retelling the text."
             ],
             "exercises": [
               {
@@ -894,7 +899,8 @@
               "Keep quotations short and accurate; for Paper 2 practise accurate references to scenes and choices.",
               "Useful precision upgrades: ‘shows’ → foregrounds, exposes, suggests or constructs; ‘makes’ → evokes, invites or reinforces; ‘good’ → coherent, persuasive or nuanced (choose by meaning).",
               "Cautious analysis: ‘suggests’, ‘may imply’, ‘invites the reader to’, ‘can be interpreted as’. Strong claims still need evidence; do not use uncertainty to avoid a clear argument.",
-              "Mark-improvement tip: Prefer precise, natural language to unnecessarily complicated words. Check subject–verb agreement, tense, quotation integration and clarity."
+              "Mark-improvement tip: Prefer precise, natural language to unnecessarily complicated words. Check subject–verb agreement, tense, quotation integration and clarity.",
+              "Lesson conclusion: Effective academic language is precise, natural and evidence-based. Select verbs and adjectives that match the intended meaning, avoid vague claims and check grammar, cohesion and clarity in a final revision."
             ],
             "exercises": [
               {
@@ -939,7 +945,8 @@
               "Practice marks and percentages do not automatically translate to an IB grade; grade boundaries vary.",
               "Useful review verbs: substantiate, refine, synthesize, clarify, evaluate. Linking phrases: consequently, nevertheless, more specifically, ultimately (only where the logical relationship fits).",
               "Final review checklist: answer the question; support interpretations with specific evidence; explain how choices create meaning; organize paragraphs logically; check accuracy and register.",
-              "Mark-improvement tip: Fix one recurring weakness per timed practice, then compare feedback on the same criterion. Vocabulary alone does not guarantee a higher grade."
+              "Mark-improvement tip: Fix one recurring weakness per timed practice, then compare feedback on the same criterion. Vocabulary alone does not guarantee a higher grade.",
+              "Lesson conclusion: Timed practice is valuable when it produces actionable feedback. Plan, write, review and identify a recurring weakness by criterion. Revise the weak section and compare subsequent feedback rather than assuming a practice percentage guarantees an IB grade."
             ],
             "exercises": [
               {
@@ -1003,7 +1010,13 @@
                   "Contrasts technical abstraction with personal experiences to reframe the street.",
                   "Repeated 'Mark' gives concrete directions and rhythm.",
                   "Repeated negatives remove barriers and emphasize accessibility.",
-                  "Qualified promise and publication statement build credibility; closing directly values the reader."
+                  "Qualified promise and publication statement build credibility; closing directly values the reader.",
+                  "Model introduction: The campaign webpage ‘A Street That Listens’ invites residents to help redesign a street near a station. It reframes transport planning as a communal activity by contrasting official abstraction with personal experience, giving accessible instructions and making a measured promise of follow-up.",
+                  "Body paragraph 1: The image of the road as ‘a line on a transport map’ reduces it to a technical abstraction. In contrast, the list of people who ‘cross it, wait beside it and wheel a shopping trolley along it’ foregrounds everyday experiences. The phrase ‘a meeting place’ recasts a transport route as a shared social environment, establishing why residents have relevant knowledge to contribute.",
+                  "Body paragraph 2: The repeated imperative ‘Mark’ gives the invitation a practical rhythm. Examples involving bicycles, pushchairs and a bench show that residents can contribute concrete observations rather than specialist proposals. The repeated negatives in ‘No speeches, no specialist vocabulary, no appointment’ explicitly remove barriers, encouraging people who may otherwise feel excluded from a public consultation.",
+                  "Body paragraph 3: The writer qualifies the promise by acknowledging that ‘The city will not change in a single afternoon’. That realistic limitation reinforces credibility. The commitment to publish the map and next steps offers a concrete outcome, while the direct closing statement ‘Your route matters’ validates the individual contribution to a collective process.",
+                  "Conclusion: Through its movement from a shared problem to practical instructions and a credible follow-up, the webpage presents participation as accessible and consequential. It encourages residents to recognize their everyday experience as valuable evidence in improving their street.",
+                  "Why this works: The analysis follows the campaign’s structure, connects precise quotations with the audience's practical needs and evaluates the effect of its measured promises. It is an illustrative shorter model, not an official marked exemplar."
                 ]
               },
               {
@@ -1015,7 +1028,13 @@
                   "Personal examples make the argument familiar and specific.",
                   "Personification and dry humour gently criticize unused ownership.",
                   "Concession acknowledges legitimate needs and improves credibility.",
-                  "Question invites reconsideration; concrete proposal and qualified ending keep expectations realistic."
+                  "Question invites reconsideration; concrete proposal and qualified ending keep expectations realistic.",
+                  "Model introduction: The opinion column ‘The Case for Borrowing’ argues that neighbours can reduce unnecessary ownership through a shared borrowing arrangement. Its personal anecdotes, understated humour, concessions and concrete proposal make the idea appear relatable, achievable and worth considering.",
+                  "Body paragraph 1: The opening contrast between the neighbour’s drill and the writer’s ladder establishes borrowing as a familiar local possibility. Describing the objects as ‘asleep’ personifies them, emphasizing their inactivity. The exact duration of ‘fourteen minutes’ gives the writer’s own purchase a comic specificity, revealing the mismatch between brief usefulness and lasting ownership.",
+                  "Body paragraph 2: The concession that some tools are needed regularly prevents the argument from appearing dismissive of convenience. The rhetorical question ‘what if the thing you need is already on your street?’ redirects attention from individual purchasing to shared resources. Its direct address invites readers to reconsider their own circumstances rather than simply accept an abstract moral claim.",
+                  "Body paragraph 3: The proposed shelf, sign-out notebook and commitment to repair damaged items translate the argument into a feasible arrangement. By acknowledging that ‘That sounds like effort’, the writer anticipates objections and contrasts the effort of sharing with the frustration of unused purchases. The qualified final statement that borrowing will not solve ‘every problem of consumption’ makes the proposal more credible.",
+                  "Conclusion: The column combines humorous self-criticism with a practical, balanced proposal. Its progression from personal experience to collective action presents borrowing as a manageable starting point rather than a complete solution, making the argument persuasive without exaggeration.",
+                  "Why this works: The sample explains how humour, concession and structure support persuasion, instead of listing rhetorical techniques. It is a shortened original demonstration, not an official IB exemplar."
                 ]
               }
             ],
@@ -1032,7 +1051,16 @@
             "answerGuide": [
               "Use two actual works and precise moments.",
               "Compare choices such as characterization, setting, narrative perspective or imagery.",
-              "Explain how the effects differ and connect to the question."
+              "Explain how the effects differ and connect to the question.",
+              "Worked demonstration using two original miniature fictional texts, not Ariav’s prescribed works. For the actual practice, replace the examples with accurate evidence from two literary works studied at school.",
+              "Illustrative text A — The Empty Chair: ‘At lunch, Mina placed her tray at the end of the table. The others moved their bags onto the chairs. At home, her mother always left a place for whoever arrived.’",
+              "Illustrative text B — The Doorway: ‘I was born on this street. Each time I returned, the neighbours asked where I was really from. I began to answer with the number of my house.’",
+              "Introduction: Both miniature narratives explore belonging as something shaped by other people’s recognition, not simply physical presence. While The Empty Chair contrasts a hostile public space with familial welcome, The Doorway uses first-person narration and repeated questioning to expose the exclusion of a person who already belongs geographically.",
+              "Body 1 — social space: In The Empty Chair, the bags placed on the chairs turn ordinary objects into barriers. The contrast with the mother’s open invitation creates a distinction between conditional social acceptance and unqualified familial hospitality. The Doorway similarly presents a familiar street as a site of exclusion, but its narrator’s assertion ‘I was born on this street’ challenges the idea that belonging must be earned through origins.",
+              "Body 2 — narrative perspective: The third-person focus on Mina emphasizes observable gestures rather than explicitly explaining her feelings. By contrast, the first-person statement in The Doorway gives the excluded individual a direct voice. The repeated question ‘where I was really from’ exposes the neighbours’ refusal to accept the narrator’s account of identity.",
+              "Body 3 — endings: The contrasting images of occupied chairs and a place kept open in The Empty Chair suggest that belonging depends on acts of hospitality. In The Doorway, the narrator’s decision to answer with the house number transforms a geographical detail into a quiet assertion of legitimacy. Both endings resist exclusion, but one offers an alternative community while the other asserts a claim to the existing community.",
+              "Conclusion: Ultimately, both texts present exclusion as a social practice rather than an inevitable condition. Their different narrative perspectives and spatial images reveal how belonging can be denied through ordinary behaviour and affirmed through gestures or language.",
+              "Why this works: Each paragraph compares both texts, uses precise evidence and explains the effects of literary choices. This is a short structural demonstration; a full Paper 2 response must draw on sustained knowledge of two actual studied works."
             ],
             "criteriaId": "paper2"
           },
@@ -1047,7 +1075,16 @@
             "answerGuide": [
               "Define how speech/silence operates in each work.",
               "Compare specific structural or stylistic choices and effects.",
-              "Avoid general plot summary or unsupported social assumptions."
+              "Avoid general plot summary or unsupported social assumptions.",
+              "Worked demonstration using two original miniature fictional texts. Use your actual studied works in the assessed essay; these examples show the comparative method only.",
+              "Illustrative text A — The Meeting: ‘The manager asked for suggestions. When Leena raised her hand, he looked at the clock. “Any final comments?” Her name never appeared in the minutes.’",
+              "Illustrative text B — The Letter: ‘My father spoke for everyone at dinner. I filled a notebook with all the replies I had not made. On the day I left, I placed it beside his plate.’",
+              "Introduction: Both texts explore unequal power through the control of speech. The Meeting exposes institutional exclusion through a gap between an invitation and its implementation, whereas The Letter uses first-person narration and a private written response to portray resistance within a family.",
+              "Body 1 — controlled speech: The manager’s request for suggestions implies openness, but his attention to the clock and immediate request for final comments undermine that appearance. Similarly, the claim that the father spoke ‘for everyone’ suggests that he monopolizes conversation while presenting his authority as collective. Both texts expose speech as a tool through which dominant figures control who is heard.",
+              "Body 2 — silence and form: The absence of Leena’s name from the ‘minutes’ transforms silence into a documented exclusion. The Letter, by contrast, uses the notebook as a symbol of suppressed speech that remains preserved. While the meeting's institutional record erases a potential contribution, the private record in the second narrative retains what authority has silenced.",
+              "Body 3 — contrast in endings: The Meeting ends with omission, suggesting that an apparently participatory process can reproduce existing inequality. The narrator of The Letter places the notebook beside the father’s plate, turning private writing into a deliberate communicative act. The contrast reveals both the persistence of structural power and the possibility of personal resistance.",
+              "Conclusion: Both texts connect unequal power with the ability to determine whose words count. Yet the first emphasizes exclusion from an official record, while the second portrays writing as a means of reclaiming a voice.",
+              "Why this works: It compares speech, silence, narrative structure and symbolic objects without reducing the works to plot. Adapt each claim to actual scenes and patterns from the two works studied."
             ],
             "criteriaId": "paper2"
           },
@@ -1062,7 +1099,16 @@
             "answerGuide": [
               "Identify comparable conflicts and relevant settings.",
               "Analyze contrasting or similar uses of physical and social environments.",
-              "Evaluate why the choices matter to the overall works."
+              "Evaluate why the choices matter to the overall works.",
+              "Worked demonstration using two original miniature fictional texts. They are not substitutes for the two literary works required in Paper 2.",
+              "Illustrative text A — The Bridge: ‘The river had swallowed the lower path. The only bridge was guarded by a gatekeeper who asked for a permit. Arun held his medicine above the water and watched the lights of home.’",
+              "Illustrative text B — The Apartment: ‘The walls were thin enough to carry every argument. Whenever Noor opened her sketchbook, someone knocked on the bedroom door. She began drawing on the stairs.’",
+              "Introduction: Both narratives use setting to intensify a conflict between individual needs and external constraints. The Bridge combines physical danger with official restrictions, whereas The Apartment presents an overcrowded domestic environment as a barrier to privacy and creative independence.",
+              "Body 1 — spatial restrictions: The flooded path in The Bridge removes alternatives, leaving the gatekeeper in control of access. The contrast between the visible lights of home and the blocked bridge intensifies Arun’s urgency. The Apartment similarly restricts Noor, but its ‘thin’ walls and repeated interruptions turn ordinary domestic space into a continuous obstacle rather than a single crisis.",
+              "Body 2 — setting and characterization: Arun’s act of holding the medicine above the water conveys immediate responsibility without explicit commentary. Noor’s decision to draw on the stairs reveals resourcefulness and persistence. Each protagonist’s response to a constrained setting reveals character, while the different forms of restriction create different kinds of tension: urgency in one narrative and sustained frustration in the other.",
+              "Body 3 — significance of alternatives: The bridge and apartment offer limited routes toward resolution. The guarded crossing represents access controlled by another person, whereas the stairs provide Noor with a partial alternative. The settings do not merely contain conflict; their boundaries shape the possible responses to it.",
+              "Conclusion: By making spatial boundaries central to their narratives, both texts reveal how external conditions intensify personal struggles. Their differing settings illuminate the effects of institutional control and domestic constraint respectively.",
+              "Why this works: Setting is treated as an authorial choice that shapes character, tension and possible resolutions. A full response should compare development across the actual works."
             ],
             "criteriaId": "paper2"
           },
@@ -1077,7 +1123,16 @@
             "answerGuide": [
               "Use an argument that covers both texts.",
               "Compare characterization, structure, imagery or narrative choices.",
-              "Account for complexity and differences in the outcomes."
+              "Account for complexity and differences in the outcomes.",
+              "Worked demonstration using two original miniature fictional texts. Use your two actual studied works when completing the practice essay.",
+              "Illustrative text A — The Noticeboard: ‘For ten years the committee had met behind closed doors. When Sora pinned a public invitation to the board, an older member removed it. The next morning three neighbours pinned up copies.’",
+              "Illustrative text B — The Photograph: ‘I packed my sister’s photograph into the bottom of the drawer. Each evening I opened it again. On Sunday I placed the frame on the windowsill, where the light fell.’",
+              "Introduction: Both narratives represent change as a gradual process shaped by resistance. The Noticeboard explores the difficulty of challenging established social practices, while The Photograph portrays an individual’s hesitation to accept a painful memory.",
+              "Body 1 — resistance: The phrase ‘for ten years’ establishes the duration of the committee’s exclusionary habits, making Sora’s intervention appear disruptive. The removal of the invitation dramatizes resistance through an ordinary action. Conversely, the repeated opening of the drawer represents the narrator’s internal conflict: the desire to avoid a memory competes with the need to revisit it.",
+              "Body 2 — structure and repetition: The three neighbours’ copies reverse the effect of the removed notice, suggesting that collective action can overcome an individual attempt at suppression. In The Photograph, repeated evening returns to the drawer show that personal change is not immediate. Both narratives use repetition to represent persistence, but one moves toward collective participation and the other toward personal acceptance.",
+              "Body 3 — endings: The multiplied invitations leave the social outcome unresolved but create a plausible opening for change. The movement of the photograph from the bottom of the drawer to the illuminated windowsill symbolizes a shift from concealment toward acknowledgment. Neither ending guarantees a lasting transformation; both portray change through small, meaningful actions.",
+              "Conclusion: Ultimately, the narratives present change as a contested process rather than a sudden achievement. Through symbolic objects and measured structural developments, they show how persistence can challenge either an established social order or an individual's own reluctance.",
+              "Why this works: The comparison identifies both similarity and difference and evaluates the significance of the endings. Replace these invented miniature narratives with accurate evidence from the actual texts."
             ],
             "criteriaId": "paper2"
           },
@@ -1101,9 +1156,72 @@
             "answerGuide": [
               "Literary passage uses concrete detail, juxtaposition and the character's gesture.",
               "Public notice uses an inclusive claim and institutional language, but locates seating after gates.",
-              "Compare assumptions about who can use the space and note differences in form."
+              "Compare assumptions about who can use the space and note differences in form.",
+              "Sample spoken response for this short extract-analysis drill. It is illustrative, not a full Individual Oral or a submission-ready script.",
+              "Opening: The global issue I will explore is how the design of shared public spaces can exclude people with limited mobility. The fictional passage and public notice both concern access to a station, but their contrasting forms reveal a tension between efficient movement and the everyday needs of individuals.",
+              "Literary extract: The fiction foregrounds the consequences of removing the benches through Mira’s grandfather, who must stand while waiting. The verb ‘vanished’ makes the disappearance feel sudden, while the detail that he is ‘counting the minutes’ highlights the burden of waiting. The sign’s claim that the entrance is a ‘space for everyone’ is juxtaposed with his difficulty, creating irony. Mira’s gesture of offering her arm illustrates the personal assistance required when the environment does not accommodate him.",
+              "Non-literary extract: The notice also presents the station as ‘for everyone’, positioning the authority as inclusive. However, ‘improves passenger movement’ frames success through efficiency rather than access to seating. The imperative ‘keep the entrance clear’ prioritizes circulation, while the location of seats ‘after the ticket gates’ qualifies the apparent promise of universal accessibility.",
+              "Comparison: Both extracts use inclusive phrases, but the fiction exposes their limitations through an individual experience, whereas the notice emphasizes an institutional objective. The difference in form matters: narrative encourages attention to human consequences, while the notice gives concise instructions and presents the design as an improvement.",
+              "Conclusion: Together, the passages reveal that public spaces can be described as inclusive while still creating practical barriers. Their contrasting perspectives invite us to question whose needs are prioritized when efficiency becomes the central measure of successful design.",
+              "Why this works: The issue is specific, the response analyzes choices in both extracts, and the comparison links form to the issue. For the actual oral, use your assigned studied literary work and non-literary body of work; extend the analysis to both wider works and follow your teacher’s timing requirements."
             ],
             "note": "Short extract-analysis drill only; the real oral requires a studied literary work and a studied non-literary body of work, including wider-work analysis."
+          },
+          {
+            "id": "eng-week02-drill",
+            "component": "paper1",
+            "title": "Worked visual-language analysis",
+            "kind": "original-short-drill",
+            "minutes": 25,
+            "textType": "fictional campaign poster description",
+            "text": "Original poster description: A large heading reads ‘ONE LESS BOTTLE’. Beneath it, a small reusable bottle is surrounded by a towering mound of discarded plastic bottles. The slogan ‘Refill today. Reduce tomorrow.’ appears in bold beside an arrow pointing towards a refill station. Smaller text reads ‘Free drinking water available here’. The poster is displayed near the school canteen.",
+            "question": "How do the visual and language choices encourage students to refill reusable bottles?",
+            "answerGuide": [
+              "Quick plan: Identify the likely school audience and the practical action requested. Analyze contrast in scale, the imperatives, the arrow and the reassuring information.",
+              "Introduction: The poster encourages students to refill reusable bottles by presenting a familiar environmental problem and a practical solution. Its scale contrast, concise commands and directional design make the campaign both urgent and accessible.",
+              "Body paragraph 1 — visual contrast: The towering mound of discarded bottles contrasts with the small reusable bottle, making the cumulative problem of plastic waste appear large relative to one individual action. The prominent heading ‘ONE LESS BOTTLE’ reduces the solution to a manageable choice, encouraging students to recognize how a small action can contribute to a wider environmental goal.",
+              "Body paragraph 2 — language and layout: The short imperatives ‘Refill today. Reduce tomorrow.’ connect an immediate behaviour with a future benefit. The parallel structure makes the message memorable, while the arrow and smaller information about free water provide an actionable route rather than leaving the audience with an abstract appeal. The location near the canteen gives the instructions immediate relevance.",
+              "Conclusion: The poster combines a striking visual contrast with direct, practical instructions. By making the problem visible and the response convenient, it frames refilling as an achievable form of environmental responsibility.",
+              "Why this works: Each paragraph connects a specific visual or language choice to the intended effect, and both kinds of evidence are considered together. This is a short practice response, not an official IB exemplar."
+            ],
+            "scoring": "Use teacher or self-review of thesis, textual/visual evidence, analysis and clarity; no formal grade is assigned."
+          },
+          {
+            "id": "eng-week03-drill",
+            "component": "paper2",
+            "title": "Worked literary evidence and narrative analysis",
+            "kind": "original-literary-analysis-drill",
+            "minutes": 25,
+            "textType": "original fictional prose",
+            "text": "THE LOCKED GATE\nEvery morning I passed the school garden on my way to class. Behind its iron gate, rows of seedlings leaned towards the sun. The caretaker said the gate kept the plants safe. I believed him until I saw my younger brother standing outside it, holding a packet of seeds. He asked where he could plant them. I looked at the padlock, then at the empty patch of earth beside the path. The next morning, two small green shoots stood outside the gate.",
+            "question": "How does the narrator’s perspective and the recurring image of the gate develop the idea of exclusion?",
+            "answerGuide": [
+              "Quick plan: Trace the narrator’s change in understanding. Connect the gate and the padlock to concrete events; examine the contrast between growth inside and outside the barrier.",
+              "Introduction: The miniature narrative ‘The Locked Gate’ explores how a protective boundary can also exclude people who wish to participate. Through a restricted first-person perspective, recurring gate imagery and a contrasting final image, the writer develops the narrator’s growing awareness of exclusion.",
+              "Body paragraph 1 — narrative perspective: Early in the story, the narrator accepts the caretaker’s explanation that the gate keeps the plants safe. The phrase ‘I believed him until’ signals a turning point, showing that the narrator’s interpretation changes after seeing the younger brother outside with seeds. This first-person perspective invites readers to share a process of questioning rather than receive an explicit moral judgment.",
+              "Body paragraph 2 — symbolism and structure: The iron gate and padlock initially represent protection, but their meaning shifts when the brother asks where he can plant. The contrast between seedlings behind the barrier and the empty earth outside foregrounds an alternative space for growth. In the final image, the ‘two small green shoots’ suggest possibility beyond the established boundary without claiming that the restriction has disappeared.",
+              "Conclusion: By presenting the gate first as protection and later as a barrier, the writer complicates the idea of safety. The narrator’s changing perspective and the final image suggest that exclusion can be questioned through small acts of creative participation.",
+              "Why this works: It supports symbolic interpretation with the changing context and distinguishes the narrator’s perspective from the author's construction of the story. This is a literary-skills drill, not a Paper 1 non-literary passage; apply the skills to the prescribed literary works."
+            ],
+            "scoring": "Review evidence, interpretation and explanation of authorial choices; this is not a graded IB Paper 1 or Paper 2."
+          },
+          {
+            "id": "eng-week09-drill",
+            "component": "paper1",
+            "title": "Final revision: improve a weak analytical answer",
+            "kind": "original-short-drill",
+            "minutes": 15,
+            "textType": "original school campaign notice",
+            "text": "BRING ONE IDEA\nOur school council wants to hear from every student. You do not need a speech or a finished proposal. Write one idea on a card and place it in the box by Friday. Small suggestions can become shared improvements.",
+            "question": "Improve this weak response: ‘The writer uses good words and wants students to help. This is effective.’ Write a thesis, one analytical paragraph and a conclusion using precise evidence.",
+            "answerGuide": [
+              "Revision method: Replace vague evaluation with a precise claim; select evidence; explain its effect; then link back to purpose.",
+              "Sample thesis: The notice encourages broad student participation by removing barriers to contribution and presenting small individual suggestions as a way to achieve collective improvement.",
+              "Sample analytical paragraph: The direct reassurance ‘You do not need a speech or a finished proposal’ explicitly reduces the expectation that students must have a polished idea before participating. The simplified imperative ‘Write one idea’ presents the task as achievable, while the adjective ‘shared’ in the closing sentence reinforces the collective value of individual contributions. Together these choices encourage students who may lack confidence to see their suggestions as worthwhile.",
+              "Conclusion: Through reassuring language and specific instructions, the council frames participation as accessible and meaningful rather than demanding. The notice links a small personal action to the possibility of shared improvement.",
+              "Why this works: The revised response answers the question directly, integrates short quotations and interprets their effects. Compare this approach with your weakest completed practice and apply teacher feedback before the school assessment."
+            ],
+            "scoring": "Short revision drill only. Use GIIS’s confirmed test scope and format."
           }
         ],
         "flashcards": [
@@ -3666,7 +3784,10 @@
               "examTips": [
                 "Explain the effect of a visual or linguistic choice rather than naming devices.",
                 "Use short, accurate quotations and connect image, layout and text where relevant.",
-                "Do not assume every reader has the same response; justify a plausible effect."
+                "Build each paragraph around an argument: claim, evidence, analysis, link."
+              ],
+              "practiceIds": [
+                "eng-week02-drill"
               ]
             },
             {
@@ -3685,9 +3806,12 @@
                 "eng-week-03-7"
               ],
               "examTips": [
-                "Build each paragraph around an argument: claim, evidence, analysis, link.",
-                "Use a thesis that answers the guiding question, not a list of devices.",
-                "Avoid vague words such as ‘nice’ or ‘effective’ without explaining why."
+                "Distinguish the author from the narrator or speaker.",
+                "Use relevant moments from the works actually studied in class.",
+                "Explain how form and recurring patterns create meaning; avoid plot summary."
+              ],
+              "practiceIds": [
+                "eng-week03-drill"
               ]
             },
             {
@@ -3709,9 +3833,9 @@
                 "eng-week-04-7"
               ],
               "examTips": [
-                "Distinguish the author from the narrator or speaker.",
-                "Use relevant moments from the works actually studied in class.",
-                "Explain how form and recurring patterns create meaning; avoid plot summary."
+                "Compare both works under a shared argument rather than writing two separate summaries.",
+                "Explain similarities and differences in authorial choices and their effects.",
+                "Use accurate textual references from both works; do not invent quotations."
               ]
             },
             {
@@ -3733,9 +3857,9 @@
                 "eng-week-05-7"
               ],
               "examTips": [
-                "Compare both works under a shared argument rather than writing two separate summaries.",
-                "Explain similarities and differences in authorial choices and their effects.",
-                "Use accurate textual references from both works; do not invent quotations."
+                "Narrow the global issue into a specific, supportable claim.",
+                "Connect precise extract details to patterns in the work and body of work.",
+                "Practise speaking from brief notes, with balanced coverage and clear signposting."
               ]
             },
             {
@@ -3757,9 +3881,9 @@
                 "eng-week-06-7"
               ],
               "examTips": [
-                "Narrow the global issue into a specific, supportable claim.",
-                "Connect precise extract details to patterns in the work and body of work.",
-                "Practise speaking from brief notes, with balanced coverage and clear signposting."
+                "Select vocabulary by meaning, not complexity; maintain a natural academic register.",
+                "Check sentence boundaries, pronoun references and subject–verb agreement.",
+                "Revise vague claims into precise interpretations supported by evidence."
               ]
             },
             {
@@ -3781,9 +3905,9 @@
                 "eng-week-07-7"
               ],
               "examTips": [
-                "Select vocabulary by meaning, not complexity; maintain a natural academic register.",
-                "Check sentence boundaries, pronoun references and subject–verb agreement.",
-                "Revise vague claims into precise interpretations supported by evidence."
+                "Use a timed practice and reserve time to check your argument and language.",
+                "Review teacher feedback by criterion and correct one recurring weakness.",
+                "Check that each paragraph answers the question and explains the effect of evidence."
               ]
             },
             {
@@ -3802,15 +3926,17 @@
                 "eng-week-08-7"
               ],
               "examTips": [
-                "Use a timed practice and reserve time to check your argument and language.",
-                "Review teacher feedback by criterion and correct one recurring weakness.",
-                "Check that each paragraph answers the question and explains the effect of evidence."
+                "Compare two actual studied works under each central claim; plan accurate evidence before writing.",
+                "Use timed practice and reserve time for checking comparison and organization.",
+                "Identify one weak criterion from feedback and rewrite an analytical paragraph."
               ]
             },
             {
               "start": "2027-03-01",
               "focus": "Light revision; follow actual GIIS test scope and teacher instructions",
-              "practiceIds": [],
+              "practiceIds": [
+                "eng-week09-drill"
+              ],
               "flashcardIds": [
                 "eng-week-09-1",
                 "eng-week-09-2",
@@ -3842,7 +3968,8 @@
         },
         "license": "Original lesson notes, passages, prompts and flashcards written for IBStudy. Third-party resources linked only; no copied worksheets or paid question banks.",
         "qualityNote": "Original exercises cover transferable skills, not all possible text types or the GIIS prescribed works. Full essay grading needs teacher feedback.",
-        "vocabularyNote": "Meanings, examples and related words are original study guidance. Cambridge Dictionary links are headword lookups for further reference; individual links and definitions have not all been independently verified. Synonyms and contrasts are context-dependent."
+        "vocabularyNote": "Meanings, examples and related words are original study guidance. Cambridge Dictionary links are headword lookups for further reference; individual links and definitions have not all been independently verified. Synonyms and contrasts are context-dependent.",
+        "modelAnswerNote": "Worked responses are original teaching examples, not official IB exemplars or predictions of marks. Paper 2 samples use explicitly identified miniature fictional texts to demonstrate structure; the student must use two actual studied works. The oral sample is a short extract-analysis drill, not a complete Individual Oral."
       }
     },
     "jpn": {
