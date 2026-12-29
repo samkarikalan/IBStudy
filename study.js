@@ -65,7 +65,7 @@ const Study=(()=>{
  function root(){
   const term=selected(),isIB=mode==='ib',r=!isIB?actualRecord(term?.recordId):null;
   const choices=activeTerms(),all=subjects().flatMap(s=>scoped(s.id)),m=metrics(all);
-  let html='<div class="card study-mode-card"><div class="study-switch" role="group" aria-label="Study view"><button class="button '+(isIB?'secondary':'')+'" data-study-mode="giis" aria-pressed="'+!isIB+'">GIIS terms</button><button class="button '+(isIB?'':'secondary')+'" data-study-mode="ib" aria-pressed="'+isIB+'">IB syllabus</button></div>';
+  let html='<div class="module-list"><button class="module-card" data-study-action="planner-home"><span class="module-icon guide">'+icon('guide')+'</span><span class="module-text"><strong>Master Study Planner</strong><span>All six subjects · weekly timetable & study hours</span></span><span class="chevron">›</span></button></div><div class="card study-mode-card"><div class="study-switch" role="group" aria-label="Study view"><button class="button '+(isIB?'secondary':'')+'" data-study-mode="giis" aria-pressed="'+!isIB+'">GIIS terms</button><button class="button '+(isIB?'':'secondary')+'" data-study-mode="ib" aria-pressed="'+isIB+'">IB syllabus</button></div>';
   if(!isIB){
    html+='<div class="field"><label for="studyTerm">School term</label><select id="studyTerm">'+(!choices.length?'<option value="">No school term recorded</option>':'')+choices.map(t=>'<option value="'+esc(t.id)+'" '+(t.id===termId?'selected':'')+'>'+esc(t.label)+(t.date?' · '+esc(dateLabel(t.date)):'')+'</option>').join('')+'</select></div><button class="button secondary full" data-study-action="new-term">Add study term</button>';
    if(term)html+='<p class="hint">Assign topics using the actual GIIS term or exam syllabus. Scope is not inferred from the full IB curriculum.</p>';
@@ -90,6 +90,98 @@ const Study=(()=>{
   html+='<button class="button secondary full" data-study-action="refresh">Reload study data</button><p class="hint">Syllabus '+esc(catalog.catalogVersion)+' · private progress is saved to GitHub only.</p>';
   return html;
  }
+
+ // One shared timetable: fixed subject days, flexible session lengths for uninterrupted timed papers.
+ const plannerStart='2027-01-04',plannerEnd='2028-05-29';
+ const plannerDays=[['bio','eng'],['math','jpn'],['chem','bus'],['bio','eng'],['math','jpn'],['chem','bus']];
+ const plannerTargets={bio:180,chem:180,math:180,eng:150,jpn:120,bus:120};
+ const plannerNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+ let plannerWeek='',plannerKey='',plannerReturn=false;
+ const addDate=(v,n)=>{const d=new Date(v+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+ const monday=v=>{const d=new Date(v+'T00:00:00Z');return addDate(v,-((d.getUTCDay()+6)%7))};
+ const clampWeek=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v+'T00:00:00Z')))return plannerStart;return [plannerStart,monday(v),plannerEnd].sort()[1]};
+ const plannerPrefs=()=>data?.planner||{start:'17:30',logs:{}};
+ const duration=n=>n<60?(n===0?'0h':n+'m'):Math.floor(n/60)+'h'+(n%60?' '+n%60+'m':'');
+ const timeMinutes=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+ const clock=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+ const plannerLabel=id=>{const s=subjects().find(x=>x.id===id);return s?s.name+' '+s.level:'Flexible revision'};
+ const plannerPack=id=>materials?.subjects?.[id]?.studyPack||null;
+ const plannerWeekData=(id,w)=>plannerPack(id)?.studyPlan?.weeks?.find(x=>x.start===w)||null;
+ function plannerItems(id,w){
+  const p=plannerPack(id),week=plannerWeekData(id,w);if(!p||!week)return [];
+  return [...(week.lessonIds||[]).map(k=>({...p.lessons.find(x=>x.id===k),kind:'lesson'})),...(week.practiceIds||[]).map(k=>({...p.practice.find(x=>x.id===k),kind:'practice'}))].filter(x=>x.id&&Number.isFinite(x.minutes)&&x.minutes>0);
+ }
+ function plannerSplit(id,w){
+  const all=plannerItems(id,w),base=plannerTargets[id],sum=a=>a.reduce((n,x)=>n+x.minutes,0);
+  // Preserve question order; reserve a complete block for each practice instead of splitting a paper.
+  let best=null;
+  for(let i=0;i<=all.length;i++){
+   const left=all.slice(0,i),right=all.slice(i),a=sum(left),b=sum(right);
+   const first=Math.max(a,Math.min(base/2,base-b)),second=Math.max(b,base-first);
+   const cost=(first+second-base)*1000+Math.abs(first-second)+Math.abs(a-b)/100;
+   if(!best||cost<best.cost)best={slots:[{minutes:first,items:left},{minutes:second,items:right}],cost};
+  }
+  return best.slots;
+ }
+ const plannerLog=key=>plannerPrefs().logs?.[key]||null;
+ function plannerExams(){
+  try{return (SchoolArchive.schedule(archiveData())||[]).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&typeof x.subject==='string').map(x=>({...x,id:subjects().find(s=>{const name=x.subject.toLowerCase();return s.id==='math'?/math/.test(name):s.id==='bus'?/business/.test(name):name.includes(s.name.toLowerCase())})?.id})).filter(x=>x.id).sort((a,b)=>a.date.localeCompare(b.date))}catch{return []}
+ }
+ function plannerPriority(day,exams,w){
+  const upcoming=exams.find(e=>e.date>=day&&e.date<=addDate(day,7));
+  if(upcoming)return {subject:upcoming.id,reason:'Upcoming GIIS exam · '+dateLabel(upcoming.date)};
+  const gap=subjects().map(s=>{const grade=sorted().filter(t=>t.kind==='Term'&&t.date<=day&&validGrade(t.grades?.[s.id])).at(-1)?.grades?.[s.id];return {...s,grade,gap:validGrade(grade)?s.target-grade:-1}}).sort((a,b)=>b.gap-a.gap)[0];
+  if(gap?.gap>0)return {subject:gap.id,reason:'Largest recorded gap to subject target · '+gap.grade+'/'+gap.target};
+  const remaining=subjects().map(s=>({id:s.id,minutes:plannerItems(s.id,w).filter(x=>!['understood','practiced','exam-ready'].includes(data?.topics[s.id+':pack:'+x.id]?.status)).reduce((n,x)=>n+x.minutes,0)})).sort((a,b)=>b.minutes-a.minutes)[0];
+  return remaining?.minutes>0?{subject:remaining.id,reason:'Unfinished weekly materials'}:{subject:'',reason:'Rest or revise any weak topic'};
+ }
+ function plannerSchedule(w){
+  const splits=Object.fromEntries(Object.keys(plannerTargets).map(id=>[id,plannerSplit(id,w)])),count={},exams=plannerExams(),begin=timeMinutes(plannerPrefs().start||'17:30');
+  const days=plannerDays.map((ids,i)=>{
+   const date=addDate(w,i);let next=begin;
+   const slots=ids.map(id=>{const n=count[id]||0;count[id]=n+1;const split=splits[id][n],start=next,end=start+split.minutes;next=end+15;const exam=exams.find(x=>x.id===id&&x.date>=date&&x.date<=addDate(date,7));return {...split,subject:id,date,key:date+':'+id,start,end,exam,week:plannerWeekData(id,w),index:n,optional:false}});
+   return {date,slots};
+  });
+  const date=addDate(w,6),key=date+':flex',existing=plannerLog(key),priority=plannerPriority(date,exams,w),subject=existing?existing.subject:priority.subject;
+  days.push({date,slots:[{subject,date,key,start:begin,end:begin+60,minutes:60,items:[],optional:true,reason:existing?'Saved revision subject':priority.reason,week:subject?plannerWeekData(subject,w):null}]});
+  return days;
+ }
+ const plannerAll=()=>plannerSchedule(plannerWeek).flatMap(d=>d.slots);
+ const plannerSlot=()=>plannerAll().find(x=>x.key===plannerKey);
+ function plannerRow(action,id,title,detail){
+  return '<button class="study-topic-row" data-study-action="'+esc(action)+'" data-planner-id="'+esc(id)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(detail)+'</small></span><span class="chevron" aria-hidden="true">›</span></button>';
+ }
+ function plannerOverview(){
+  if(!plannerWeek)plannerWeek=clampWeek(localDate());
+  const days=plannerSchedule(plannerWeek),all=days.flatMap(d=>d.slots),required=all.filter(x=>!x.optional),planned=required.reduce((n,x)=>n+x.minutes,0),actual=all.reduce((n,x)=>n+(plannerLog(x.key)?.minutes||0),0),logged=all.filter(x=>plannerLog(x.key)).length;
+  let html='<div class="card"><div class="field"><label for="plannerWeekDate">Study week</label><input type="date" id="plannerWeekDate" min="'+plannerStart+'" max="'+plannerEnd+'" value="'+esc(plannerWeek)+'"></div><div class="row"><button class="button secondary" data-study-action="planner-prev" '+(plannerWeek===plannerStart?'disabled':'')+'>Previous week</button><button class="button secondary" data-study-action="planner-next" '+(plannerWeek===plannerEnd?'disabled':'')+'>Next week</button></div><p class="hint">'+esc(dateLabel(plannerWeek))+' – '+esc(dateLabel(addDate(plannerWeek,6)))+' · Japan time</p><div class="study-mark"><span class="big">'+duration(planned)+'</span><span class="hint">Planned this week</span></div>'+bar('Study time recorded',pct(actual/planned*100),duration(actual)+' recorded · '+logged+' sessions logged')+'<p class="hint">Sunday is optional. Timed papers stay in one block; the weekly total may rise slightly to fit them. Proposed self-study schedule, not the GIIS school timetable.</p></div>';
+  const exams=plannerExams().filter(x=>x.date>=plannerWeek&&x.date<=addDate(plannerWeek,13));
+  if(exams.length)html+='<details class="card study-details"><summary>GIIS exams · '+exams.length+' upcoming</summary>'+exams.map(x=>'<p><strong>'+esc(plannerLabel(x.id))+'</strong><br>'+esc(dateLabel(x.date))+'</p>').join('')+'<p class="hint">Saved school exam schedule; verify dates in MyGIIS. Sunday revision prioritizes the nearest upcoming exam.</p></details>';
+  html+=days.map((d,i)=>'<div class="card"><h3>'+plannerNames[i]+'</h3><p class="hint">'+esc(dateLabel(d.date))+'</p>'+d.slots.map(x=>{const log=plannerLog(x.key);return plannerRow('planner-session',x.key,(x.optional?'Optional revision'+(x.subject?' · '+plannerLabel(x.subject):''):plannerLabel(x.subject)),clock(x.start)+'–'+clock(x.end)+' · '+duration(x.minutes)+(log?' · '+duration(log.minutes)+' logged':'')+(x.exam?' · Exam '+dateLabel(x.exam.date):''))}).join('')+'</div>').join('');
+  html+='<details class="card study-details"><summary>Study hours by subject</summary>'+subjects().map(s=>{const plan=required.filter(x=>x.subject===s.id).reduce((n,x)=>n+x.minutes,0),used=all.filter(x=>(plannerLog(x.key)?plannerLog(x.key).subject:x.subject)===s.id).reduce((n,x)=>n+(plannerLog(x.key)?.minutes||0),0);return bar(plannerLabel(s.id),pct(used/plan*100),duration(used)+' recorded / '+duration(plan)+' planned')}).join('')+'</details><div class="card"><h3>Schedule settings</h3><form id="plannerSettingsForm"><div class="field"><label>Daily study start (Japan time)</label><input name="start" type="time" min="06:00" max="18:00" required value="'+esc(plannerPrefs().start||'17:30')+'"></div><p class="hint">A 15-minute break separates the two subjects each day. Change the start time to suit school and family commitments.</p><button type="submit" class="button secondary full">Save start time</button></form></div>';
+  return html;
+ }
+ function plannerSession(){
+  const x=plannerSlot();if(!x)return '<div class="card">Session is not available.</div>';
+  const log=plannerLog(x.key),p=plannerPack(x.subject),week=x.week;
+  let html='<div class="card"><p class="hint">'+esc(dateLabel(x.date))+' · '+clock(x.start)+'–'+clock(x.end)+' JST</p><h2>'+esc(x.optional?'Optional revision':plannerLabel(x.subject))+'</h2><p class="hint">'+duration(x.minutes)+(x.optional?' optional · '+x.reason:' planned study')+'</p>'+(x.exam?'<p class="notice">GIIS exam: '+esc(dateLabel(x.exam.date))+' · check the actual test scope.</p>':'')+(week?'<p><strong>'+esc(week.focus)+'</strong></p>':'')+'</div>';
+  if(x.optional)html+='<div class="card"><h3>Suggested revision</h3><p>'+esc(x.subject?plannerLabel(x.subject)+' · '+x.reason:'Use the reserve only if needed; take a rest otherwise.')+'</p>'+(week?plannerRow('planner-open','week','Weekly study materials',week.focus):'')+'</div>';
+  else if(week){
+   const total=x.items.reduce((n,a)=>n+a.minutes,0),free=x.minutes-total;
+   html+='<div class="card"><h3>Session tasks</h3>'+x.items.map(a=>plannerRow('planner-open',a.id,a.title,a.minutes+' min · '+a.kind+(['understood','practiced','exam-ready'].includes(data.topics[x.subject+':pack:'+a.id]?.status)?' · Completed':''))).join('')+(free>0?'<p class="hint">'+free+' min remaining for active recall, school homework or corrections.</p>':'')+(week.flashcardIds?.length&&free>0?plannerRow('planner-open','flash','Weekly flashcards','Review the key terminology and examples'):'')+plannerRow('planner-open','week','Full weekly materials','Lessons, practice and printable booklet')+'</div>';
+  }else html+='<div class="card"><h3>Session tasks</h3><p>Use GIIS homework, assigned syllabus topics and school notes. A dedicated weekly pack for this subject and date has not been added yet.</p>'+plannerRow('planner-subject','','Open subject syllabus','GIIS term topics / IB syllabus')+'</div>';
+  html+='<div class="card"><h3>Record actual study time</h3><form id="plannerLogForm">'+(x.optional?'<div class="field"><label>Subject studied (optional)</label><select name="subject"><option value="">General revision / rest</option>'+subjects().map(s=>'<option value="'+s.id+'" '+((log?log.subject:x.subject)===s.id?'selected':'')+'>'+esc(plannerLabel(s.id))+'</option>').join('')+'</select></div>':'')+'<div class="field"><label>Actual minutes</label><input name="minutes" type="number" min="0" max="720" step="1" required placeholder="e.g. '+x.minutes+'" value="'+(log?log.minutes:'')+'"></div><div class="field"><label>Study note (optional)</label><textarea name="note" rows="3" maxlength="1000">'+esc(log?.note||'')+'</textarea></div><button type="submit" class="button full">Save study time</button><p class="hint">Only the time you enter is counted as actual study time. Saved in private GitHub.</p></form></div>';
+  return html;
+ }
+ function plannerClick(action,id){
+  if(action==='planner-home'){plannerWeek=plannerWeek||clampWeek(localDate());view='planner';repaint();return}
+  if(action==='planner-prev'||action==='planner-next'){plannerWeek=clampWeek(addDate(plannerWeek,action==='planner-prev'?-7:7));repaint();return}
+  if(action==='planner-session'){if(plannerAll().some(x=>x.key===id)){plannerKey=id;view='planner-session';repaint()}return}
+  const x=plannerSlot();if(!x||!x.subject)return;
+  if(action==='planner-subject'){subjectId=x.subject;plannerReturn=true;view='subject';repaint();return}
+  if(action==='planner-open'&&x.week){subjectId=x.subject;packTrail=[];if(id==='week')packGo('pack-week',plannerWeek);else if(id==='flash')packGo('pack-week-flash',plannerWeek);else{const a=x.items.find(i=>i.id===id);if(a)packGo(a.kind==='lesson'?'pack-lesson':'pack-practice-one',id)}}
+ }
+
  function sourceLinks(def){
   const a=(def.sources||[]).filter(x=>typeof x.url==='string'&&/^https:\/\//.test(x.url));
   return a.length?'<details class="card study-details"><summary>Official syllabus & assessment</summary>'+a.map(x=>'<p><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.label)+'</a></p>').join('')+(def.assessment||[]).map(a=>'<div class="subject row"><span>'+esc(a.label)+'</span><strong>'+esc(a.weight==null?'':a.weight+'%')+'</strong></div>').join('')+'</details>':'';
@@ -319,7 +411,7 @@ const Study=(()=>{
   if(loading)return '<div class="card" role="status">Loading syllabus and private study progress…</div>';
   if(error&&!data)return '<div class="card"><h3>Study data unavailable</h3><p class="notice">'+esc(error)+'</p><button class="button full" data-study-action="refresh">Retry</button></div>';
   if(!catalog||!data)return '<div class="card"><p>Study data has not been loaded.</p><button class="button full" data-study-action="refresh">Load study data</button></div>';
-  const html=view.startsWith('pack-')?packScreen():view==='subject'?subject():view==='assign'?assign():view==='topic'?topic():view==='new-term'?termForm():view==='link-term'?termForm(true):root();
+  const html=view==='planner'?plannerOverview():view==='planner-session'?plannerSession():view.startsWith('pack-')?packScreen():view==='subject'?subject():view==='assign'?assign():view==='topic'?topic():view==='new-term'?termForm():view==='link-term'?termForm(true):root();
   return '<div class="study-layout" id="studyLayout"><div id="studyMessage" role="status">'+(error?'<p class="notice">'+esc(error)+'</p>':'')+'</div>'+html+'</div>';
  }
  function repaint(){if(page==='study'){render();window.scrollTo(0,0)}}
@@ -342,10 +434,13 @@ const Study=(()=>{
   }catch(e){if(g===epoch){data=null;error=e.message||'Could not load study data.'}}
   finally{if(g===epoch){loading=false;repaint()}}
  }
- function reset(){epoch++;catalog=null;materials=null;materialsError='';packId='';packTrail=[];data=null;loading=false;busy=false;error='';view='home';mode='giis';termId='';subjectId='';topicId='';pendingRecordId=null}
+ function reset(){plannerWeek='';plannerKey='';plannerReturn=false;epoch++;catalog=null;materials=null;materialsError='';packId='';packTrail=[];data=null;loading=false;busy=false;error='';view='home';mode='giis';termId='';subjectId='';topicId='';pendingRecordId=null}
  function back(){
   if(busy)return true;
   if(view==='home')return false;
+  if(view==='planner-session'){view='planner';error='';repaint();return true}
+  if(view==='planner'){view='home';error='';repaint();return true}
+  if(view==='subject'&&plannerReturn){plannerReturn=false;view='planner-session';repaint();return true}
   if(view.startsWith('pack-')){const last=packTrail.pop();view=last?.view||'subject';packId=last?.id||'';error='';repaint();return true}
   view=(view==='topic'||view==='assign')?'subject':'home';error='';repaint();return true;
  }
@@ -366,6 +461,7 @@ const Study=(()=>{
   const {studyMode,studySubject,studyTopic,studyAction}=b.dataset;
   if(studyMode===undefined&&studySubject===undefined&&studyTopic===undefined&&studyAction===undefined)return false;
   if(busy)return true;
+  if(studyAction?.startsWith('planner-')){plannerClick(studyAction,b.dataset.plannerId||'');return true}
   if(studyAction?.startsWith('pack-')){
    const p=pack(),id=b.dataset.packId||'';if(!p)return true;
    if(studyAction==='pack-complete'){const x=packItem(id);if(!x||done(id))return true;const next=copy(data),record=copy(packRecord(id));record.status='understood';record.updatedAt=new Date().toISOString();next.topics[packKey(id)]=record;commit(next);return true}
@@ -375,7 +471,7 @@ const Study=(()=>{
    packGo(studyAction,id);return true;
   }
   if(studyMode){mode=studyMode;view='home';packTrail=[];repaint()}
-  else if(studySubject){subjectId=studySubject;view='subject';packTrail=[];packId='';repaint()}
+  else if(studySubject){plannerReturn=false;subjectId=studySubject;view='subject';packTrail=[];packId='';repaint()}
   else if(studyTopic){topicId=studyTopic;view='topic';repaint()}
   else if(studyAction==='assign'){view='assign';repaint()}
   else if(studyAction==='new-term'){view='new-term';repaint()}
@@ -385,6 +481,7 @@ const Study=(()=>{
  }
  function change(x){
   if(page!=='study')return false;
+  if(x.id==='plannerWeekDate'){plannerWeek=clampWeek(x.value);repaint();return true}
   if(x.id==='studyTerm'){termId=x.value;view='home';repaint();return true}
   if(x.id==='studyJapanese'){
    if(busy||!data)return true;const next=copy(data);next.japaneseVariant=x.value||null;commit(next);return true;
@@ -392,10 +489,17 @@ const Study=(()=>{
   return false;
  }
  function submit(e){
-  if(page!=='study'||!['studyAssignForm','studyTopicForm','studyTermForm','studyLinkForm','studyPackResultForm'].includes(e.target.id))return false;
+  if(page!=='study'||!['studyAssignForm','studyTopicForm','studyTermForm','studyLinkForm','studyPackResultForm','plannerSettingsForm','plannerLogForm'].includes(e.target.id))return false;
   e.preventDefault();if(busy||!data)return true;
   const f=new FormData(e.target),next=copy(data);
-  if(e.target.id==='studyPackResultForm'){
+  if(e.target.id==='plannerSettingsForm'){
+   const start=String(f.get('start')||'');if(!/^((0[6-9]|1[0-7]):[0-5][0-9]|18:00)$/.test(start)){status('Choose a start time between 06:00 and 18:00.');return true}
+   next.planner=copy(plannerPrefs());next.planner.start=start;commit(next);
+  }else if(e.target.id==='plannerLogForm'){
+   const x=plannerSlot(),raw=f.get('minutes'),minutes=Number(raw);if(!x||raw===null||raw===''||!Number.isInteger(minutes)||minutes<0||minutes>720){status('Enter actual minutes from 0 to 720.');return true}
+   const subject=x.optional?String(f.get('subject')||''):x.subject;if(subject&&!subjects().some(s=>s.id===subject)){status('Select a valid subject.');return true}
+   next.planner=copy(plannerPrefs());next.planner.logs??={};next.planner.logs[x.key]={date:x.date,subject,minutes,note:String(f.get('note')||'').slice(0,1000),updatedAt:new Date().toISOString()};commit(next);
+  }else if(e.target.id==='studyPackResultForm'){
    const item=pack()?.practice.find(x=>x.id===packId),c=practiceCriteria(item);if(!c)return true;
    const marks={},date=String(f.get('date')||''),scoreSource=String(f.get('scoreSource')||'');
    for(const [k,label,max] of c.criteria){const raw=f.get('criterion-'+k),v=Number(raw);if(raw===null||raw===''||!Number.isInteger(v)||v<0||v>max){status('Enter valid marks for '+label+'.');return true}marks[k]=v}
@@ -429,5 +533,5 @@ const Study=(()=>{
   }
   return true;
  }
- return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,title:()=>view.startsWith('pack-')?({'pack-home':'Study plan','pack-weeks':'Weekly plan','pack-week':'Study week','pack-week-print':'Weekly study booklet','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?(subjects().find(s=>s.id===subjectId)?.name||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
+ return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,title:()=>view==='planner'?'Master Study Planner':view==='planner-session'?'Study session':view.startsWith('pack-')?({'pack-home':'Study plan','pack-weeks':'Weekly plan','pack-week':'Study week','pack-week-print':'Weekly study booklet','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?(subjects().find(s=>s.id===subjectId)?.name||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
 })();
