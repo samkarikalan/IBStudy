@@ -1,6 +1,6 @@
 {
   "format": "ibstudy-materials-pilot-v1",
-  "version": "2026-12-29.2",
+  "version": "2026-12-29.3",
   "reviewed": "2026-12-29",
   "syllabusCatalogVersion": "2026-12-28.1",
   "scope": {
@@ -361,8 +361,18 @@
               "type": "reference"
             },
             {
-              "title": "Official IB samples",
-              "url": "https://ibo.org/programmes/diploma-programme/assessment-and-exams/sample-exam-papers/",
+              "title": "IB English Guys — Paper 1",
+              "url": "https://ibenglishguys.com/paper-one/",
+              "type": "video-index"
+            },
+            {
+              "title": "Taughtly free IB English A resources",
+              "url": "https://www.taughtly.co.uk/resources/free-ib-english-a-teaching-resources/",
+              "type": "reference"
+            },
+            {
+              "title": "Official 2026 IB assessment guide",
+              "url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/language-a-language-and-literature-first-assessment-2026.pdf",
               "type": "reference"
             }
           ]
@@ -389,10 +399,835 @@
               "title": "IB English Guys paper and oral guidance",
               "url": "https://ibenglishguys.com/",
               "type": "reference"
+            },
+            {
+              "title": "IB English Guys — Paper 2",
+              "url": "https://ibenglishguys.com/paper-two/",
+              "type": "video-index"
+            },
+            {
+              "title": "Official IB Paper 2 sample questions (older examples)",
+              "url": "https://www.ibo.org/programmes/diploma-programme/assessment-and-exams/sample-exam-papers/",
+              "type": "reference"
+            },
+            {
+              "title": "IB English Guys — Individual Oral",
+              "url": "https://ibenglishguys.com/individual-oral/",
+              "type": "video-index"
             }
           ]
         }
-      ]
+      ],
+      "studyPack": {
+        "format": "ibstudy-subject-study-pack-v1",
+        "version": "2026-12-29.1",
+        "subject": "English A: Language and Literature SL",
+        "reviewed": "2026-12-29",
+        "intakeAim": "May 2028 IB exams",
+        "scope": {
+          "status": "provisional-next-term",
+          "targetExam": "March 2027 DP1 revision; school test date and format must be obtained from the student's private school records.",
+          "schoolReference": "Kokusai 2026 DP1 term 3 emphasizes literary analysis, Paper 2 and oral practice; Paper 1 added as transferable revision.",
+          "missing": [
+            "GIIS teacher's next-term syllabus and actual test format",
+            "GIIS prescribed literary works and non-literary bodies of work"
+          ],
+          "note": "Prioritize actual GIIS teacher instructions when available. Do not treat Kokusai reading choices as GIIS selections."
+        },
+        "assessment": {
+          "sourceId": "ib-guide",
+          "firstAssessment": 2026,
+          "components": [
+            {
+              "id": "paper1",
+              "title": "Guided textual analysis",
+              "weight": 35,
+              "minutes": 75,
+              "maxMarks": 20,
+              "criteria": [
+                [
+                  "A",
+                  "Understanding and interpretation",
+                  5
+                ],
+                [
+                  "B",
+                  "Analysis and evaluation",
+                  5
+                ],
+                [
+                  "C",
+                  "Focus and organization",
+                  5
+                ],
+                [
+                  "D",
+                  "Language",
+                  5
+                ]
+              ]
+            },
+            {
+              "id": "paper2",
+              "title": "Comparative essay",
+              "weight": 35,
+              "minutes": 105,
+              "maxMarks": 25,
+              "criteria": [
+                [
+                  "A",
+                  "Knowledge, understanding and interpretation",
+                  5
+                ],
+                [
+                  "B1",
+                  "Textual features and authorial choices",
+                  5
+                ],
+                [
+                  "B2",
+                  "Comparative analysis",
+                  5
+                ],
+                [
+                  "C",
+                  "Focus and organization",
+                  5
+                ],
+                [
+                  "D",
+                  "Language",
+                  5
+                ]
+              ]
+            },
+            {
+              "id": "io",
+              "title": "Individual oral",
+              "weight": 30,
+              "minutes": 15,
+              "presentationMinutes": 10,
+              "questionMinutes": 5,
+              "maxMarks": 40,
+              "criteria": [
+                [
+                  "A",
+                  "Knowledge, understanding and interpretation",
+                  10
+                ],
+                [
+                  "B",
+                  "Analysis and evaluation",
+                  10
+                ],
+                [
+                  "C",
+                  "Focus and organization",
+                  10
+                ],
+                [
+                  "D",
+                  "Language",
+                  10
+                ]
+              ]
+            }
+          ],
+          "note": "2026 IB guide uses Paper 2 /25, not older /30 examples. These are final IB components, not necessarily school term test weightings."
+        },
+        "resources": [
+          {
+            "id": "ib-guide",
+            "title": "Official IB Language A: language and literature guide (first assessment 2026)",
+            "url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides/language-a-language-and-literature-first-assessment-2026.pdf",
+            "type": "assessment-guide",
+            "access": "public",
+            "note": "Current assessment format and criteria; authoritative over older revision websites."
+          },
+          {
+            "id": "ib-course",
+            "title": "IB course overview",
+            "url": "https://ibo.org/programmes/diploma-programme/curriculum/language-and-literature/language-a-language-and-literature/",
+            "type": "syllabus",
+            "access": "public"
+          },
+          {
+            "id": "kokusai-plan",
+            "title": "Kokusai DP1 2026 teaching plan, third semester",
+            "url": "https://kokusai-h.metro.ed.jp/ib/about/pdf/02/english_A_SL.pdf",
+            "type": "school-plan",
+            "access": "public",
+            "note": "Reference school, not GIIS. Comparative literary analysis, narrative techniques and individual oral practice."
+          },
+          {
+            "id": "paper1-guys",
+            "title": "IB English Guys — Paper 1",
+            "url": "https://ibenglishguys.com/paper-one/",
+            "type": "videos-and-examples",
+            "access": "mixed-free-and-paid",
+            "note": "Public page lists analysis videos and samples; use available free sections."
+          },
+          {
+            "id": "paper2-guys",
+            "title": "IB English Guys — Paper 2",
+            "url": "https://ibenglishguys.com/paper-two/",
+            "type": "videos-and-examples",
+            "access": "mixed-free-and-paid",
+            "note": "Comparative writing videos and organizers; older scoring examples need checking against 2026 guide."
+          },
+          {
+            "id": "io-guys",
+            "title": "IB English Guys — Individual Oral",
+            "url": "https://ibenglishguys.com/individual-oral/",
+            "type": "videos-and-examples",
+            "access": "mixed-free-and-paid",
+            "note": "Global issue, extracts and full-work analysis; practice only."
+          },
+          {
+            "id": "taughtly",
+            "title": "Taughtly — free IB English A teaching resources",
+            "url": "https://www.taughtly.co.uk/resources/free-ib-english-a-teaching-resources/",
+            "type": "worksheets-and-examples",
+            "access": "free-resources-listed",
+            "note": "Paper 1 annotation and planning worksheets and a Paper 2 exemplar; download conditions may apply."
+          },
+          {
+            "id": "purdue-rhetoric",
+            "title": "Purdue OWL — rhetorical situation",
+            "url": "https://owl.purdue.edu/owl/general_writing/academic_writing/rhetorical_situation/elements_of_rhetorical_situations.html",
+            "type": "notes",
+            "access": "public"
+          },
+          {
+            "id": "purdue-visual",
+            "title": "Purdue OWL — visual rhetoric",
+            "url": "https://owl.purdue.edu/owl/general_writing/visual_rhetoric/visual_rhetoric/index.html",
+            "type": "notes",
+            "access": "public"
+          },
+          {
+            "id": "ib-samples",
+            "title": "Official IB sample papers",
+            "url": "https://www.ibo.org/programmes/diploma-programme/assessment-and-exams/sample-exam-papers/",
+            "type": "exam-samples",
+            "access": "public",
+            "note": "Use shared English A Paper 2 sample questions for practice; the listed English A Literature Paper 1 is not a Language and Literature specimen. Check current rubric separately."
+          }
+        ],
+        "lessons": [
+          {
+            "id": "eng-l01",
+            "title": "Audience, purpose and context",
+            "topicIds": [
+              "rwt-1",
+              "rwt-2",
+              "rwt-3"
+            ],
+            "component": "paper1",
+            "minutes": 30,
+            "objectives": [
+              "Infer intended audience from textual evidence.",
+              "Distinguish purpose from topic."
+            ],
+            "notes": [
+              "Begin with genre, likely audience, intended outcome and context. Treat them as hypotheses that you test against text evidence.",
+              "A topic tells what a text is about; purpose explains what the creator wants an audience to think, feel or do.",
+              "Avoid assuming all readers react identically. Explain a plausible effect grounded in specific wording."
+            ],
+            "exercises": [
+              {
+                "q": "A station sign says 'One step back. One safer journey.' What is its likely audience and purpose?",
+                "answer": "Passengers near the platform edge; persuade them to keep a safe distance. The repeated 'one' and short imperatives connect a small act to a collective benefit."
+              },
+              {
+                "q": "Rewrite 'The text is about recycling' as a purpose statement.",
+                "answer": "It urges readers to separate household waste by presenting recycling as a manageable everyday responsibility."
+              }
+            ],
+            "resourceIds": [
+              "purdue-rhetoric",
+              "paper1-guys"
+            ]
+          },
+          {
+            "id": "eng-l02",
+            "title": "Language and visual choices",
+            "topicIds": [
+              "rwt-1",
+              "rwt-2",
+              "rwt-3"
+            ],
+            "component": "paper1",
+            "minutes": 40,
+            "objectives": [
+              "Link diction, syntax, imagery and design to meaning.",
+              "Explain effects rather than listing devices."
+            ],
+            "notes": [
+              "Track shifts in tone, contrast, repeated words, pronouns and sentence length. Identify patterns rather than isolated features.",
+              "Visual order can direct attention: relative size, position, contrast, framing, and white space. Explain how visuals and written text interact.",
+              "Use specific evidence, explain its effect and connect it to the guiding question."
+            ],
+            "exercises": [
+              {
+                "q": "A poster places a tiny figure beneath a towering stack of books. Explain one possible effect.",
+                "answer": "Scale contrast can make the workload appear overwhelming, drawing attention to academic pressure; wording and context must support the interpretation."
+              },
+              {
+                "q": "Explain why 'we can' differs from 'you must' in a campaign.",
+                "answer": "The inclusive pronoun and possibility suggest cooperation; the second-person obligation assigns a duty and creates a more commanding tone."
+              }
+            ],
+            "resourceIds": [
+              "purdue-visual",
+              "paper1-guys",
+              "taughtly"
+            ]
+          },
+          {
+            "id": "eng-l03",
+            "title": "Paper 1 thesis and analytical paragraphs",
+            "topicIds": [
+              "rwt-1",
+              "rwt-2",
+              "rwt-3"
+            ],
+            "component": "paper1",
+            "minutes": 45,
+            "objectives": [
+              "Build a response to a guiding question.",
+              "Develop evidence into an interpretation."
+            ],
+            "notes": [
+              "A thesis answers the question and sets out a relationship between several choices and the overall purpose.",
+              "A body paragraph should make a claim, examine precise evidence, explain how the technique works and connect back to the argument.",
+              "A conclusion synthesizes what the analysis has established instead of adding a list of new devices."
+            ],
+            "exercises": [
+              {
+                "q": "Improve 'The writer uses repetition to persuade.'",
+                "answer": "By repeating a collective promise at the start of each paragraph, the writer frames action as a shared commitment rather than an individual burden."
+              },
+              {
+                "q": "Plan three paragraphs for a persuasive leaflet.",
+                "answer": "Possible sequence: problem framing through contrast; establishment of trust through concrete evidence; direct call to action and layout. Adapt to the actual text."
+              }
+            ],
+            "resourceIds": [
+              "paper1-guys",
+              "taughtly"
+            ]
+          },
+          {
+            "id": "eng-l04",
+            "title": "Literary form, narrative and symbolism",
+            "topicIds": [
+              "it-1",
+              "it-2",
+              "it-3"
+            ],
+            "component": "paper2",
+            "minutes": 40,
+            "objectives": [
+              "Explain how setting, point of view and structure shape meaning.",
+              "Choose relevant literary evidence."
+            ],
+            "notes": [
+              "Distinguish the author from narrator or speaker. A narrator may withhold, misunderstand or reinterpret events.",
+              "Setting can create social constraints as well as atmosphere. Characterization can emerge through actions, dialogue, contrasts and changes.",
+              "A symbol gathers significance through context and repetition; do not assign a fixed meaning without evidence."
+            ],
+            "exercises": [
+              {
+                "q": "Why might an author repeat the image of a locked gate?",
+                "answer": "It could develop a recurring idea of exclusion, control or protection; establish which through changing contexts in the work."
+              },
+              {
+                "q": "How might a first-person narrative affect a reader's judgments?",
+                "answer": "Readers have access to the narrator's perceptions but limited access to other viewpoints, allowing the text to create sympathy, uncertainty or bias."
+              }
+            ],
+            "resourceIds": [
+              "kokusai-plan",
+              "paper2-guys"
+            ]
+          },
+          {
+            "id": "eng-l05",
+            "title": "Comparative literary essay",
+            "topicIds": [
+              "it-1",
+              "it-2",
+              "it-3"
+            ],
+            "component": "paper2",
+            "minutes": 50,
+            "objectives": [
+              "Use two actual studied literary works.",
+              "Compare artistic choices and effects in every major claim."
+            ],
+            "notes": [
+              "Select the question where you have relevant evidence from both works.",
+              "Organize by shared ideas or techniques, not two isolated book reports. Compare both similarity and meaningful difference.",
+              "Build an evidence matrix: moment, choice, interpretation, link to question, comparative connection."
+            ],
+            "exercises": [
+              {
+                "q": "Draft a comparative thesis about belonging using two actual works.",
+                "answer": "Check that the thesis answers the question, makes a substantive claim about both works, and identifies a meaningful difference in the way their writers create meaning."
+              },
+              {
+                "q": "A paragraph summarizes work A then work B. What is missing?",
+                "answer": "An explicit relationship between the two examples, a comparison of authorial choices and a link to the argument."
+              }
+            ],
+            "resourceIds": [
+              "paper2-guys",
+              "taughtly"
+            ]
+          },
+          {
+            "id": "eng-l06",
+            "title": "Individual oral: global issue",
+            "topicIds": [
+              "it-1",
+              "it-2",
+              "it-3",
+              "rwt-1",
+              "rwt-2",
+              "rwt-3"
+            ],
+            "component": "io",
+            "minutes": 40,
+            "objectives": [
+              "Identify a specific global issue and trace it across literary and non-literary material.",
+              "Move from close analysis to broader work."
+            ],
+            "notes": [
+              "A suitable global issue is meaningful beyond a single local context and has concrete effects on ordinary lives. Narrow broad themes into a specific issue.",
+              "Analyze the selected extract and relevant choices in the whole literary work or non-literary body of work.",
+              "Practice explaining ideas aloud without memorizing a script; use texts different from the submitted oral for drills."
+            ],
+            "exercises": [
+              {
+                "q": "Narrow 'identity' into a workable global issue.",
+                "answer": "For example, the pressure of dominant social expectations on young people's cultural identity. Test against both chosen texts."
+              },
+              {
+                "q": "What does moving from extract to whole work accomplish?",
+                "answer": "It shows that an interpretation is sustained by patterns and choices elsewhere, rather than based on an isolated line."
+              }
+            ],
+            "resourceIds": [
+              "io-guys",
+              "ib-guide"
+            ]
+          },
+          {
+            "id": "eng-l07",
+            "title": "Academic language and revision",
+            "topicIds": [
+              "rwt-1",
+              "rwt-2",
+              "rwt-3",
+              "it-1",
+              "it-2",
+              "it-3"
+            ],
+            "component": "all",
+            "minutes": 30,
+            "objectives": [
+              "Write precise, coherent sentences.",
+              "Revise a response for clarity and interpretation."
+            ],
+            "notes": [
+              "Use analytical verbs such as frames, contrasts, foregrounds, qualifies and challenges according to their actual meaning.",
+              "After drafting, underline claims and check that evidence supports them. Avoid unsupported claims about author intention.",
+              "Keep quotations short and accurate; for Paper 2 practise accurate references to scenes and choices."
+            ],
+            "exercises": [
+              {
+                "q": "Improve 'This quote makes the reader sad.'",
+                "answer": "The restrained description of the empty chair invites the reader to infer loss rather than having grief explicitly stated."
+              },
+              {
+                "q": "Replace 'The author shows many things' with a focused statement.",
+                "answer": "The narrative contrast between public celebration and private silence exposes the character's isolation."
+              }
+            ],
+            "resourceIds": [
+              "paper1-guys",
+              "paper2-guys"
+            ]
+          },
+          {
+            "id": "eng-l08",
+            "title": "Timed assessment and error review",
+            "topicIds": [
+              "rwt-1",
+              "rwt-2",
+              "rwt-3",
+              "it-1",
+              "it-2",
+              "it-3"
+            ],
+            "component": "all",
+            "minutes": 45,
+            "objectives": [
+              "Plan, write and check under timed conditions.",
+              "Identify the lowest-scoring criterion and revise."
+            ],
+            "notes": [
+              "Suggested Paper 1 allocation: 10 minutes reading and planning, 60 writing, 5 reviewing. Suggested Paper 2: 15 planning, 80 writing, 10 reviewing. These allocations are optional.",
+              "Record marks by criterion, not only total. Rework one weak paragraph and ask a teacher for feedback before treating a score as reliable.",
+              "Practice marks and percentages do not automatically translate to an IB grade; grade boundaries vary."
+            ],
+            "exercises": [
+              {
+                "q": "A Paper 1 response receives A4 B2 C4 D4. What should the next revision target?",
+                "answer": "Criterion B: explain how particular choices generate meaning; rewrite paragraphs with clear evidence and analysis."
+              },
+              {
+                "q": "A Paper 2 essay has strong summaries but weak comparison. What should improve?",
+                "answer": "B2 comparative analysis: explicitly connect the two works' choices and effects under each main argument."
+              }
+            ],
+            "resourceIds": [
+              "ib-guide",
+              "ib-samples"
+            ]
+          }
+        ],
+        "practice": [
+          {
+            "id": "eng-p1-drill",
+            "component": "paper1",
+            "title": "Guided analysis: a school announcement",
+            "kind": "original-short-drill",
+            "minutes": 25,
+            "textType": "school newsletter",
+            "text": "THE QUIET HOUR\nAt 4 p.m. our library becomes a place where deadlines, messages and notifications can wait. Last month we asked students what would help them concentrate. Their answer was surprisingly simple: fewer interruptions. From Monday, one corner of the library will be reserved for silent study. Phones stay in bags. Headphones are optional. You do not need to book a desk or explain why you have come. Just bring the task you have been putting off. One hour may not change your whole week, but it can change the way you begin it. Try the quiet hour once, then tell us what worked.",
+            "question": "How do language and structure make this announcement encouraging rather than restrictive?",
+            "answerGuide": [
+              "The headline establishes calm; the opening contrasts distractions with focus.",
+              "The student consultation presents the policy as responsive to students.",
+              "Short rules are balanced by assurances and an accessible invitation.",
+              "The final measured promise avoids exaggeration and asks for feedback."
+            ],
+            "scoring": "Use feedback on thesis, evidence and analysis; short drill is not a full exam."
+          },
+          {
+            "id": "eng-p1-mock",
+            "component": "paper1",
+            "title": "Original Paper 1-style mock",
+            "kind": "original-mock",
+            "minutes": 75,
+            "maxMarks": 20,
+            "instructions": "Select ONE passage. Write a sustained analysis responding to the guiding question. These are shorter original practice passages, not official IB papers.",
+            "options": [
+              {
+                "id": "eng-p1-mock-a",
+                "textType": "community campaign webpage",
+                "text": "A STREET THAT LISTENS\nFor years, the road outside our station has been treated as a line on a transport map. For the people who cross it, wait beside it and wheel a shopping trolley along it, it is something else: a meeting place. On Saturday, we are asking residents to show us what a safer street might look like. There will be a table beside the station, a large map and a supply of coloured stickers. Mark the corner where you cannot see approaching bicycles. Mark the pavement where a pushchair struggles. Mark the place where you would put a bench. No speeches, no specialist vocabulary, no appointment. The city will not change in a single afternoon, but a map crowded with ordinary experiences can tell a story that traffic figures alone cannot. At the end of the day, we will publish the map and the next steps. Your route matters.",
+                "question": "How does the campaign use language and its structure to encourage participation?",
+                "answerGuide": [
+                  "Contrasts technical abstraction with personal experiences to reframe the street.",
+                  "Repeated 'Mark' gives concrete directions and rhythm.",
+                  "Repeated negatives remove barriers and emphasize accessibility.",
+                  "Qualified promise and publication statement build credibility; closing directly values the reader."
+                ]
+              },
+              {
+                "id": "eng-p1-mock-b",
+                "textType": "opinion column",
+                "text": "THE CASE FOR BORROWING\nMy neighbour owns a drill. I own a ladder. Between us we possess two objects that spend most of the year asleep. Last spring I bought a tool I needed for exactly fourteen minutes. It has occupied a drawer ever since, performing the important service of reminding me how little I use it. Buying things can be convenient, and there are tools we each need regularly. But convenience sometimes hides a better question: what if the thing you need is already on your street? Our neighbourhood could start with a small borrowing shelf, a simple sign-out notebook and a few items that are safe to share. It would need people to return things on time and repair what they break. That sounds like effort. So does walking past a cupboard full of unused purchases every morning. A borrowing shelf would not solve every problem of consumption. It could, however, give us a useful place to begin.",
+                "question": "How does the writer use personal experience and rhetorical choices to make borrowing appear practical and worthwhile?",
+                "answerGuide": [
+                  "Personal examples make the argument familiar and specific.",
+                  "Personification and dry humour gently criticize unused ownership.",
+                  "Concession acknowledges legitimate needs and improves credibility.",
+                  "Question invites reconsideration; concrete proposal and qualified ending keep expectations realistic."
+                ]
+              }
+            ],
+            "criteriaId": "paper1"
+          },
+          {
+            "id": "eng-p2-q1",
+            "component": "paper2",
+            "title": "Belonging and exclusion",
+            "kind": "original-prompt",
+            "minutes": 105,
+            "maxMarks": 25,
+            "question": "Compare how two literary works you have studied represent the tension between belonging and exclusion.",
+            "answerGuide": [
+              "Use two actual works and precise moments.",
+              "Compare choices such as characterization, setting, narrative perspective or imagery.",
+              "Explain how the effects differ and connect to the question."
+            ],
+            "criteriaId": "paper2"
+          },
+          {
+            "id": "eng-p2-q2",
+            "component": "paper2",
+            "title": "Power and silence",
+            "kind": "original-prompt",
+            "minutes": 105,
+            "maxMarks": 25,
+            "question": "Compare the ways two studied literary works use speech or silence to explore unequal power.",
+            "answerGuide": [
+              "Define how speech/silence operates in each work.",
+              "Compare specific structural or stylistic choices and effects.",
+              "Avoid general plot summary or unsupported social assumptions."
+            ],
+            "criteriaId": "paper2"
+          },
+          {
+            "id": "eng-p2-q3",
+            "component": "paper2",
+            "title": "Setting and conflict",
+            "kind": "original-prompt",
+            "minutes": 105,
+            "maxMarks": 25,
+            "question": "How do two studied literary works use setting to intensify a central conflict?",
+            "answerGuide": [
+              "Identify comparable conflicts and relevant settings.",
+              "Analyze contrasting or similar uses of physical and social environments.",
+              "Evaluate why the choices matter to the overall works."
+            ],
+            "criteriaId": "paper2"
+          },
+          {
+            "id": "eng-p2-q4",
+            "component": "paper2",
+            "title": "Change and resistance",
+            "kind": "original-prompt",
+            "minutes": 105,
+            "maxMarks": 25,
+            "question": "Compare how two literary works you have studied present the difficulty of personal or social change.",
+            "answerGuide": [
+              "Use an argument that covers both texts.",
+              "Compare characterization, structure, imagery or narrative choices.",
+              "Account for complexity and differences in the outcomes."
+            ],
+            "criteriaId": "paper2"
+          },
+          {
+            "id": "eng-io-drill",
+            "component": "io",
+            "title": "Practice oral: public space and exclusion",
+            "kind": "original-mini-oral",
+            "minutes": 10,
+            "texts": [
+              {
+                "type": "original-fiction",
+                "text": "When the benches vanished, Mira began waiting beside the bakery window. Her grandfather used to sit at the station while she bought bread. Now he stood, counting the minutes between trains. A new sign called the entrance a space for everyone. She read it twice, then offered him her arm."
+              },
+              {
+                "type": "original-public-notice",
+                "text": "A station for everyone: our new open concourse improves passenger movement. Please keep the entrance clear at all times. Seating is available on Platform 2 after the ticket gates."
+              }
+            ],
+            "question": "Explain how the two passages represent the tension between efficient urban design and access for people with limited mobility.",
+            "answerGuide": [
+              "Literary passage uses concrete detail, juxtaposition and the character's gesture.",
+              "Public notice uses an inclusive claim and institutional language, but locates seating after gates.",
+              "Compare assumptions about who can use the space and note differences in form."
+            ],
+            "note": "Short extract-analysis drill only; the real oral requires a studied literary work and a studied non-literary body of work, including wider-work analysis."
+          }
+        ],
+        "flashcards": [
+          {
+            "id": "eng-fc-01",
+            "front": "Audience",
+            "back": "The group a text is likely designed to address."
+          },
+          {
+            "id": "eng-fc-02",
+            "front": "Purpose",
+            "back": "The outcome a creator seeks to achieve through communication."
+          },
+          {
+            "id": "eng-fc-03",
+            "front": "Context",
+            "back": "The circumstances that inform a text's production or reception."
+          },
+          {
+            "id": "eng-fc-04",
+            "front": "Tone",
+            "back": "The attitude conveyed by choices in language or form."
+          },
+          {
+            "id": "eng-fc-05",
+            "front": "Diction",
+            "back": "A creator's choice of words."
+          },
+          {
+            "id": "eng-fc-06",
+            "front": "Syntax",
+            "back": "How words and clauses are arranged."
+          },
+          {
+            "id": "eng-fc-07",
+            "front": "Juxtaposition",
+            "back": "Placing elements side by side to highlight a relationship or contrast."
+          },
+          {
+            "id": "eng-fc-08",
+            "front": "Framing",
+            "back": "How a subject is presented so that certain interpretations become more prominent."
+          },
+          {
+            "id": "eng-fc-09",
+            "front": "Visual hierarchy",
+            "back": "The relative prominence and arrangement of design elements."
+          },
+          {
+            "id": "eng-fc-10",
+            "front": "Register",
+            "back": "The style of language suited to a particular situation or audience."
+          },
+          {
+            "id": "eng-fc-11",
+            "front": "Motif",
+            "back": "A recurring element that contributes to a pattern of meaning."
+          },
+          {
+            "id": "eng-fc-12",
+            "front": "Symbolism",
+            "back": "The use of an element to evoke significance beyond its literal role."
+          },
+          {
+            "id": "eng-fc-13",
+            "front": "Narrative perspective",
+            "back": "The position or viewpoint from which a story is told."
+          },
+          {
+            "id": "eng-fc-14",
+            "front": "Characterization",
+            "back": "The ways a text constructs a character."
+          },
+          {
+            "id": "eng-fc-15",
+            "front": "Comparative analysis",
+            "back": "Examining similarities and/or differences in choices and their effects across works."
+          },
+          {
+            "id": "eng-fc-16",
+            "front": "Global issue",
+            "back": "A significant issue that crosses borders and affects everyday life."
+          },
+          {
+            "id": "eng-fc-17",
+            "front": "Thesis",
+            "back": "The central interpretive argument that responds to a task."
+          },
+          {
+            "id": "eng-fc-18",
+            "front": "Evidence",
+            "back": "Specific textual details or accurate references supporting a claim."
+          }
+        ],
+        "studyPlan": {
+          "status": "suggested-not-school-schedule",
+          "weeklyMinutes": 150,
+          "goal": "Improve criterion-level performance. Target an eventual 6/7 as a personal goal, not a forecast.",
+          "weeks": [
+            {
+              "start": "2027-01-04",
+              "focus": "Baseline and audience/purpose",
+              "lessonIds": [
+                "eng-l01"
+              ],
+              "practiceIds": [
+                "eng-p1-drill"
+              ]
+            },
+            {
+              "start": "2027-01-11",
+              "focus": "Language, visual choices and written argument",
+              "lessonIds": [
+                "eng-l02",
+                "eng-l03"
+              ]
+            },
+            {
+              "start": "2027-01-18",
+              "focus": "Literary evidence and form",
+              "lessonIds": [
+                "eng-l04"
+              ]
+            },
+            {
+              "start": "2027-01-25",
+              "focus": "Comparative essay planning and writing",
+              "lessonIds": [
+                "eng-l05"
+              ],
+              "practiceIds": [
+                "eng-p2-q1"
+              ]
+            },
+            {
+              "start": "2027-02-01",
+              "focus": "Individual oral and speaking",
+              "lessonIds": [
+                "eng-l06"
+              ],
+              "practiceIds": [
+                "eng-io-drill"
+              ]
+            },
+            {
+              "start": "2027-02-08",
+              "focus": "Essay comparison and language review",
+              "lessonIds": [
+                "eng-l07"
+              ],
+              "practiceIds": [
+                "eng-p2-q2"
+              ]
+            },
+            {
+              "start": "2027-02-15",
+              "focus": "Timed Paper 1 and error analysis",
+              "lessonIds": [
+                "eng-l08"
+              ],
+              "practiceIds": [
+                "eng-p1-mock"
+              ]
+            },
+            {
+              "start": "2027-02-22",
+              "focus": "Timed comparative essay and revision",
+              "practiceIds": [
+                "eng-p2-q3"
+              ]
+            },
+            {
+              "start": "2027-03-01",
+              "focus": "Light revision; follow actual GIIS test scope and teacher instructions",
+              "practiceIds": []
+            }
+          ]
+        },
+        "progress": {
+          "recordFields": [
+            "date",
+            "practiceId",
+            "component",
+            "criteriaMarks",
+            "maxMarks",
+            "feedback",
+            "nextAction"
+          ],
+          "note": "Store any future student attempts only in the existing private database through the app; no attempts created here. Marks on original exercises are not official IB grades."
+        },
+        "license": "Original lesson notes, passages, prompts and flashcards written for IBStudy. Third-party resources linked only; no copied worksheets or paid question banks.",
+        "qualityNote": "Original exercises cover transferable skills, not all possible text types or the GIIS prescribed works. Full essay grading needs teacher feedback."
+      }
     },
     "jpn": {
       "source": {
