@@ -96,6 +96,13 @@ const TrackerDB=(()=>{
     const key=x=>typeof x==='string'&&/^[a-z0-9:_-]{1,180}$/i.test(x);
     if(!obj(d)||d.format!=='ibstudy-study-v1'||!Array.isArray(d.terms)||!obj(d.topics)||!(d.japaneseVariant===null||['language-b','ab-initio','language-a-langlit','language-a-lit'].includes(d.japaneseVariant)))throw Error('Unknown study data format. Nothing overwritten.');
     if(d.terms.some(t=>!obj(t)||typeof t.id!=='string'||!t.id||typeof t.label!=='string'||!t.label||!(t.recordId===null||typeof t.recordId==='string')||!(t.date===''||date(t.date))||!obj(t.topics)||Object.values(t.topics).some(a=>!Array.isArray(a)||a.some(k=>!key(k))))||new Set(d.terms.map(t=>t.id)).size!==d.terms.length)throw Error('Invalid study term data. Nothing overwritten.');
+    if(d.planner!==undefined){
+      const p=d.planner,ids=['bio','chem','math','eng','jpn','bus'];
+      if(!obj(p)||typeof p.start!=='string'||!/^((0[6-9]|1[0-7]):[0-5][0-9]|18:00)$/.test(p.start)||!obj(p.logs))throw Error('Invalid study timetable. Nothing overwritten.');
+      for(const [k,l] of Object.entries(p.logs)){
+        if(!obj(l)||!date(l.date)||!Number.isFinite(Date.parse(l.date+'T00:00:00Z'))||!(k===l.date+':flex'||(ids.includes(l.subject)&&k===l.date+':'+l.subject))||!(l.subject===''||ids.includes(l.subject))||!Number.isInteger(l.minutes)||l.minutes<0||l.minutes>720||typeof l.note!=='string'||l.note.length>1000||typeof l.updatedAt!=='string'||!Number.isFinite(Date.parse(l.updatedAt)))throw Error('Invalid study time record. Nothing overwritten.');
+      }
+    }
     for(const [k,t] of Object.entries(d.topics)){
       if(!key(k)||!obj(t)||!['not-started','studying','understood','practiced','exam-ready'].includes(t.status)||!Array.isArray(t.attempts)||typeof t.note!=='string'||
       t.attempts.some(a=>!obj(a)||typeof a.id!=='string'||!date(a.date)||typeof a.recordedAt!=='string'||!Number.isFinite(Date.parse(a.recordedAt))||!Number.isFinite(a.score)||!Number.isFinite(a.max)||a.score<0||a.max<=0||a.score>a.max||!(a.termId===null||typeof a.termId==='string'))||new Set(t.attempts.map(a=>a.id)).size!==t.attempts.length)throw Error('Invalid topic progress. Nothing overwritten.');
@@ -120,6 +127,7 @@ const TrackerDB=(()=>{
       if(!ready||g!==generation||!studyReadOK)throw Error('Reload study data first.');
       checkStudy(snapshot);
       if(studyCurrent&&(studyCurrent.terms.some(t=>!snapshot.terms.some(n=>n.id===t.id))||Object.entries(studyCurrent.topics).some(([k,t])=>!snapshot.topics[k]||t.attempts.some(a=>!snapshot.topics[k].attempts.some(n=>n.id===a.id)))))throw Error('Save blocked: would remove existing study progress.');
+      if(studyCurrent?.planner&&(!snapshot.planner||Object.keys(studyCurrent.planner.logs).some(k=>!Object.hasOwn(snapshot.planner.logs,k))))throw Error('Save blocked: would remove recorded study time.');
       if(studyCurrent&&JSON.stringify(studyCurrent)===JSON.stringify(snapshot))return clone(studyCurrent);
       await verifyPrivate();if(g!==generation||!ready)throw Error('Disconnected.');
       const result=await api('/contents/'+STUDY_PATH,{method:'PUT',body:{message:'Save IB study progress',content:encode(snapshot),branch,...(studySHA?{sha:studySHA}:{})}});
