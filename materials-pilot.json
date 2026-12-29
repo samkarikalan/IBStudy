@@ -1,6 +1,6 @@
 {
   "format": "ibstudy-materials-pilot-v1",
-  "version": "2026-12-29.4",
+  "version": "2026-12-29.5",
   "reviewed": "2026-12-29",
   "syllabusCatalogVersion": "2026-12-28.1",
   "scope": {
@@ -415,7 +415,7 @@
       ],
       "studyPack": {
         "format": "ibstudy-subject-study-pack-v1",
-        "version": "2026-12-29.2",
+        "version": "2026-12-29.3",
         "subject": "English A: Language and Literature SL",
         "reviewed": "2026-12-29",
         "intakeAim": "May 2028 IB exams",
@@ -635,7 +635,10 @@
             "notes": [
               "Begin with genre, likely audience, intended outcome and context. Treat them as hypotheses that you test against text evidence.",
               "A topic tells what a text is about; purpose explains what the creator wants an audience to think, feel or do.",
-              "Avoid assuming all readers react identically. Explain a plausible effect grounded in specific wording."
+              "Avoid assuming all readers react identically. Explain a plausible effect grounded in specific wording.",
+              "Useful verbs: positions, persuades, reassures, urges, appeals to, challenges. Tone adjectives: reassuring, urgent, authoritative, inclusive.",
+              "Model sentence: The inclusive pronoun ‘we’ positions commuters as participants in a shared responsibility.",
+              "Mark-improvement tip: Identify the likely audience and explain which specific choice suits that audience; do not simply state ‘the writer persuades people’."
             ],
             "exercises": [
               {
@@ -645,6 +648,10 @@
               {
                 "q": "Rewrite 'The text is about recycling' as a purpose statement.",
                 "answer": "It urges readers to separate household waste by presenting recycling as a manageable everyday responsibility."
+              },
+              {
+                "q": "Improve ‘The author tells people to help’ using the phrase ‘Together, we can keep our streets clean’.",
+                "answer": "The inclusive pronoun ‘we’ and collective adverb ‘together’ frame street cleanliness as a shared civic responsibility, encouraging residents to participate."
               }
             ],
             "resourceIds": [
@@ -669,7 +676,10 @@
             "notes": [
               "Track shifts in tone, contrast, repeated words, pronouns and sentence length. Identify patterns rather than isolated features.",
               "Visual order can direct attention: relative size, position, contrast, framing, and white space. Explain how visuals and written text interact.",
-              "Use specific evidence, explain its effect and connect it to the guiding question."
+              "Use specific evidence, explain its effect and connect it to the guiding question.",
+              "Useful verbs: foregrounds, juxtaposes, reinforces, evokes, emphasizes, undermines. Tone adjectives: ironic, accusatory, playful, sombre, emphatic.",
+              "Model sentence: The stark contrast between the oversized headline and the small figure foregrounds the character’s vulnerability.",
+              "Mark-improvement tip: Explain how two choices work together, such as image size and wording; avoid listing techniques without interpreting them."
             ],
             "exercises": [
               {
@@ -679,6 +689,10 @@
               {
                 "q": "Explain why 'we can' differs from 'you must' in a campaign.",
                 "answer": "The inclusive pronoun and possibility suggest cooperation; the second-person obligation assigns a duty and creates a more commanding tone."
+              },
+              {
+                "q": "A poster features a large red ‘ACT NOW’ above a small image of a dry river. Write one analytical sentence.",
+                "answer": "The prominent imperative ‘ACT NOW’ reinforces the visual evidence of a dry river, presenting environmental action as immediate rather than optional."
               }
             ],
             "resourceIds": [
@@ -705,7 +719,10 @@
             "notes": [
               "A thesis answers the question and sets out a relationship between several choices and the overall purpose.",
               "A body paragraph should make a claim, examine precise evidence, explain how the technique works and connect back to the argument.",
-              "A conclusion synthesizes what the analysis has established instead of adding a list of new devices."
+              "A conclusion synthesizes what the analysis has established instead of adding a list of new devices.",
+              "Useful verbs: constructs, frames, establishes, develops, qualifies, reinforces. Academic adjectives: coherent, nuanced, compelling, explicit, implicit.",
+              "Sentence structure: By [specific choice], the creator [analytical verb] [meaning], thereby [connection to the purpose or question]. Adapt it instead of repeating it mechanically.",
+              "Mark-improvement tip: Use a claim, short evidence, analysis of the choice, and a link to the guiding question. Check that every paragraph advances the thesis."
             ],
             "exercises": [
               {
@@ -715,6 +732,10 @@
               {
                 "q": "Plan three paragraphs for a persuasive leaflet.",
                 "answer": "Possible sequence: problem framing through contrast; establishment of trust through concrete evidence; direct call to action and layout. Adapt to the actual text."
+              },
+              {
+                "q": "Improve ‘The text uses a question. It is effective’ using ‘What will you leave behind?’",
+                "answer": "The direct rhetorical question ‘What will you leave behind?’ invites readers to consider their personal responsibility for future consequences, strengthening the appeal to act."
               }
             ],
             "resourceIds": [
@@ -740,7 +761,10 @@
             "notes": [
               "Distinguish the author from narrator or speaker. A narrator may withhold, misunderstand or reinterpret events.",
               "Setting can create social constraints as well as atmosphere. Characterization can emerge through actions, dialogue, contrasts and changes.",
-              "A symbol gathers significance through context and repetition; do not assign a fixed meaning without evidence."
+              "A symbol gathers significance through context and repetition; do not assign a fixed meaning without evidence.",
+              "Useful verbs: characterizes, foreshadows, symbolizes, complicates, subverts, exposes. Descriptive adjectives: ominous, nostalgic, ambivalent, restrained, alienated.",
+              "Model sentence: The recurring image of a closed window symbolizes the character’s constrained freedom, if its contexts consistently support that reading.",
+              "Mark-improvement tip: Distinguish narrator from author and support symbolic interpretations using at least two relevant moments where possible."
             ],
             "exercises": [
               {
@@ -750,6 +774,10 @@
               {
                 "q": "How might a first-person narrative affect a reader's judgments?",
                 "answer": "Readers have access to the narrator's perceptions but limited access to other viewpoints, allowing the text to create sympathy, uncertainty or bias."
+              },
+              {
+                "q": "A fictional narrator repeatedly insists ‘I remember everything’ but contradicts earlier details. Explain the effect.",
+                "answer": "The contradiction undermines the narrator’s confident assertion, creating an unreliable perspective and inviting readers to question the account."
               }
             ],
             "resourceIds": [
@@ -774,7 +802,10 @@
             "notes": [
               "Select the question where you have relevant evidence from both works.",
               "Organize by shared ideas or techniques, not two isolated book reports. Compare both similarity and meaningful difference.",
-              "Build an evidence matrix: moment, choice, interpretation, link to question, comparative connection."
+              "Build an evidence matrix: moment, choice, interpretation, link to question, comparative connection.",
+              "Useful verbs: parallels, diverges from, contrasts, echoes, reconfigures, challenges. Comparison phrases: similarly, whereas, by contrast, in both works, to a different extent.",
+              "Model sentence: While both writers expose social exclusion, one foregrounds public conflict whereas the other conveys isolation through private reflection.",
+              "Mark-improvement tip: Compare specific authorial choices and their effects, not just similar themes. Use evidence from both studied works in each major argument where appropriate."
             ],
             "exercises": [
               {
@@ -784,6 +815,10 @@
               {
                 "q": "A paragraph summarizes work A then work B. What is missing?",
                 "answer": "An explicit relationship between the two examples, a comparison of authorial choices and a link to the argument."
+              },
+              {
+                "q": "Rewrite ‘Both books are about power, but they are different’ as an analytical comparison without inventing evidence.",
+                "answer": "Both works explore power, but a strong thesis should specify how each author constructs it through actual choices, such as contrasting perspectives or characterization. Insert accurate evidence from the two studied works."
               }
             ],
             "resourceIds": [
@@ -811,7 +846,10 @@
             "notes": [
               "A suitable global issue is meaningful beyond a single local context and has concrete effects on ordinary lives. Narrow broad themes into a specific issue.",
               "Analyze the selected extract and relevant choices in the whole literary work or non-literary body of work.",
-              "Practice explaining ideas aloud without memorizing a script; use texts different from the submitted oral for drills."
+              "Practice explaining ideas aloud without memorizing a script; use texts different from the submitted oral for drills.",
+              "Useful verbs: interrogates, critiques, marginalizes, legitimizes, reveals, perpetuates. Analytical adjectives: systemic, restrictive, exclusionary, pervasive, dehumanizing (only if justified).",
+              "Oral signposts: ‘This choice is significant because…’, ‘Beyond the extract…’, ‘A parallel can be seen in…’, ‘Returning to the global issue…’.",
+              "Mark-improvement tip: Explain the relationship between a precise textual choice and the global issue. Maintain balanced coverage of the literary and non-literary material."
             ],
             "exercises": [
               {
@@ -821,6 +859,10 @@
               {
                 "q": "What does moving from extract to whole work accomplish?",
                 "answer": "It shows that an interpretation is sustained by patterns and choices elsewhere, rather than based on an isolated line."
+              },
+              {
+                "q": "Improve ‘This shows inequality’ for a fictional poster that gives larger speaking space to one group than another.",
+                "answer": "The unequal allocation of visual space foregrounds one group’s authority and marginalizes the other, suggesting how representation can reinforce unequal power."
               }
             ],
             "resourceIds": [
@@ -848,7 +890,10 @@
             "notes": [
               "Use analytical verbs such as frames, contrasts, foregrounds, qualifies and challenges according to their actual meaning.",
               "After drafting, underline claims and check that evidence supports them. Avoid unsupported claims about author intention.",
-              "Keep quotations short and accurate; for Paper 2 practise accurate references to scenes and choices."
+              "Keep quotations short and accurate; for Paper 2 practise accurate references to scenes and choices.",
+              "Useful precision upgrades: ‘shows’ → foregrounds, exposes, suggests or constructs; ‘makes’ → evokes, invites or reinforces; ‘good’ → coherent, persuasive or nuanced (choose by meaning).",
+              "Cautious analysis: ‘suggests’, ‘may imply’, ‘invites the reader to’, ‘can be interpreted as’. Strong claims still need evidence; do not use uncertainty to avoid a clear argument.",
+              "Mark-improvement tip: Prefer precise, natural language to unnecessarily complicated words. Check subject–verb agreement, tense, quotation integration and clarity."
             ],
             "exercises": [
               {
@@ -858,6 +903,10 @@
               {
                 "q": "Replace 'The author shows many things' with a focused statement.",
                 "answer": "The narrative contrast between public celebration and private silence exposes the character's isolation."
+              },
+              {
+                "q": "Replace vague language in ‘The author uses good words and makes the reader feel bad’ for a fictional description of a deserted playground.",
+                "answer": "The restrained description of the deserted playground evokes a sense of loss, inviting readers to consider the absence of community life."
               }
             ],
             "resourceIds": [
@@ -886,7 +935,10 @@
             "notes": [
               "Suggested Paper 1 allocation: 10 minutes reading and planning, 60 writing, 5 reviewing. Suggested Paper 2: 15 planning, 80 writing, 10 reviewing. These allocations are optional.",
               "Record marks by criterion, not only total. Rework one weak paragraph and ask a teacher for feedback before treating a score as reliable.",
-              "Practice marks and percentages do not automatically translate to an IB grade; grade boundaries vary."
+              "Practice marks and percentages do not automatically translate to an IB grade; grade boundaries vary.",
+              "Useful review verbs: substantiate, refine, synthesize, clarify, evaluate. Linking phrases: consequently, nevertheless, more specifically, ultimately (only where the logical relationship fits).",
+              "Final review checklist: answer the question; support interpretations with specific evidence; explain how choices create meaning; organize paragraphs logically; check accuracy and register.",
+              "Mark-improvement tip: Fix one recurring weakness per timed practice, then compare feedback on the same criterion. Vocabulary alone does not guarantee a higher grade."
             ],
             "exercises": [
               {
@@ -896,6 +948,10 @@
               {
                 "q": "A Paper 2 essay has strong summaries but weak comparison. What should improve?",
                 "answer": "B2 comparative analysis: explicitly connect the two works' choices and effects under each main argument."
+              },
+              {
+                "q": "Your essay includes five device names but little explanation. What should you change first?",
+                "answer": "Choose the most relevant examples, explain how each specific choice creates meaning and connect that effect to the question. Replace device listing with analysis."
               }
             ],
             "resourceIds": [
@@ -1133,6 +1189,126 @@
             "id": "eng-fc-18",
             "front": "Evidence",
             "back": "Specific textual details or accurate references supporting a claim."
+          },
+          {
+            "id": "eng-fc-19",
+            "front": "Positions (verb)",
+            "back": "Presents a subject or audience in a particular role. Example: The inclusive pronoun positions readers as collaborators."
+          },
+          {
+            "id": "eng-fc-20",
+            "front": "Foregrounds (verb)",
+            "back": "Makes something particularly prominent. Example: The headline foregrounds the urgency of the issue."
+          },
+          {
+            "id": "eng-fc-21",
+            "front": "Juxtaposes (verb)",
+            "back": "Places elements side by side to highlight a relationship. Example: The poster juxtaposes luxury and scarcity."
+          },
+          {
+            "id": "eng-fc-22",
+            "front": "Reinforces (verb)",
+            "back": "Strengthens an existing message or idea. Example: Repetition reinforces the appeal to act."
+          },
+          {
+            "id": "eng-fc-23",
+            "front": "Evokes (verb)",
+            "back": "Calls up a feeling, image or association. Example: The quiet setting evokes loneliness."
+          },
+          {
+            "id": "eng-fc-24",
+            "front": "Undermines (verb)",
+            "back": "Weakens credibility, authority or an assumption. Example: The contradiction undermines the narrator’s confidence."
+          },
+          {
+            "id": "eng-fc-25",
+            "front": "Frames (verb)",
+            "back": "Presents something from a particular perspective. Example: The slogan frames recycling as a civic duty."
+          },
+          {
+            "id": "eng-fc-26",
+            "front": "Qualifies (verb)",
+            "back": "Limits or modifies a claim. Example: The final clause qualifies the narrator’s earlier certainty."
+          },
+          {
+            "id": "eng-fc-27",
+            "front": "Foreshadows (verb)",
+            "back": "Hints at a later development. Example: The recurring warning foreshadows the eventual conflict."
+          },
+          {
+            "id": "eng-fc-28",
+            "front": "Subverts (verb)",
+            "back": "Challenges or reverses an established expectation. Example: The unexpected ending subverts the convention of a heroic victory."
+          },
+          {
+            "id": "eng-fc-29",
+            "front": "Exposes (verb)",
+            "back": "Reveals something previously hidden or overlooked. Example: The contrast exposes the gap between promises and actions."
+          },
+          {
+            "id": "eng-fc-30",
+            "front": "Marginalizes (verb)",
+            "back": "Pushes a person or perspective to the edge of attention or power. Example: The layout marginalizes the smaller group’s voice."
+          },
+          {
+            "id": "eng-fc-31",
+            "front": "Nuanced (adjective)",
+            "back": "Recognizing subtle distinctions rather than oversimplifying. Example: A nuanced portrayal presents conflicting motives."
+          },
+          {
+            "id": "eng-fc-32",
+            "front": "Ambivalent (adjective)",
+            "back": "Expressing mixed or conflicting feelings. Example: The speaker’s ambivalent attitude emerges through alternating praise and criticism."
+          },
+          {
+            "id": "eng-fc-33",
+            "front": "Ominous (adjective)",
+            "back": "Suggesting that something threatening may occur. Example: The ominous silence anticipates conflict."
+          },
+          {
+            "id": "eng-fc-34",
+            "front": "Restrained (adjective)",
+            "back": "Controlled or understated. Example: The restrained diction conveys grief indirectly."
+          },
+          {
+            "id": "eng-fc-35",
+            "front": "Authoritative (adjective)",
+            "back": "Conveying confidence or authority. Example: The official register creates an authoritative tone."
+          },
+          {
+            "id": "eng-fc-36",
+            "front": "Accusatory (adjective)",
+            "back": "Suggesting blame. Example: The repeated ‘you’ creates an accusatory tone in the context of the complaint."
+          },
+          {
+            "id": "eng-fc-37",
+            "front": "Ironic (adjective)",
+            "back": "Involving a meaningful discrepancy between appearance, expectation or stated meaning and reality. Example: Praise of a visibly failed plan creates an ironic effect."
+          },
+          {
+            "id": "eng-fc-38",
+            "front": "Sombre (adjective)",
+            "back": "Serious or subdued in mood. Example: Muted imagery contributes to a sombre atmosphere."
+          },
+          {
+            "id": "eng-fc-39",
+            "front": "Whereas (comparison connector)",
+            "back": "Introduces a contrast. Example: One narrator speaks openly, whereas the other withholds information."
+          },
+          {
+            "id": "eng-fc-40",
+            "front": "Nevertheless (contrast connector)",
+            "back": "Introduces a point despite what preceded it. Example: The speaker appears confident; nevertheless, the repeated hesitation complicates that impression."
+          },
+          {
+            "id": "eng-fc-41",
+            "front": "Consequently (cause–effect connector)",
+            "back": "Introduces a result that follows logically. Example: The headline dominates the layout; consequently, its warning becomes the most prominent message."
+          },
+          {
+            "id": "eng-fc-42",
+            "front": "Evidence → choice → meaning → purpose",
+            "back": "Name the precise evidence, explain the creator’s choice, interpret its effect and connect it to the task. This is a revision strategy, not a compulsory IB formula."
           }
         ],
         "studyPlan": {
