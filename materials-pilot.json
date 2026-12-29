@@ -1,6 +1,6 @@
 {
   "format": "ibstudy-materials-pilot-v1",
-  "version": "2026-12-29.5",
+  "version": "2026-12-29.6",
   "reviewed": "2026-12-29",
   "syllabusCatalogVersion": "2026-12-28.1",
   "scope": {
@@ -415,7 +415,7 @@
       ],
       "studyPack": {
         "format": "ibstudy-subject-study-pack-v1",
-        "version": "2026-12-29.3",
+        "version": "2026-12-29.4",
         "subject": "English A: Language and Literature SL",
         "reviewed": "2026-12-29",
         "intakeAim": "May 2028 IB exams",
@@ -1309,6 +1309,510 @@
             "id": "eng-fc-42",
             "front": "Evidence → choice → meaning → purpose",
             "back": "Name the precise evidence, explain the creator’s choice, interpret its effect and connect it to the task. This is a revision strategy, not a compulsory IB formula."
+          },
+          {
+            "id": "eng-week-01-1",
+            "front": "positions",
+            "category": "Verbs",
+            "meaning": "Presents someone in a particular role.",
+            "example": "The inclusive slogan positions commuters as responsible citizens.",
+            "back": "Meaning: Presents someone in a particular role.\nExample: The inclusive slogan positions commuters as responsible citizens."
+          },
+          {
+            "id": "eng-week-01-2",
+            "front": "register",
+            "category": "Nouns",
+            "meaning": "Style of language appropriate to a situation.",
+            "example": "The formal register establishes institutional authority.",
+            "back": "Meaning: Style of language appropriate to a situation.\nExample: The formal register establishes institutional authority."
+          },
+          {
+            "id": "eng-week-01-3",
+            "front": "explicitly",
+            "category": "Adverbs",
+            "meaning": "In a direct, clearly stated way.",
+            "example": "The notice explicitly requests cooperation.",
+            "back": "Meaning: In a direct, clearly stated way.\nExample: The notice explicitly requests cooperation."
+          },
+          {
+            "id": "eng-week-01-4",
+            "front": "inclusive",
+            "category": "Adjectives",
+            "meaning": "Welcoming or involving a group.",
+            "example": "The inclusive wording presents safety as a shared goal.",
+            "back": "Meaning: Welcoming or involving a group.\nExample: The inclusive wording presents safety as a shared goal."
+          },
+          {
+            "id": "eng-week-01-5",
+            "front": "through",
+            "category": "Prepositions",
+            "meaning": "Indicates a means or method.",
+            "example": "The notice builds trust through familiar language.",
+            "back": "Meaning: Indicates a means or method.\nExample: The notice builds trust through familiar language."
+          },
+          {
+            "id": "eng-week-01-6",
+            "front": "because",
+            "category": "Conjunctions",
+            "meaning": "Introduces a reason.",
+            "example": "The instruction is accessible because it uses familiar vocabulary.",
+            "back": "Meaning: Introduces a reason.\nExample: The instruction is accessible because it uses familiar vocabulary."
+          },
+          {
+            "id": "eng-week-01-7",
+            "front": "we",
+            "category": "Pronouns",
+            "meaning": "First-person plural subject pronoun; can construct a collective identity.",
+            "example": "‘We’ suggests that the campaign includes its audience.",
+            "back": "Meaning: First-person plural subject pronoun; can construct a collective identity.\nExample: ‘We’ suggests that the campaign includes its audience."
+          },
+          {
+            "id": "eng-week-02-1",
+            "front": "juxtaposes",
+            "category": "Verbs",
+            "meaning": "Places elements together to draw attention to their relationship.",
+            "example": "The poster juxtaposes a crowded street with an empty park.",
+            "back": "Meaning: Places elements together to draw attention to their relationship.\nExample: The poster juxtaposes a crowded street with an empty park."
+          },
+          {
+            "id": "eng-week-02-2",
+            "front": "contrast",
+            "category": "Nouns",
+            "meaning": "A noticeable difference between elements.",
+            "example": "The contrast in size draws attention to the headline.",
+            "back": "Meaning: A noticeable difference between elements.\nExample: The contrast in size draws attention to the headline."
+          },
+          {
+            "id": "eng-week-02-3",
+            "front": "deliberately",
+            "category": "Adverbs",
+            "meaning": "Intentionally; use only when the evidence supports the inference.",
+            "example": "The designer appears to deliberately isolate the slogan.",
+            "back": "Meaning: Intentionally; use only when the evidence supports the inference.\nExample: The designer appears to deliberately isolate the slogan."
+          },
+          {
+            "id": "eng-week-02-4",
+            "front": "striking",
+            "category": "Adjectives",
+            "meaning": "Especially noticeable or attention-grabbing.",
+            "example": "The striking colour contrast draws the eye to the warning.",
+            "back": "Meaning: Especially noticeable or attention-grabbing.\nExample: The striking colour contrast draws the eye to the warning."
+          },
+          {
+            "id": "eng-week-02-5",
+            "front": "beneath",
+            "category": "Prepositions",
+            "meaning": "Indicates position below something.",
+            "example": "The caption beneath the photograph anchors its interpretation.",
+            "back": "Meaning: Indicates position below something.\nExample: The caption beneath the photograph anchors its interpretation."
+          },
+          {
+            "id": "eng-week-02-6",
+            "front": "although",
+            "category": "Conjunctions",
+            "meaning": "Introduces a concession.",
+            "example": "Although the image is playful, the warning is serious.",
+            "back": "Meaning: Introduces a concession.\nExample: Although the image is playful, the warning is serious."
+          },
+          {
+            "id": "eng-week-02-7",
+            "front": "you",
+            "category": "Pronouns",
+            "meaning": "Second-person pronoun; can address readers directly.",
+            "example": "‘You’ makes the appeal feel personal.",
+            "back": "Meaning: Second-person pronoun; can address readers directly.\nExample: ‘You’ makes the appeal feel personal."
+          },
+          {
+            "id": "eng-week-03-1",
+            "front": "foregrounds",
+            "category": "Verbs",
+            "meaning": "Makes an idea especially prominent.",
+            "example": "The repeated phrase foregrounds the speaker’s concern.",
+            "back": "Meaning: Makes an idea especially prominent.\nExample: The repeated phrase foregrounds the speaker’s concern."
+          },
+          {
+            "id": "eng-week-03-2",
+            "front": "thesis",
+            "category": "Nouns",
+            "meaning": "A main argument or interpretive claim.",
+            "example": "The thesis connects language choices to the overall purpose.",
+            "back": "Meaning: A main argument or interpretive claim.\nExample: The thesis connects language choices to the overall purpose."
+          },
+          {
+            "id": "eng-week-03-3",
+            "front": "implicitly",
+            "category": "Adverbs",
+            "meaning": "In a way that is suggested rather than directly stated.",
+            "example": "The contrast implicitly questions the policy.",
+            "back": "Meaning: In a way that is suggested rather than directly stated.\nExample: The contrast implicitly questions the policy."
+          },
+          {
+            "id": "eng-week-03-4",
+            "front": "coherent",
+            "category": "Adjectives",
+            "meaning": "Logically connected and consistent.",
+            "example": "A coherent argument links each paragraph to the thesis.",
+            "back": "Meaning: Logically connected and consistent.\nExample: A coherent argument links each paragraph to the thesis."
+          },
+          {
+            "id": "eng-week-03-5",
+            "front": "within",
+            "category": "Prepositions",
+            "meaning": "Indicates location or inclusion in a boundary.",
+            "example": "Within the opening paragraph, the contrast establishes tension.",
+            "back": "Meaning: Indicates location or inclusion in a boundary.\nExample: Within the opening paragraph, the contrast establishes tension."
+          },
+          {
+            "id": "eng-week-03-6",
+            "front": "while",
+            "category": "Conjunctions",
+            "meaning": "Can connect contrasting ideas.",
+            "example": "While the headline creates urgency, the caption offers reassurance.",
+            "back": "Meaning: Can connect contrasting ideas.\nExample: While the headline creates urgency, the caption offers reassurance."
+          },
+          {
+            "id": "eng-week-03-7",
+            "front": "this",
+            "category": "Pronouns",
+            "meaning": "Demonstrative pronoun when used independently; name its referent clearly.",
+            "example": "The speaker repeats the warning; this reinforces urgency. Here ‘this’ refers to the repetition.",
+            "back": "Meaning: Demonstrative pronoun when used independently; name its referent clearly.\nExample: The speaker repeats the warning; this reinforces urgency. Here ‘this’ refers to the repetition."
+          },
+          {
+            "id": "eng-week-04-1",
+            "front": "foreshadows",
+            "category": "Verbs",
+            "meaning": "Hints at a later development.",
+            "example": "The repeated warning foreshadows the conflict.",
+            "back": "Meaning: Hints at a later development.\nExample: The repeated warning foreshadows the conflict."
+          },
+          {
+            "id": "eng-week-04-2",
+            "front": "motif",
+            "category": "Nouns",
+            "meaning": "A recurring element that contributes to meaning.",
+            "example": "The window becomes a motif associated with freedom.",
+            "back": "Meaning: A recurring element that contributes to meaning.\nExample: The window becomes a motif associated with freedom."
+          },
+          {
+            "id": "eng-week-04-3",
+            "front": "subtly",
+            "category": "Adverbs",
+            "meaning": "In a delicate or not immediately obvious manner.",
+            "example": "The changing imagery subtly reveals the narrator’s doubts.",
+            "back": "Meaning: In a delicate or not immediately obvious manner.\nExample: The changing imagery subtly reveals the narrator’s doubts."
+          },
+          {
+            "id": "eng-week-04-4",
+            "front": "ambivalent",
+            "category": "Adjectives",
+            "meaning": "Having mixed or conflicting feelings.",
+            "example": "The speaker’s ambivalent response complicates the ending.",
+            "back": "Meaning: Having mixed or conflicting feelings.\nExample: The speaker’s ambivalent response complicates the ending."
+          },
+          {
+            "id": "eng-week-04-5",
+            "front": "throughout",
+            "category": "Prepositions",
+            "meaning": "Across the whole extent or duration of something.",
+            "example": "Throughout the narrative, the locked gate recurs.",
+            "back": "Meaning: Across the whole extent or duration of something.\nExample: Throughout the narrative, the locked gate recurs."
+          },
+          {
+            "id": "eng-week-04-6",
+            "front": "yet",
+            "category": "Conjunctions",
+            "meaning": "Coordinates contrasting independent clauses.",
+            "example": "The narrator claims certainty, yet the details contradict that claim.",
+            "back": "Meaning: Coordinates contrasting independent clauses.\nExample: The narrator claims certainty, yet the details contradict that claim."
+          },
+          {
+            "id": "eng-week-04-7",
+            "front": "who",
+            "category": "Pronouns",
+            "meaning": "Relative pronoun that refers to a person.",
+            "example": "The narrator, who misunderstands the event, offers a limited perspective.",
+            "back": "Meaning: Relative pronoun that refers to a person.\nExample: The narrator, who misunderstands the event, offers a limited perspective."
+          },
+          {
+            "id": "eng-week-05-1",
+            "front": "parallels",
+            "category": "Verbs",
+            "meaning": "Shows a meaningful correspondence.",
+            "example": "The second work parallels the first in its portrayal of isolation.",
+            "back": "Meaning: Shows a meaningful correspondence.\nExample: The second work parallels the first in its portrayal of isolation."
+          },
+          {
+            "id": "eng-week-05-2",
+            "front": "divergence",
+            "category": "Nouns",
+            "meaning": "A difference or departure from a common pattern.",
+            "example": "Their divergence in narrative perspective shapes the comparison.",
+            "back": "Meaning: A difference or departure from a common pattern.\nExample: Their divergence in narrative perspective shapes the comparison."
+          },
+          {
+            "id": "eng-week-05-3",
+            "front": "similarly",
+            "category": "Adverbs",
+            "meaning": "In a comparable way.",
+            "example": "Similarly, the second writer uses silence to suggest isolation.",
+            "back": "Meaning: In a comparable way.\nExample: Similarly, the second writer uses silence to suggest isolation."
+          },
+          {
+            "id": "eng-week-05-4",
+            "front": "distinct",
+            "category": "Adjectives",
+            "meaning": "Clearly different or separate.",
+            "example": "The works offer distinct interpretations of belonging.",
+            "back": "Meaning: Clearly different or separate.\nExample: The works offer distinct interpretations of belonging."
+          },
+          {
+            "id": "eng-week-05-5",
+            "front": "unlike",
+            "category": "Prepositions",
+            "meaning": "Indicates difference from something or someone.",
+            "example": "Unlike the first narrator, the second reveals her doubts openly.",
+            "back": "Meaning: Indicates difference from something or someone.\nExample: Unlike the first narrator, the second reveals her doubts openly."
+          },
+          {
+            "id": "eng-week-05-6",
+            "front": "whereas",
+            "category": "Conjunctions",
+            "meaning": "Introduces a contrast between clauses.",
+            "example": "One writer uses public conflict, whereas the other uses private reflection.",
+            "back": "Meaning: Introduces a contrast between clauses.\nExample: One writer uses public conflict, whereas the other uses private reflection."
+          },
+          {
+            "id": "eng-week-05-7",
+            "front": "both",
+            "category": "Pronouns",
+            "meaning": "Indefinite pronoun when standing in for two things.",
+            "example": "Both explore belonging, but their techniques differ. Here ‘both’ refers to the two works.",
+            "back": "Meaning: Indefinite pronoun when standing in for two things.\nExample: Both explore belonging, but their techniques differ. Here ‘both’ refers to the two works."
+          },
+          {
+            "id": "eng-week-06-1",
+            "front": "critiques",
+            "category": "Verbs",
+            "meaning": "Examines and challenges assumptions or practices.",
+            "example": "The text critiques the unequal distribution of authority.",
+            "back": "Meaning: Examines and challenges assumptions or practices.\nExample: The text critiques the unequal distribution of authority."
+          },
+          {
+            "id": "eng-week-06-2",
+            "front": "marginalization",
+            "category": "Nouns",
+            "meaning": "The process of excluding a person or group from influence.",
+            "example": "The composition suggests the marginalization of an overlooked group.",
+            "back": "Meaning: The process of excluding a person or group from influence.\nExample: The composition suggests the marginalization of an overlooked group."
+          },
+          {
+            "id": "eng-week-06-3",
+            "front": "systematically",
+            "category": "Adverbs",
+            "meaning": "In an organized, patterned manner.",
+            "example": "The report systematically excludes opposing viewpoints.",
+            "back": "Meaning: In an organized, patterned manner.\nExample: The report systematically excludes opposing viewpoints."
+          },
+          {
+            "id": "eng-week-06-4",
+            "front": "pervasive",
+            "category": "Adjectives",
+            "meaning": "Spread widely through a setting or situation.",
+            "example": "The imagery suggests a pervasive sense of exclusion.",
+            "back": "Meaning: Spread widely through a setting or situation.\nExample: The imagery suggests a pervasive sense of exclusion."
+          },
+          {
+            "id": "eng-week-06-5",
+            "front": "across",
+            "category": "Prepositions",
+            "meaning": "Indicates movement or extent over multiple places or parts.",
+            "example": "The global issue develops across the body of work.",
+            "back": "Meaning: Indicates movement or extent over multiple places or parts.\nExample: The global issue develops across the body of work."
+          },
+          {
+            "id": "eng-week-06-6",
+            "front": "since",
+            "category": "Conjunctions",
+            "meaning": "Introduces a reason in this use.",
+            "example": "The pattern is significant since it recurs beyond the extract.",
+            "back": "Meaning: Introduces a reason in this use.\nExample: The pattern is significant since it recurs beyond the extract."
+          },
+          {
+            "id": "eng-week-06-7",
+            "front": "they",
+            "category": "Pronouns",
+            "meaning": "Third-person plural pronoun; can refer to groups.",
+            "example": "‘They’ may create distance when the speaker contrasts it with ‘we’.",
+            "back": "Meaning: Third-person plural pronoun; can refer to groups.\nExample: ‘They’ may create distance when the speaker contrasts it with ‘we’."
+          },
+          {
+            "id": "eng-week-07-1",
+            "front": "qualifies",
+            "category": "Verbs",
+            "meaning": "Limits or adds a condition to a claim.",
+            "example": "The final clause qualifies the initial promise.",
+            "back": "Meaning: Limits or adds a condition to a claim.\nExample: The final clause qualifies the initial promise."
+          },
+          {
+            "id": "eng-week-07-2",
+            "front": "connotation",
+            "category": "Nouns",
+            "meaning": "A suggested association beyond literal meaning.",
+            "example": "The word ‘home’ carries connotations of belonging.",
+            "back": "Meaning: A suggested association beyond literal meaning.\nExample: The word ‘home’ carries connotations of belonging."
+          },
+          {
+            "id": "eng-week-07-3",
+            "front": "precisely",
+            "category": "Adverbs",
+            "meaning": "With exactness.",
+            "example": "The quotation precisely identifies the speaker’s change in attitude.",
+            "back": "Meaning: With exactness.\nExample: The quotation precisely identifies the speaker’s change in attitude."
+          },
+          {
+            "id": "eng-week-07-4",
+            "front": "nuanced",
+            "category": "Adjectives",
+            "meaning": "Recognizing subtle distinctions and complexities.",
+            "example": "The conflicting images create a nuanced portrayal of identity.",
+            "back": "Meaning: Recognizing subtle distinctions and complexities.\nExample: The conflicting images create a nuanced portrayal of identity."
+          },
+          {
+            "id": "eng-week-07-5",
+            "front": "despite",
+            "category": "Prepositions",
+            "meaning": "Indicates concession before a noun or noun phrase.",
+            "example": "Despite the cheerful image, the caption conveys anxiety.",
+            "back": "Meaning: Indicates concession before a noun or noun phrase.\nExample: Despite the cheerful image, the caption conveys anxiety."
+          },
+          {
+            "id": "eng-week-07-6",
+            "front": "unless",
+            "category": "Conjunctions",
+            "meaning": "Introduces a condition or exception.",
+            "example": "An interpretation is weak unless evidence supports it.",
+            "back": "Meaning: Introduces a condition or exception.\nExample: An interpretation is weak unless evidence supports it."
+          },
+          {
+            "id": "eng-week-07-7",
+            "front": "which",
+            "category": "Pronouns",
+            "meaning": "Relative pronoun that can refer to things or an earlier clause.",
+            "example": "The image, which dominates the layout, reinforces the warning.",
+            "back": "Meaning: Relative pronoun that can refer to things or an earlier clause.\nExample: The image, which dominates the layout, reinforces the warning."
+          },
+          {
+            "id": "eng-week-08-1",
+            "front": "evaluates",
+            "category": "Verbs",
+            "meaning": "Makes a reasoned judgment about something.",
+            "example": "The response evaluates the effectiveness of the visual contrast.",
+            "back": "Meaning: Makes a reasoned judgment about something.\nExample: The response evaluates the effectiveness of the visual contrast."
+          },
+          {
+            "id": "eng-week-08-2",
+            "front": "cohesion",
+            "category": "Nouns",
+            "meaning": "The linking of elements into a connected whole.",
+            "example": "Clear transitions improve cohesion between paragraphs.",
+            "back": "Meaning: The linking of elements into a connected whole.\nExample: Clear transitions improve cohesion between paragraphs."
+          },
+          {
+            "id": "eng-week-08-3",
+            "front": "consequently",
+            "category": "Adverbs",
+            "meaning": "Introduces a result; a linking adverb, not a conjunction.",
+            "example": "The evidence is specific; consequently, the claim is easier to justify.",
+            "back": "Meaning: Introduces a result; a linking adverb, not a conjunction.\nExample: The evidence is specific; consequently, the claim is easier to justify."
+          },
+          {
+            "id": "eng-week-08-4",
+            "front": "substantiated",
+            "category": "Adjectives",
+            "meaning": "Supported by evidence.",
+            "example": "A substantiated interpretation is more convincing than a generalization.",
+            "back": "Meaning: Supported by evidence.\nExample: A substantiated interpretation is more convincing than a generalization."
+          },
+          {
+            "id": "eng-week-08-5",
+            "front": "between",
+            "category": "Prepositions",
+            "meaning": "Indicates a relationship involving distinct elements.",
+            "example": "The tension between image and caption creates irony.",
+            "back": "Meaning: Indicates a relationship involving distinct elements.\nExample: The tension between image and caption creates irony."
+          },
+          {
+            "id": "eng-week-08-6",
+            "front": "if",
+            "category": "Conjunctions",
+            "meaning": "Introduces a condition.",
+            "example": "The claim is convincing if the evidence directly supports it.",
+            "back": "Meaning: Introduces a condition.\nExample: The claim is convincing if the evidence directly supports it."
+          },
+          {
+            "id": "eng-week-08-7",
+            "front": "it",
+            "category": "Pronouns",
+            "meaning": "Third-person singular pronoun; ensure its referent is clear.",
+            "example": "The headline sets the tone; it also establishes the main appeal.",
+            "back": "Meaning: Third-person singular pronoun; ensure its referent is clear.\nExample: The headline sets the tone; it also establishes the main appeal."
+          },
+          {
+            "id": "eng-week-09-1",
+            "front": "synthesizes",
+            "category": "Verbs",
+            "meaning": "Combines ideas into a coherent whole.",
+            "example": "The conclusion synthesizes the essay’s main findings.",
+            "back": "Meaning: Combines ideas into a coherent whole.\nExample: The conclusion synthesizes the essay’s main findings."
+          },
+          {
+            "id": "eng-week-09-2",
+            "front": "insight",
+            "category": "Nouns",
+            "meaning": "A clear or perceptive understanding.",
+            "example": "The comparison offers insight into the writers’ different approaches.",
+            "back": "Meaning: A clear or perceptive understanding.\nExample: The comparison offers insight into the writers’ different approaches."
+          },
+          {
+            "id": "eng-week-09-3",
+            "front": "ultimately",
+            "category": "Adverbs",
+            "meaning": "In the end or at the most fundamental level.",
+            "example": "Ultimately, the recurring motif connects personal loss with social change.",
+            "back": "Meaning: In the end or at the most fundamental level.\nExample: Ultimately, the recurring motif connects personal loss with social change."
+          },
+          {
+            "id": "eng-week-09-4",
+            "front": "perceptive",
+            "category": "Adjectives",
+            "meaning": "Showing thoughtful understanding of subtle details.",
+            "example": "A perceptive analysis addresses the tension between the two images.",
+            "back": "Meaning: Showing thoughtful understanding of subtle details.\nExample: A perceptive analysis addresses the tension between the two images."
+          },
+          {
+            "id": "eng-week-09-5",
+            "front": "beyond",
+            "category": "Prepositions",
+            "meaning": "Indicates going further than a limit or boundary.",
+            "example": "The interpretation moves beyond the literal meaning of the image.",
+            "back": "Meaning: Indicates going further than a limit or boundary.\nExample: The interpretation moves beyond the literal meaning of the image."
+          },
+          {
+            "id": "eng-week-09-6",
+            "front": "and",
+            "category": "Conjunctions",
+            "meaning": "Joins words, phrases or clauses of equal grammatical status.",
+            "example": "The headline creates urgency, and the image emphasizes loss.",
+            "back": "Meaning: Joins words, phrases or clauses of equal grammatical status.\nExample: The headline creates urgency, and the image emphasizes loss."
+          },
+          {
+            "id": "eng-week-09-7",
+            "front": "those",
+            "category": "Pronouns",
+            "meaning": "Demonstrative pronoun when standing alone for plural things.",
+            "example": "The first work’s images are intimate; those in the second are public.",
+            "back": "Meaning: Demonstrative pronoun when standing alone for plural things.\nExample: The first work’s images are intimate; those in the second are public."
           }
         ],
         "studyPlan": {
@@ -1324,6 +1828,20 @@
               ],
               "practiceIds": [
                 "eng-p1-drill"
+              ],
+              "flashcardIds": [
+                "eng-week-01-1",
+                "eng-week-01-2",
+                "eng-week-01-3",
+                "eng-week-01-4",
+                "eng-week-01-5",
+                "eng-week-01-6",
+                "eng-week-01-7"
+              ],
+              "examTips": [
+                "Identify the likely audience, purpose and context from specific evidence, not guesses.",
+                "Replace ‘the writer wants to inform’ with a precise explanation of what the audience is encouraged to think or do.",
+                "Practise answering the guiding question in one clear thesis sentence."
               ]
             },
             {
@@ -1332,6 +1850,20 @@
               "lessonIds": [
                 "eng-l02",
                 "eng-l03"
+              ],
+              "flashcardIds": [
+                "eng-week-02-1",
+                "eng-week-02-2",
+                "eng-week-02-3",
+                "eng-week-02-4",
+                "eng-week-02-5",
+                "eng-week-02-6",
+                "eng-week-02-7"
+              ],
+              "examTips": [
+                "Explain the effect of a visual or linguistic choice rather than naming devices.",
+                "Use short, accurate quotations and connect image, layout and text where relevant.",
+                "Do not assume every reader has the same response; justify a plausible effect."
               ]
             },
             {
@@ -1339,6 +1871,20 @@
               "focus": "Literary evidence and form",
               "lessonIds": [
                 "eng-l04"
+              ],
+              "flashcardIds": [
+                "eng-week-03-1",
+                "eng-week-03-2",
+                "eng-week-03-3",
+                "eng-week-03-4",
+                "eng-week-03-5",
+                "eng-week-03-6",
+                "eng-week-03-7"
+              ],
+              "examTips": [
+                "Build each paragraph around an argument: claim, evidence, analysis, link.",
+                "Use a thesis that answers the guiding question, not a list of devices.",
+                "Avoid vague words such as ‘nice’ or ‘effective’ without explaining why."
               ]
             },
             {
@@ -1349,6 +1895,20 @@
               ],
               "practiceIds": [
                 "eng-p2-q1"
+              ],
+              "flashcardIds": [
+                "eng-week-04-1",
+                "eng-week-04-2",
+                "eng-week-04-3",
+                "eng-week-04-4",
+                "eng-week-04-5",
+                "eng-week-04-6",
+                "eng-week-04-7"
+              ],
+              "examTips": [
+                "Distinguish the author from the narrator or speaker.",
+                "Use relevant moments from the works actually studied in class.",
+                "Explain how form and recurring patterns create meaning; avoid plot summary."
               ]
             },
             {
@@ -1359,6 +1919,20 @@
               ],
               "practiceIds": [
                 "eng-io-drill"
+              ],
+              "flashcardIds": [
+                "eng-week-05-1",
+                "eng-week-05-2",
+                "eng-week-05-3",
+                "eng-week-05-4",
+                "eng-week-05-5",
+                "eng-week-05-6",
+                "eng-week-05-7"
+              ],
+              "examTips": [
+                "Compare both works under a shared argument rather than writing two separate summaries.",
+                "Explain similarities and differences in authorial choices and their effects.",
+                "Use accurate textual references from both works; do not invent quotations."
               ]
             },
             {
@@ -1369,6 +1943,20 @@
               ],
               "practiceIds": [
                 "eng-p2-q2"
+              ],
+              "flashcardIds": [
+                "eng-week-06-1",
+                "eng-week-06-2",
+                "eng-week-06-3",
+                "eng-week-06-4",
+                "eng-week-06-5",
+                "eng-week-06-6",
+                "eng-week-06-7"
+              ],
+              "examTips": [
+                "Narrow the global issue into a specific, supportable claim.",
+                "Connect precise extract details to patterns in the work and body of work.",
+                "Practise speaking from brief notes, with balanced coverage and clear signposting."
               ]
             },
             {
@@ -1379,6 +1967,20 @@
               ],
               "practiceIds": [
                 "eng-p1-mock"
+              ],
+              "flashcardIds": [
+                "eng-week-07-1",
+                "eng-week-07-2",
+                "eng-week-07-3",
+                "eng-week-07-4",
+                "eng-week-07-5",
+                "eng-week-07-6",
+                "eng-week-07-7"
+              ],
+              "examTips": [
+                "Select vocabulary by meaning, not complexity; maintain a natural academic register.",
+                "Check sentence boundaries, pronoun references and subject–verb agreement.",
+                "Revise vague claims into precise interpretations supported by evidence."
               ]
             },
             {
@@ -1386,12 +1988,40 @@
               "focus": "Timed comparative essay and revision",
               "practiceIds": [
                 "eng-p2-q3"
+              ],
+              "flashcardIds": [
+                "eng-week-08-1",
+                "eng-week-08-2",
+                "eng-week-08-3",
+                "eng-week-08-4",
+                "eng-week-08-5",
+                "eng-week-08-6",
+                "eng-week-08-7"
+              ],
+              "examTips": [
+                "Use a timed practice and reserve time to check your argument and language.",
+                "Review teacher feedback by criterion and correct one recurring weakness.",
+                "Check that each paragraph answers the question and explains the effect of evidence."
               ]
             },
             {
               "start": "2027-03-01",
               "focus": "Light revision; follow actual GIIS test scope and teacher instructions",
-              "practiceIds": []
+              "practiceIds": [],
+              "flashcardIds": [
+                "eng-week-09-1",
+                "eng-week-09-2",
+                "eng-week-09-3",
+                "eng-week-09-4",
+                "eng-week-09-5",
+                "eng-week-09-6",
+                "eng-week-09-7"
+              ],
+              "examTips": [
+                "Review your weakest completed practice first, rather than memorizing entire essays.",
+                "Use short retrieval sessions and write a new example sentence for difficult words.",
+                "Follow GIIS’s actual test format, prescribed texts and teacher instructions."
+              ]
             }
           ]
         },
