@@ -121,6 +121,13 @@ const Study=(()=>{
  };
  const flashDeck=p=>{const parent=packTrail.at(-1);return parent?.view==='pack-week-flash'?weekCards(p,p.studyPlan.weeks.find(w=>w.start===parent.id)):p.flashcards};
  const component=(id)=>pack()?.assessment.components.find(c=>c.id===id);
+ const practiceCriteria=(item,p=pack())=>{
+  if(!item)return null;
+  const groups=item.markGroups;
+  if(Array.isArray(groups)&&groups.length&&groups.every(g=>Array.isArray(g)&&g.length===3&&typeof g[0]==='string'&&/^[a-z0-9_-]+$/i.test(g[0])&&typeof g[1]==='string'&&Number.isInteger(g[2])&&g[2]>0)&&new Set(groups.map(g=>g[0])).size===groups.length&&groups.reduce((sum,g)=>sum+g[2],0)===item.maxMarks)return {criteria:groups,maxMarks:item.maxMarks,custom:true};
+  const c=p?.assessment?.components?.find(x=>x.id===item.criteriaId);
+  return c&&item.component===c.id&&item.maxMarks===c.maxMarks&&c.criteria?.length?c:null;
+ };
  const packButton=(title,desc,action,id='')=>'<button class="module-card" data-study-action="'+esc(action)+'" data-pack-id="'+esc(id)+'"><span class="module-icon guide">'+icon('guide')+'</span><span class="module-text"><strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span></span><span class="chevron">›</span></button>';
  const packRow=(title,desc,action,id='')=>'<button class="study-topic-row" data-study-action="'+esc(action)+'" data-pack-id="'+esc(id)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(desc)+'</small></span><span class="chevron">›</span></button>';
  const paragraphs=(a)=>a.map(x=>'<p>'+esc(x)+'</p>').join('');
@@ -128,7 +135,7 @@ const Study=(()=>{
  const sourceList=rs=>rs.filter(x=>typeof x.url==='string'&&/^https:\/\//i.test(x.url)).map(x=>'<div class="pack-source"><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a><p class="hint">'+esc([x.access?.replaceAll('-',' '),x.note].filter(Boolean).join(' · '))+'</p></div>').join('');
  function packEntry(){
   const p=pack();
-  if(!p)return subjectId==='eng'&&materialsError?'<div class="card"><h3>Study materials unavailable</h3><p class="hint">'+esc(materialsError)+'</p><button class="button secondary full" data-study-action="refresh">Reload study data</button></div>':'';
+  if(!p)return (subjectId==='eng'||subjectId==='bio')&&materialsError?'<div class="card"><h3>Study materials unavailable</h3><p class="hint">'+esc(materialsError)+'</p><button class="button secondary full" data-study-action="refresh">Reload study data</button></div>':'';
   return '<div class="pack-entry">'+packButton('Study plan','January–March revision · '+p.lessons.filter(x=>done(x.id)).length+'/'+p.lessons.length+' lessons completed','pack-home')+'</div>';
  }
  function packGo(v,id=''){packTrail.push({view,id:packId});view=v;packId=id;repaint()}
@@ -142,7 +149,14 @@ const Study=(()=>{
  function packResults(p){
   const results=p.practice.flatMap(x=>packRecord(x.id).attempts.map(a=>({...a,title:x.title,component:x.component}))).sort((a,b)=>a.date.localeCompare(b.date)||a.recordedAt.localeCompare(b.recordedAt));
   let html='<div class="card"><h3>Study progress</h3>'+bar('Lessons completed',pct(p.lessons.filter(x=>done(x.id)).length/p.lessons.length*100),p.lessons.filter(x=>done(x.id)).length+' of '+p.lessons.length)+bar('Practice completed',pct(p.practice.filter(x=>done(x.id)).length/p.practice.length*100),p.practice.filter(x=>done(x.id)).length+' of '+p.practice.length)+bar('Flashcards reviewed',pct(p.flashcards.filter(x=>done(x.id)).length/p.flashcards.length*100),p.flashcards.filter(x=>done(x.id)).length+' of '+p.flashcards.length)+'</div>';
-  for(const c of p.assessment.components){
+  const weekly=p.practice.filter(x=>practiceCriteria(x,p)?.custom);
+  if(weekly.length){
+   const a=weekly.flatMap(x=>packRecord(x.id).attempts.filter(t=>t.max===x.maxMarks).map(t=>({...t,practiceId:x.id,title:x.title}))).sort((a,b)=>a.date.localeCompare(b.date)||a.recordedAt.localeCompare(b.recordedAt)),last=a.at(-1);
+   html+='<div class="card"><h3>Weekly practice test trend</h3>'+plot(a.slice(-12).map(x=>({label:dateLabel(x.date),value:pct(x.score/x.max*100)})),100,null,'Weekly practice percentages');
+   if(last){const item=weekly.find(x=>x.id===last.practiceId),c=practiceCriteria(item,p);html+='<p class="hint">'+esc(last.title)+' · '+esc(last.score+'/'+last.max)+' · '+esc(last.scoreSource||'Recorded')+'</p>';if(last.criteriaMarks){html+=c.criteria.map(([k,label,max])=>bar(k+' · '+label,last.criteriaMarks[k]==null?null:pct(last.criteriaMarks[k]/max*100),last.criteriaMarks[k]==null?'':last.criteriaMarks[k]+'/'+max)).join('');const weak=c.criteria.filter(([k])=>last.criteriaMarks[k]!=null).sort((a,b)=>last.criteriaMarks[a[0]]/a[2]-last.criteriaMarks[b[0]]/b[2])[0];if(weak)html+='<p class="notice">Review next: '+esc(weak[1])+'</p>';}}
+   html+='<p class="hint">Original topic tests of different difficulty; percentages show practice performance, not official IB grades.</p></div>';
+  }
+  for(const c of p.assessment.components.filter(x=>x.criteria?.length)){
    const a=results.filter(x=>x.component===c.id&&x.max===c.maxMarks),last=a.at(-1);
    html+='<div class="card"><h3>'+esc(c.title)+'</h3>'+plot(a.slice(-12).map(x=>({label:dateLabel(x.date),value:pct(x.score/x.max*100)})),100,null,c.title+' practice percentages');
    if(last&&last.criteriaMarks){
@@ -185,12 +199,12 @@ const Study=(()=>{
     h+='<h3>'+esc(x.title)+'</h3><p class="bk-meta">'+esc(x.minutes)+' minutes'+(x.maxMarks?' · '+esc(x.maxMarks)+' marks':'')+' · Original practice</p>'+bkText(x.instructions);
     if(x.text)h+='<div class="bk-passage">'+esc(x.text)+'</div>';
     if(x.texts)for(const t of x.texts){h+='<h3>'+esc(t.type.replaceAll('-',' '))+'</h3><div class="bk-passage">'+esc(t.text)+'</div>'}
-    if(x.question)h+='<p><strong>'+esc(x.question)+'</strong></p>';
+    if(x.markGroups?.length){h+=x.markGroups.map(([key,label,max])=>'<div class="bk-exercise"><p><strong>'+esc(key+' ['+max+' marks] — '+label)+'</strong></p><div class="bk-lines"></div></div>').join('')}else if(x.question)h+='<p><strong>'+esc(x.question)+'</strong></p>';
     if(x.note)h+=bkText(x.note);
     if(x.scoring)h+=bkText(x.scoring);
     if(x.options)for(const [i,o] of x.options.entries()){h+='<h3>Option '+(i+1)+' · '+esc(o.textType)+'</h3><div class="bk-passage">'+esc(o.text)+'</div><p><strong>'+esc(o.question)+'</strong></p>'}
-    const c=p.assessment?.components?.find(y=>y.id===x.criteriaId);
-    if(c&&x.maxMarks===c.maxMarks)h+='<h3>Assessment criteria</h3>'+bkList(c.criteria.map(([key,label,max])=>key+' · '+label+' /'+max));
+    const c=practiceCriteria(x,p);
+    if(c&&!c.custom)h+='<h3>Assessment criteria</h3>'+bkList(c.criteria.map(([key,label,max])=>key+' · '+label+' /'+max));
     if(x.answerGuide||x.options?.some(o=>o.answerGuide)){answers+='<h3>'+esc(x.title)+'</h3>'+bkText(x.answerGuide);for(const [i,o] of (x.options||[]).entries()){if(o.answerGuide)answers+='<h3>Option '+(i+1)+'</h3>'+bkText(o.answerGuide)}}
    }
   }
@@ -202,7 +216,7 @@ const Study=(()=>{
  }
  function exportWeeklyBooklet(p,w){
   if(!w)return;
-  const title='IBStudy - '+p.subject+' - Week '+(p.studyPlan.weeks.indexOf(w)+1),filename='IBStudy-Weekly-Study-'+w.start+'.html';
+  const title='IBStudy - '+p.subject+' - Week '+(p.studyPlan.weeks.indexOf(w)+1),filename='IBStudy-'+p.subject.replace(/[^a-z0-9]+/gi,'-')+'-Weekly-Study-'+w.start+'.html';
   const doc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>'+esc(title)+'</title><style>body{margin:16px auto;padding:0 12px;max-width:850px;font:16px/1.5 Arial,sans-serif;background:#fff;color:#162d33}'+bookletStyle+'<\/style></head><body>'+weeklyBooklet(p,w)+'</body></html>';
   const blob=new Blob([doc],{type:'text/html;charset=utf-8'});
   const download=()=>{const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};
@@ -215,12 +229,12 @@ const Study=(()=>{
   const item=packItem(packId);
   if(view==='pack-home'){
    const n=p.lessons.filter(x=>done(x.id)).length,week=p.studyPlan.weeks.findLast(w=>w.start<=localDate())||p.studyPlan.weeks[0];
-   return '<div class="card"><h2>'+esc(p.subject)+'</h2><p class="hint">January–March 2027 · supplementary plan</p>'+bar('Lessons completed',pct(n/p.lessons.length*100),n+' of '+p.lessons.length)+'<p class="hint">GIIS term content and prescribed works are not confirmed. Follow the school syllabus first.</p></div><div class="card"><h3>'+esc(week.start>localDate()?'Coming up':'Current study week')+'</h3>'+packRow(dateLabel(week.start),week.focus,'pack-week',week.start)+'</div><div class="module-list">'+packButton('Weekly plan',p.studyPlan.weeks.length+' weeks','pack-weeks')+packButton('Lessons',p.lessons.length+' lessons with exercises','pack-lessons')+packButton('Practice assessments',p.practice.length+' sets','pack-practice')+packButton('Flashcards',p.flashcards.filter(x=>done(x.id)).length+'/'+p.flashcards.length+' reviewed','pack-flash')+packButton('Progress','Practice results and school-grade trend','pack-progress')+packButton('Resources & assessment','External lessons and official IB rules','pack-resources')+'</div>';
+   return '<div class="card"><h2>'+esc(p.subject)+'</h2><p class="hint">January–March 2027 · supplementary plan</p>'+bar('Lessons completed',pct(n/p.lessons.length*100),n+' of '+p.lessons.length)+'<p class="hint">GIIS term content is not confirmed. Follow the school syllabus and teacher instructions first.</p></div><div class="card"><h3>'+esc(week.start>localDate()?'Coming up':'Current study week')+'</h3>'+packRow(dateLabel(week.start),week.focus,'pack-week',week.start)+'</div><div class="module-list">'+packButton('Weekly plan',p.studyPlan.weeks.length+' weeks','pack-weeks')+packButton('Lessons',p.lessons.length+' lessons with exercises','pack-lessons')+packButton('Practice assessments',p.practice.length+' sets','pack-practice')+packButton('Flashcards',p.flashcards.filter(x=>done(x.id)).length+'/'+p.flashcards.length+' reviewed','pack-flash')+packButton('Progress','Practice results and school-grade trend','pack-progress')+packButton('Resources & assessment','External lessons and official IB rules','pack-resources')+'</div>';
   }
   if(view==='pack-weeks')return '<div class="card"><h3>Weekly revision</h3><p class="hint">Suggested plan · about '+esc(p.studyPlan.weeklyMinutes)+' minutes per week; adjust for school deadlines.</p>'+p.studyPlan.weeks.map((w,i)=>{const ids=[...(w.lessonIds||[]),...(w.practiceIds||[])];return packRow('Week '+(i+1)+' · '+dateLabel(w.start),w.focus+(ids.length?' · '+ids.filter(done).length+'/'+ids.length+' complete':''),'pack-week',w.start)}).join('')+'</div>';
   if(view==='pack-week'){
    const w=p.studyPlan.weeks.find(x=>x.start===packId);if(!w)return '';
-   return '<div class="card"><p class="hint">'+esc(dateLabel(w.start))+'</p><h2>'+esc(w.focus)+'</h2>'+(w.lessonIds||[]).map(id=>{const x=packItem(id);return packRow(x.title,done(id)?'Completed':x.minutes+' min · lesson','pack-lesson',id)}).join('')+(w.practiceIds||[]).map(id=>{const x=packItem(id);return packRow(x.title,done(id)?'Completed':x.minutes+' min · practice','pack-practice-one',id)}).join('')+(!(w.lessonIds?.length||w.practiceIds?.length)?'<p>Review weak areas and follow the school exam instructions.</p>':'')+'</div>'+(weekCards(p,w).length?packButton('Vocabulary flashcards',weekCards(p,w).filter(x=>done(x.id)).length+'/'+weekCards(p,w).length+' reviewed · parts of speech','pack-week-flash',w.start):'')+(w.examTips?.length?packButton('Exam tips',w.examTips.length+' practical writing and revision tips','pack-week-tips',w.start):'')+packButton('Export / print weekly study','A4 booklet · all weekly materials','pack-week-print',w.start);
+   return '<div class="card"><p class="hint">'+esc(dateLabel(w.start))+'</p><h2>'+esc(w.focus)+'</h2>'+(w.lessonIds||[]).map(id=>{const x=packItem(id);return packRow(x.title,done(id)?'Completed':x.minutes+' min · lesson','pack-lesson',id)}).join('')+(w.practiceIds||[]).map(id=>{const x=packItem(id);return packRow(x.title,done(id)?'Completed':x.minutes+' min · practice','pack-practice-one',id)}).join('')+(!(w.lessonIds?.length||w.practiceIds?.length)?'<p>Review weak areas and follow the school exam instructions.</p>':'')+'</div>'+(weekCards(p,w).length?packButton('Vocabulary flashcards',weekCards(p,w).filter(x=>done(x.id)).length+'/'+weekCards(p,w).length+' reviewed · '+(subjectId==='eng'?'parts of speech':'key terminology'),'pack-week-flash',w.start):'')+(w.examTips?.length?packButton('Exam tips',w.examTips.length+' practical writing and revision tips','pack-week-tips',w.start):'')+packButton('Export / print weekly study','A4 booklet · all weekly materials','pack-week-print',w.start);
   }
   if(view==='pack-week-print'){
    const w=p.studyPlan.weeks.find(x=>x.start===packId);if(!w)return '<div class="card">Study week not available.</div>';
@@ -240,7 +254,7 @@ const Study=(()=>{
   if(view==='pack-practice')return packList(p,'practice');
   if(view==='pack-flash')return packList(p,'flashcards');
   if(view==='pack-progress')return packResults(p);
-  if(view==='pack-resources')return '<div class="card"><h3>Official IB assessment</h3><p class="hint">First assessment 2026 · final IB assessment, not school term weighting.</p>'+p.assessment.components.map(c=>'<div class="pack-source"><strong>'+esc(c.title)+' · '+c.weight+'%</strong><p class="hint">'+c.minutes+' minutes · '+c.maxMarks+' marks</p></div>').join('')+'</div><div class="card"><h3>Learning resources</h3>'+sourceList(p.resources)+'</div>';
+  if(view==='pack-resources')return '<div class="card"><h3>Official IB assessment</h3><p class="hint">First assessment '+esc(p.assessment.firstAssessment||'')+' · final IB assessment, not school term weighting.</p>'+p.assessment.components.map(c=>'<div class="pack-source"><strong>'+esc(c.title)+' · '+c.weight+'%</strong><p class="hint">'+(c.id==='ia'&&c.minutes===600?'Suggested 10 hours':c.minutes+' minutes')+' · '+c.maxMarks+' marks</p></div>').join('')+(p.assessment.note?'<p class="hint">'+esc(p.assessment.note)+'</p>':'')+'</div><div class="card"><h3>Learning resources</h3>'+sourceList(p.resources)+'</div>';
   if(!item)return '<div class="card">This item is not available.</div>';
   if(view==='pack-lesson')return '<div class="card"><p class="hint">'+esc(item.minutes)+' min · '+esc(done(item.id)?'Completed':'Lesson')+'</p><h2>'+esc(item.title)+'</h2><h3>Learning objectives</h3><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Study notes</h3>'+paragraphs(item.notes)+'</div><div class="card"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+'</div><div class="card"><h3>Related resources</h3>'+sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)))+'</div>'+packCompletion(item);
   if(view==='pack-flash-one'){
@@ -248,15 +262,16 @@ const Study=(()=>{
    return '<div class="card"><p class="hint">Card '+(i+1)+' of '+deck.length+(item.category?' · '+esc(item.category):'')+'</p><h2>'+esc(flashTitle(item))+'</h2>'+(item.meaning&&item.example?'<details class="study-answer"><summary>Show meaning, example and word forms</summary>'+vocabularyDetails(item)+'</details>':answer(item.back))+'</div>'+packCompletion(item)+'<div class="row pack-nav">'+(prev?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(prev.id)+'">Previous</button>':'')+(next?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(next.id)+'">Next</button>':'')+'</div>';
   }
   if(view==='pack-practice-one'){
-   const c=component(item.component),prev=packRecord(item.id),graded=!!item.criteriaId&&!!c&&item.maxMarks===c.maxMarks;
-   let h='<div class="card"><p class="hint">'+item.minutes+' minutes · Original practice'+(graded?' · '+item.maxMarks+' marks':'')+'</p><h2>'+esc(item.title)+'</h2>'+paragraphs([item.instructions,item.question,item.note].filter(Boolean));
+   const c=practiceCriteria(item),prev=packRecord(item.id),graded=!!c;
+   let h='<div class="card"><p class="hint">'+item.minutes+' minutes · Original practice'+(graded?' · '+item.maxMarks+' marks':'')+'</p><h2>'+esc(item.title)+'</h2>'+paragraphs([item.instructions,item.markGroups?.length?null:item.question,item.note].filter(Boolean));
    if(item.text)h+='<div class="pack-passage">'+esc(item.text)+'</div>';
    if(item.texts)h+=item.texts.map(x=>'<h3>'+esc(x.type.replaceAll('-',' '))+'</h3><div class="pack-passage">'+esc(x.text)+'</div>').join('');
+   if(item.markGroups?.length)h+=item.markGroups.map(([key,label,max])=>'<div class="pack-source"><strong>'+esc(key+' ['+max+' marks] — '+label)+'</strong></div>').join('');
    if(item.answerGuide)h+=answer(item.answerGuide);
    if(item.options)h+=item.options.map((x,i)=>'<div class="pack-source"><h3>Option '+(i+1)+' · '+esc(x.textType)+'</h3><div class="pack-passage">'+esc(x.text)+'</div><p><strong>'+esc(x.question)+'</strong></p>'+answer(x.answerGuide)+'</div>').join('');
    h+='</div>';
    if(graded){
-    h+='<div class="card"><h3>Record assessment result</h3><p class="hint">Use teacher feedback or your own review. This app does not automatically grade essays.</p><form id="studyPackResultForm"><div class="field"><label for="packScoreSource">Marking source</label><select id="packScoreSource" name="scoreSource"><option>Teacher feedback</option><option>Self-assessed</option></select></div>'+c.criteria.map(([k,label,max])=>'<div class="field"><label for="pack-criterion-'+esc(k)+'">'+esc(k+' · '+label)+' /'+max+'</label><input id="pack-criterion-'+esc(k)+'" name="criterion-'+esc(k)+'" type="number" required min="0" max="'+max+'" step="1" inputmode="numeric"></div>').join('')+'<div class="field"><label>Practice date</label><input name="date" type="date" required value="'+localDate()+'"></div><div class="field"><label>Feedback / next action</label><textarea name="note" maxlength="2000" rows="3"></textarea></div><button class="button full" type="submit">Save practice result</button></form></div>';
+    h+='<div class="card"><h3>Record assessment result</h3><p class="hint">Use teacher feedback or your own review of the marking guidance. This app does not automatically grade responses.</p><form id="studyPackResultForm"><div class="field"><label for="packScoreSource">Marking source</label><select id="packScoreSource" name="scoreSource"><option>Teacher feedback</option><option>Self-assessed</option></select></div>'+c.criteria.map(([k,label,max])=>'<div class="field"><label for="pack-criterion-'+esc(k)+'">'+esc(k+' · '+label)+' /'+max+'</label><input id="pack-criterion-'+esc(k)+'" name="criterion-'+esc(k)+'" type="number" required min="0" max="'+max+'" step="1" inputmode="numeric"></div>').join('')+'<div class="field"><label>Practice date</label><input name="date" type="date" required value="'+localDate()+'"></div><div class="field"><label>Feedback / next action</label><textarea name="note" maxlength="2000" rows="3"></textarea></div><button class="button full" type="submit">Save practice result</button></form></div>';
     if(prev.attempts.length)h+='<details class="card study-details"><summary>Saved results ('+prev.attempts.length+')</summary>'+prev.attempts.slice().reverse().map(a=>'<div class="pack-source"><strong>'+esc(a.score+'/'+a.max+' · '+dateLabel(a.date))+'</strong><p class="hint">'+esc(a.scoreSource||'Recorded')+'</p>'+(a.feedback?'<p>'+esc(a.feedback)+'</p>':'')+'</div>').join('')+'</details>';
    }
    return h+packCompletion(item);
@@ -381,7 +396,7 @@ const Study=(()=>{
   e.preventDefault();if(busy||!data)return true;
   const f=new FormData(e.target),next=copy(data);
   if(e.target.id==='studyPackResultForm'){
-   const item=pack()?.practice.find(x=>x.id===packId),c=component(item?.component);if(!item?.criteriaId||!c||item.maxMarks!==c.maxMarks)return true;
+   const item=pack()?.practice.find(x=>x.id===packId),c=practiceCriteria(item);if(!c)return true;
    const marks={},date=String(f.get('date')||''),scoreSource=String(f.get('scoreSource')||'');
    for(const [k,label,max] of c.criteria){const raw=f.get('criterion-'+k),v=Number(raw);if(raw===null||raw===''||!Number.isInteger(v)||v<0||v>max){status('Enter valid marks for '+label+'.');return true}marks[k]=v}
    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!['Teacher feedback','Self-assessed'].includes(scoreSource)){status('Enter the practice date and marking source.');return true}
