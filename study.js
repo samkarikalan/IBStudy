@@ -252,7 +252,7 @@ const Study=(()=>{
  // Shared lesson/print formatter. Original notes are escaped, never rewritten.
  const biologyNoteHeadings={"bio-l01":["","Evolution and allele frequency","Evidence of common ancestry","Biological species concept","Allopatric speciation","","","","Homology and analogy","","","","",""],"bio-l02":["","Heritable variation","Selection versus evolution","Three types of selection","Allele frequency calculation","","","","","","","","Artificial selection",""],"bio-l03":["","Genotype and phenotype","Complete dominance","Meiosis and gametes","Monohybrid cross","","Meiosis and fertilization","Genotype, environment and phenotype","","","","Phenylketonuria","",""],"bio-l04":["","Independent assortment","Linked genes","X-linked inheritance","Codominance","","","","","","","Polygenic inheritance","","",""],"bio-l05":["","Mutation","Substitution","Insertion and deletion","Regulatory mutations","","Gene mutation","Coding substitutions","Frameshift mutations","","Effects on gene expression","Germline versus somatic mutations","Conserved sequences","",""],"bio-l06":["","Gene editing","CRISPR-Cas mechanism","Evidence of a phenotype","Experimental evaluation","","Gene knockout","","Gene editing versus expression","Experimental design","","","",""],"bio-l07":["","Gene expression","Transcription factors","Chromatin and epigenetics","Levels of regulation","","Genome and cell specialization","Transcriptional regulation","Post-transcriptional regulation","","Cell differentiation","Environmental effects","","",""],"bio-l08":["","Reading graphs and tables","Mean and percent change","Experimental variables","Variation and error","","","Association and causation","","","","","",""],"bio-l09":["","","","","","","","","","","","Error log","",""]};
  const noteTerms={"bio":["evolution","allele frequency","gene pool","homologous structures","common ancestry","biological species concept","interbreeding","fertile offspring","reproductive isolation","allopatric speciation","sympatric speciation","geographic barrier","gene flow","genetic drift","natural selection","mutation","selection pressure","reproductive success","heritable variation","phenotypic differences","directional selection","stabilizing selection","disruptive selection","Hardy–Weinberg equilibrium","fitness","artificial selection","genotype","phenotype","complete dominance","meiosis","gametes","haploid","diploid","fertilization","homologous chromosomes","monohybrid cross","Punnett table","test cross","incomplete dominance","codominance","independent assortment","linked genes","crossing over","X-linked recessive","polygenic inheritance","chi-square","recombinants","substitution","synonymous substitution","nucleotide","amino acid","frameshift","reading frame","gene expression","germline mutations","somatic mutations","purifying selection","gene editing","guide RNA","Cas9","CRISPR–Cas9","gene knockout","negative control","off-target","transcription factors","chromatin","DNA methylation","histone modifications","transcription","translation","mRNA","protein synthesis","epigenetic marks","independent variable","dependent variable","percent change","percentage point change","association","causation","measurement error","adaptive radiation","prezygotic barriers","postzygotic barriers","polyploid","homology","analogy","DNA sequences","fossils","adaptation","variation","inheritance","DNA","RNA"],"chem":["atomic number","mass number","relative atomic mass","relative abundance","mass-to-charge ratio","isotope","protons","neutrons","electrons","kinetic energy","potential energy","boiling point","heating curve","chemical bonding","electronegativity","equilibrium constant","enthalpy change","activation energy","reaction rate","oxidation state","limiting reactant","intermolecular forces","hydrogen bonding","molar mass","amount of substance","electron configuration","Lewis structure","electron pair","resonance","formal charge","ideal gas","partial pressure","mole fraction","empirical formula","molecular formula","collision theory","standard conditions","acid","base","pH"],"eng":["audience","purpose","context","genre","text evidence","guiding question","tone","contrast","pronouns","visual order","framing","white space","headline","imagery","metaphor","juxtaposition","diction","syntax","thesis","topic sentence","specific evidence","effect","interpretation","comparative analysis","global issue","authorial choice","structure","language","connotation","register","perspective","argument","rhetorical question"]};
- function studyNotesHTML(p,lesson){
+ function studyNotesHTML(p,lesson,visual=false){
   const subject=String(lesson.id||'').split('-')[0],notes=Array.isArray(lesson.notes)?lesson.notes:[];
   const week=p.studyPlan?.weeks?.find(w=>(w.lessonIds||[]).includes(lesson.id));
   const cards=week?(week.flashcardIds||[]).map(id=>p.flashcards?.find(x=>x.id===id)).filter(Boolean):[];
@@ -278,6 +278,7 @@ const Study=(()=>{
    }
    return out+esc(value.slice(last));
   }
+  if(visual)return visualLessonNotes(p,lesson,notes,mark);
   return '<div class="study-notes">'+notes.map((value,i)=>{
    const raw=String(value),reference=/^(?:Textbook study:|IB .{1,35}· Textbook reading)/i.test(raw);
    const pref=raw.match(/^([^:\n]{1,65}:)(\s+)/);
@@ -290,6 +291,88 @@ const Study=(()=>{
   }).join('')+'</div>';
  }
 
+
+ const lessonHeadings={
+ 'eng-l01':['Audience and context','Topic versus purpose','Reader response','Analytical vocabulary','Model sentence','Exam tip','Conclusion'],
+ 'eng-l02':['Language choices','Visual hierarchy','Evidence and effect','Analytical vocabulary','Model sentence','Exam tip','Conclusion'],
+ 'eng-l03':['Thesis','Analytical paragraphs','Conclusion structure','Analytical vocabulary','Sentence structure','Exam tip','Conclusion'],
+ 'eng-l04':['Narrative voice','Setting and characterization','Symbolism','Analytical vocabulary','Model sentence','Exam tip','Conclusion'],
+ 'eng-l05':['Question choice','Comparative structure','Evidence matrix','Analytical vocabulary','Model sentence','Exam tip','Conclusion'],
+ 'eng-l06':['Global issue','Extract and whole work','Oral practice','Analytical vocabulary','Oral signposts','Exam tip','Conclusion'],
+ 'eng-l07':['Precise analytical verbs','Editing an argument','Evidence and quotations','Precision upgrades','Cautious analysis','Exam tip','Conclusion'],
+ 'eng-l08':['Time management','Criterion feedback','Interpreting practice marks','Review vocabulary','Final checklist','Exam tip','Conclusion'],
+ 'chem-l01':['','Elements, compounds and mixtures','Separation techniques','Particle model','Heating and changes of state','Temperature and state symbols','Diagram practice','Conclusion'],
+ 'chem-l02':['','Subatomic particles','Isotopes','Relative atomic mass','Abundance calculation','HL mass spectra','Applications','Conclusion'],
+ 'chem-l03':['','Quantized energy','Orbitals and subshells','Electron configurations','First ionization energy','HL exceptions','Emission spectra','Conclusion'],
+ 'chem-l04':['','Amount of substance','Relative formula mass','Empirical formula','Concentration','Standard solutions','Gas volumes','Conclusion'],
+ 'chem-l05':['','Ideal gas assumptions','Gas relationships','Ideal gas equation','Combined gas equation','Gas molar mass','Graph practice','Conclusion'],
+ 'chem-l06':['','Ion formation','Ionic bonding','Ionic formulas','Lattice attraction','Electrical conductivity','Solubility','Conclusion'],
+ 'chem-l07':['','Covalent bonds','Molecular geometry','Polarity','Intermolecular forces','HL formal charge','Benzene and delocalization','Conclusion'],
+ 'chem-l08':['','Metallic bonding','Conductivity','Malleability','Bond strength','HL transition metals','Alloys','Conclusion'],
+ 'chem-l09':['','Bonding continuum','Alloys','Addition polymers','Condensation polymers','','Material properties','','Diagram practice','Conclusion'],
+ 'chem-l10':['','Across a period','','Down a group','First ionization energy','Exceptions','Group trends','','Oxide behavior','Conclusion'],
+ 'chem-l11':['','Homologous series','Naming molecules','Structural and E/Z isomers','Enantiomers','Mass spectrometry','NMR spectroscopy','Conclusion'],
+ 'chem-l12':['','Systems and surroundings','Calorimetry equation','Molar enthalpy','Standard states','Energy profiles','Experimental limitations','Conclusion'],
+ 'chem-l13':['','Hess’s law','Formation enthalpy calculation','Formation enthalpy','Combustion cycles','Bond enthalpy','Limitations','Conclusion'],
+ 'chem-l14':['','Combustion','Energy density','Fuel sustainability','Hydrogen fuel cell','Methanol fuel cell','Environmental impact','Conclusion'],
+ 'chem-l15':['','Entropy','Entropy calculation','Gibbs energy','Spontaneity','Crossover temperature','Equilibrium relation','Conclusion'],
+ 'chem-l16':['','Balanced equations','Mole conversions','Limiting reactant','Percentage yield','Atom economy','Titrations','Conclusion'],
+ 'chem-l17':['','Reaction rate','Collision theory','Catalysts','HL rate law','Half-life and Arrhenius','Reaction mechanisms','Conclusion'],
+ 'chem-l18':['','Dynamic equilibrium','Equilibrium expression','Reaction quotient','Le Châtelier’s principle','ICE table','Free energy and equilibrium','Conclusion'],
+ 'chem-l19':['','Acid–base pairs','Strong and weak acids','Acid dissociation','Buffers','Titration curves','Lewis acids and bases','Conclusion'],
+ 'chem-l20':['','Oxidation and reduction','Oxidation states','Half-equations','Voltaic cells','','Standard cell potential','Electrolysis','','Conclusion'],
+ 'chem-l21':['','Radicals','Initiation','Propagation','Termination','Further substitution','Electron movement','Conclusion'],
+ 'chem-l22':['','Heterolytic fission','Nucleophilic substitution','','SN2 mechanism','SN1 mechanism','Electrophilic addition','Lewis reactions','Conclusion']
+ };
+ function lessonProcess(steps){
+  return '<ol class="lesson-process">'+steps.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
+ }
+ function limbComparison(){
+  const limbs=[['Human arm',[[31,8,51,39],[48,39,38,69],[55,39,48,69],[43,70,25,86],[43,70,35,93],[43,70,47,95],[43,70,58,91],[43,70,66,83]]],['Whale flipper',[[23,10,57,38],[54,38,35,61],[61,39,46,65],[41,64,21,75],[41,64,32,84],[41,64,44,85],[41,64,55,81],[41,64,63,73]]],['Bat wing',[[25,8,32,36],[29,36,56,60],[35,36,57,56],[57,59,31,92],[57,59,48,98],[57,59,66,96],[57,59,86,86],[57,59,78,60]]]];
+  return '<figure class="limb-figure"><div class="limb-grid">'+limbs.map(([name,segments])=>'<div><div class="limb-shape" aria-hidden="true">'+segments.map(([x,y,x2,y2],i)=>'<span class="bone bone-'+(i===0?'upper':i<3?'fore':'digit')+'" style="left:'+x+'%;top:'+y+'%;height:'+Math.sqrt((x2-x)*(x2-x)+(y2-y)*(y2-y))+'%;transform:rotate('+(-Math.atan2(x2-x,y2-y)*180/Math.PI)+'deg)"></span>').join('')+'</div><strong>'+esc(name)+'</strong></div>').join('')+'</div><figcaption><span class="bone-key upper">Humerus</span><span class="bone-key fore">Radius / ulna</span><span class="bone-key digit">Hand / digits</span><small>Conceptual comparison, not to anatomical scale.</small></figcaption></figure>';
+ }
+ function matterDiagram(){
+  const positions=[[[20,20],[50,20],[80,20],[20,50],[50,50],[80,50],[20,80],[50,80],[80,80]],[[13,67],[35,45],[60,70],[84,55],[36,85],[78,87],[10,88],[57,42],[59,91]],[[9,9],[46,18],[83,6],[23,47],[68,42],[92,71],[12,86],[50,91],[77,97]]];
+  return '<figure class="matter-figure"><div class="matter-grid">'+['Solid','Liquid','Gas'].map((x,i)=>'<div><div class="particle-box" aria-hidden="true">'+positions[i].map(([a,b])=>'<span style="left:'+a+'%;top:'+b+'%"></span>').join('')+'</div><strong>'+x+'</strong></div>').join('')+'</div><figcaption>Same particles, different arrangement and spacing (schematic).</figcaption></figure>';
+ }
+ function visualLessonNotes(p,lesson,notes,mark){
+  const headings=lessonHeadings[lesson.id]||biologyNoteHeadings[lesson.id]||[];
+  const cards=[];
+  function card(title,body,type='concept'){return '<section class="card lesson-concept lesson-'+type+'">'+(title?'<h3>'+esc(title)+'</h3>':'')+body+'</section>'}
+  function para(x){return '<p>'+mark(x)+'</p>'}
+  function callout(title,body,type='definition'){return '<aside class="lesson-callout lesson-'+type+'"><strong>'+esc(title)+'</strong>'+para(body)+'</aside>'}
+  const references=[];
+  for(let i=0;i<notes.length;i++){
+   const raw=String(notes[i]),ref=/^(?:Textbook study:|IB .{1,35}· Textbook reading)/i.test(raw);
+   if(ref){references.push(raw);continue}
+   if(/^\s/.test(raw)&&cards.length){cards[cards.length-1]=cards[cards.length-1].replace(/<\/section>$/,para(raw.trim())+'</section>');continue}
+   if(lesson.id==='bio-l01'){
+    if(i===1){const parts=raw.split(' Allele frequency is ');if(parts.length===2){cards.push(card('Evolution and allele frequency',para(parts[0])+callout('Key definition','Allele frequency is '+parts[1])));continue}}
+    if(i===2){cards.push(card('Evidence of common ancestry',limbComparison()+para(raw)));continue}
+    if(i===3){const parts=raw.split('; it has limitations for ');if(parts.length===2){cards.push(card('Biological species concept',para(parts[0]+'.')+callout('Limitations','The species concept has limitations for '+parts[1],'warning')));continue}}
+    if(i===4){cards.push(card('Allopatric speciation',lessonProcess(['Original population','Geographic barrier','Reduced gene flow','Genetic divergence','Reproductive isolation (if it develops)'])+para(raw)));continue}
+    if(i===5){cards.push(card('Remember for exams',para(raw.replace(/^Conclusion:\s*/i,'')),'exam'));continue}
+   }
+   const prefix=raw.match(/^([^:\n]{1,65}):\s+/);
+   const type=/^(?:Conclusion|Lesson conclusion|Core distinction|Formula recap)/i.test(raw)?'summary':/^(?:Worked|Example:|Illustrative|Synthetic|Model sentence|Graph interpretation example|Integrated example|Sentence structure)/i.test(raw)?'example':/^(?:Revision:|Draw |Diagram task:|Mark-improvement tip:|Final revision routine:|Make an error log|Graph task:)/i.test(raw)?'exam':'concept';
+   const heading=headings[i]||(prefix?prefix[1]:'');
+   const body=prefix&&(!headings[i]||headings[i].toLowerCase()===prefix[1].toLowerCase()||/^(?:Conclusion|Lesson conclusion|Conclusion \/ self-check|Mark-improvement tip|Model sentence|Useful verbs|Diagram task|Graph task)$/i.test(prefix[1]))?raw.slice(prefix[0].length):raw;
+   let visual='';
+   if(lesson.id==='chem-l01'&&i===3)visual=matterDiagram();
+   if(lesson.id==='eng-l03'&&i===1)visual=lessonProcess(['Make a claim','Select precise evidence','Analyze the choice and effect','Link back to the question']);
+   cards.push(card(heading||({summary:'Key takeaway',example:'Worked example',exam:'Exam practice'}[type]||''),visual+para(body),type));
+  }
+  // Move the source citation to a dedicated reference area without discarding its full wording.
+  return '<div class="visual-study-notes">'+cards.join('')+(references.length?'<details class="card lesson-reference"><summary>Textbook reference details</summary>'+references.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')+'</div>';
+ }
+ function visualLessonPage(p,item){
+  const codes=(item.topicIds||[]).filter(id=>/^[a-z]\d+-\d+$/i.test(id)).map(id=>id.replace(/([a-z])(\d+)-(\d+)/i,(_,a,b,c)=>a.toUpperCase()+b+'.'+c));
+  const rawRef=(item.notes||[]).find(x=>/^(?:Textbook study:|IB .{1,35}· Textbook reading)/i.test(x))||'';
+  const pageRef=rawRef.match(/(?:pp?\.\s*)(\d+\s*[–-]\s*\d+|\d+)/i);
+  const w=p.studyPlan?.weeks?.find(w=>(w.lessonIds||[]).includes(item.id));
+  const heading=item.id==='bio-l01'?'Evolution and speciation':item.title;
+  return '<article class="visual-lesson"><div class="lesson-hero"><p class="lesson-kicker">'+esc(p.subject)+(codes.length?' · '+esc(codes.join(', ')):'')+'</p><h2>'+esc(heading)+'</h2>'+(heading!==item.title?'<p>'+esc(item.title)+'</p>':'')+(pageRef?'<p>Textbook reference: pages '+esc(pageRef[1])+(item.id.startsWith('chem-')?' (legacy edition)':'')+'</p>':'')+'<p class="lesson-duration">'+esc(item.minutes)+' min · '+esc(done(item.id)?'Completed':'Lesson')+'</p></div>'+studyNotesHTML(p,item,true)+'<details class="card lesson-reference"><summary>Learning objectives</summary><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>'+(rawRef?'<div class="card lesson-reading">'+lessonReading(item)+'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button></div>':'')+'<div class="card"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+'</div>'+(w?.examTips?.length?'<div class="card lesson-exam"><h3>Exam tips for this week</h3><ul>'+w.examTips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'<details class="card lesson-reference"><summary>Related resources</summary>'+sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)))+(!rawRef?'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button>':'')+'</details><div class="lesson-completion">'+packCompletion(item)+'</div></article>';
+ }
  const paragraphs=(a)=>a.map(x=>'<p>'+esc(x)+'</p>').join('');
  const answer=(v)=>'<details class="study-answer"><summary>Show answer / guidance</summary>'+paragraphs(Array.isArray(v)?v:[v])+'</details>';
  const sourceList=rs=>rs.filter(x=>typeof x.url==='string'&&/^https:\/\//i.test(x.url)).map(x=>'<div class="pack-source"><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a><p class="hint">'+esc([x.access?.replace(/-/g,' '),x.note].filter(Boolean).join(' · '))+'</p></div>').join('');
@@ -421,7 +504,7 @@ const Study=(()=>{
   if(view==='pack-progress')return packResults(p);
   if(view==='pack-resources')return '<div class="card"><h3>Official IB assessment</h3><p class="hint">First assessment '+esc(p.assessment.firstAssessment||'')+' · final IB assessment, not school term weighting.</p>'+p.assessment.components.map(c=>'<div class="pack-source"><strong>'+esc(c.title)+' · '+c.weight+'%</strong><p class="hint">'+(c.id==='ia'&&c.minutes===600?'Suggested 10 hours':c.minutes+' minutes')+' · '+c.maxMarks+' marks</p></div>').join('')+(p.assessment.note?'<p class="hint">'+esc(p.assessment.note)+'</p>':'')+'</div><div class="card"><h3>Learning resources</h3>'+sourceList(p.resources)+'</div>';
   if(!item)return '<div class="card">This item is not available.</div>';
-  if(view==='pack-lesson')return '<div class="card"><p class="hint">'+esc(item.minutes)+' min · '+esc(done(item.id)?'Completed':'Lesson')+'</p><h2>'+esc(item.title)+'</h2>'+lessonReading(item)+'<h3>Learning objectives</h3><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Study notes</h3>'+studyNotesHTML(p,item)+'<div class="divider"></div><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+'<div class="divider"></div><h3>Related resources</h3>'+sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)))+'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button>'+packCompletion(item)+'</div>';
+  if(view==='pack-lesson')return visualLessonPage(p,item);
   if(view==='pack-flash-one'){
    const deck=flashDeck(p),i=deck.findIndex(x=>x.id===item.id),prev=deck[i-1],next=deck[i+1];
    return '<div class="card"><p class="hint">Card '+(i+1)+' of '+deck.length+(item.category?' · '+esc(item.category):'')+'</p><h2>'+esc(flashTitle(item))+'</h2>'+(item.meaning&&item.example?'<details class="study-answer"><summary>Show meaning, example and word forms</summary>'+vocabularyDetails(item)+'</details>':answer(item.back))+'</div>'+packCompletion(item)+'<div class="row pack-nav">'+(prev?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(prev.id)+'">Previous</button>':'')+(next?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(next.id)+'">Next</button>':'')+'</div>';
