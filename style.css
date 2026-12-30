@@ -435,3 +435,25 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
 .planner-day .study-topic-row strong{font-weight:700}
 
 .planner-finish .subject.row{align-items:center;justify-content:space-between;gap:12px}.planner-finish .subject.row strong{white-space:nowrap}.planner-finish form{margin-top:1em}
+
+/* Biology revision: one page with short concept blocks and labelled, original study visuals. */
+.bio-revision.card{min-width:0;overflow-wrap:anywhere;--bio-blue:#215c9c;--bio-blue-bg:#edf4fc;--bio-green:#16664c;--bio-green-bg:#e6f4ec;--bio-warn:#88521b;--bio-warn-bg:#fff2dd}
+:root[data-theme="dark"] .bio-revision.card{--bio-blue:#9acbff;--bio-blue-bg:#213c53;--bio-green:#a2e7cf;--bio-green-bg:#203e36;--bio-warn:#ffda9c;--bio-warn-bg:#493720}
+.bio-revision .bio-intro{color:var(--muted);line-height:1.55}
+.bio-revision .bio-section{border-top:1px solid var(--line);padding:1em 0;margin:0}
+.bio-revision .bio-section:last-child{padding-bottom:0}
+.bio-revision .bio-section h3{font-size:1.18em;line-height:1.3;margin:0 0 .7em}
+.bio-revision .bio-point{margin:.55em 0;line-height:1.55}
+.bio-revision .bio-term{color:var(--bio-blue);font-weight:750}
+.bio-visual{margin:1em 0 0;min-width:0}
+.bio-visual h4{font-size:1em;line-height:1.4;margin:0 0 .65em}
+.bio-revision .bio-formula,.bio-revision .bio-example,.bio-revision .bio-warning{padding:.8em;margin:.7em 0;border-radius:10px;background:var(--bio-blue-bg);line-height:1.5}
+.bio-revision .bio-formula strong{color:var(--bio-blue)}
+.bio-revision .bio-equation{font-size:1.08em;line-height:1.5;font-weight:750;color:var(--ink);margin:.4em 0;overflow-wrap:anywhere}
+.bio-revision .bio-formula p:last-child,.bio-revision .bio-warning p:last-child{margin:0}
+.bio-revision .bio-example{background:var(--bio-green-bg)}
+.bio-revision .bio-example>strong{color:var(--bio-green)}
+.bio-revision .bio-warning{background:var(--bio-warn-bg);color:var(--bio-warn)}
+.bio-revision .bio-steps{padding-left:1.6em;margin:.5em 0}.bio-revision li{margin:.4em 0;line-height:1.5}
+.bio-revision .bio-section .study-answer{margin:.7em 0}
+.bio-print{margin:1em 0}.bio-print .bio-section{margin:.85em 0;border-top:1px solid #bbb;padding-top:.6em}.bio-print .bio-term{font-weight:700}.bio-print .bio-equation{font-weight:700;padding:.45em;border:1px solid #888;overflow-wrap:anywhere}.bio-print .bio-point{margin:.4em 0}.bio-print .bio-print-table{width:100%;border-collapse:collapse;table-layout:fixed}.bio-print-table th,.bio-print-table td{border:1px solid #aaa;text-align:left;vertical-align:top;padding:5px;overflow-wrap:anywhere}.bio-print .bio-print-visual,.bio-print .bio-formula,.bio-print .bio-example{break-inside:avoid;page-break-inside:avoid}.bio-print .bio-warning{border-left:3px solid #777;padding-left:.6em}.bio-print h4{margin:.6em 0 .3em}

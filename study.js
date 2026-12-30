@@ -398,13 +398,37 @@ const Study=(()=>{
   // Move the source citation to a dedicated reference area without discarding its full wording.
   return '<div class="visual-study-notes">'+cards.join('')+(references.length?'<details class="card lesson-reference"><summary>Textbook reference details</summary>'+references.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':'')+'</div>';
  }
+
+// Biology first: one readable revision page; full source notes remain available.
+ function biologyRevisionHTML(item,printed=false){
+  const d=typeof BiologyRevision!=='undefined'?BiologyRevision[item.id]:null;if(!d)return '';
+  const points=a=>a.map(([term,description])=>'<p class="bio-point"><strong class="bio-term">'+esc(term)+'</strong> — '+esc(description)+'</p>').join('');
+  const list=a=>'<ol class="bio-steps">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
+  const matrix=rows=>'<table class="bio-print-table"><thead><tr>'+rows[0].map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  function visual(f){
+   if(!f)return '';
+   if(f==='limbs')return printed?'<p><strong>Homologous forelimbs:</strong> Human arm, whale flipper and bat wing share the humerus, radius/ulna and hand bones.</p>':limbComparison();
+   const [title,kind,items,cue]=f;
+   if(!printed&&typeof VisualAids!=='undefined'&&VisualAids.inline)return VisualAids.inline(f);
+   let body=kind==='flow'?list(items):kind==='matrix'?matrix(items):kind==='bars'?matrix([['Group','% of reference'],...items]):kind==='plot'?items.series.map(([name,ps])=>'<p><strong>'+esc(name)+'</strong></p>'+matrix([[items.x,items.y],...ps])).join(''):'';
+   return '<div class="bio-print-visual"><h4>'+esc(title)+'</h4>'+body+'<p>'+esc(cue)+'</p></div>';
+  }
+  let h='<div class="bio-revision'+(printed?' bio-print':' card')+'"><h3>Understand the topic</h3><p class="bio-intro">'+esc(d.intro)+'</p>';
+  for(const [heading,terms,figure] of d.concepts)h+='<section class="bio-section"><h3>'+esc(heading)+'</h3>'+points(terms)+visual(figure)+'</section>';
+  if(d.formulas.length)h+='<section class="bio-section"><h3>Formulas to remember</h3>'+d.formulas.map(([label,f,detail])=>'<div class="bio-formula"><strong>'+esc(label)+'</strong><p class="bio-equation">'+esc(f)+'</p><p>'+esc(detail)+'</p></div>').join('')+'</section>';
+  h+='<section class="bio-section"><h3>Worked example</h3><div class="bio-example"><strong>'+esc(d.example[0])+'</strong><p>'+esc(d.example[1])+'</p>'+list(d.example[2])+'</div></section>';
+  h+='<section class="bio-section"><h3>How to answer for marks</h3><p><strong>'+esc(d.exam[0])+'</strong></p>'+(printed?list(d.exam[1]):'<details class="study-answer"><summary>Reveal model answer and marking points</summary>'+list(d.exam[1])+'</details>')+'<div class="bio-warning"><strong>Common mistake</strong><p>'+esc(d.pitfall)+'</p></div></section>';
+  h+='<section class="bio-section"><h3>Recall without looking</h3><ul>'+d.recall.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>'+(printed?'<h4>Self-check answers</h4>'+list(d.recallAnswers):'<details class="study-answer"><summary>Check your recall</summary>'+list(d.recallAnswers)+'</details>')+'</section></div>';
+  return h;
+ }
  function visualLessonPage(p,item){
   const codes=(item.topicIds||[]).filter(id=>/^[a-z]\d+-\d+$/i.test(id)).map(id=>id.replace(/([a-z])(\d+)-(\d+)/i,(_,a,b,c)=>a.toUpperCase()+b+'.'+c));
   const rawRef=(item.notes||[]).find(x=>/^(?:Textbook study:|IB .{1,35}· Textbook reading)/i.test(x))||'';
   const pageRef=rawRef.match(/(?:pp?\.\s*)(\d+\s*[–-]\s*\d+|\d+)/i);
   const w=p.studyPlan?.weeks?.find(w=>(w.lessonIds||[]).includes(item.id));
   const heading=item.id==='bio-l01'?'Evolution and speciation':item.title;
-  return '<article class="visual-lesson"><div class="lesson-hero"><p class="lesson-kicker">'+esc(p.subject)+(codes.length?' · '+esc(codes.join(', ')):'')+'</p><h2>'+esc(heading)+'</h2>'+(heading!==item.title?'<p>'+esc(item.title)+'</p>':'')+(pageRef?'<p>Textbook reference: pages '+esc(pageRef[1])+(item.id.startsWith('chem-')?' (legacy edition)':'')+'</p>':'')+'<p class="lesson-duration">'+esc(item.minutes)+' min · '+esc(done(item.id)?'Completed':'Lesson')+'</p></div>'+ (typeof VisualAids!=='undefined'?VisualAids.lesson(item.id):'')+studyNotesHTML(p,item,true)+'<details class="card lesson-reference"><summary>Learning objectives</summary><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>'+(rawRef?'<div class="card lesson-reading">'+lessonReading(item)+'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button></div>':'')+'<div class="card"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+'</div>'+(w?.examTips?.length?'<div class="card lesson-exam"><h3>Exam tips for this week</h3><ul>'+w.examTips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'<details class="card lesson-reference"><summary>Related resources</summary>'+sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)))+(!rawRef?'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button>':'')+'</details>'+(plannerAtTask()?'':'<div class="lesson-completion">'+packCompletion(item)+'</div>')+'</article>';
+  const revision=biologyRevisionHTML(item);
+  return '<article class="visual-lesson"><div class="lesson-hero"><p class="lesson-kicker">'+esc(p.subject)+(codes.length?' · '+esc(codes.join(', ')):'')+'</p><h2>'+esc(heading)+'</h2>'+(heading!==item.title?'<p>'+esc(item.title)+'</p>':'')+(pageRef?'<p>Textbook reference: pages '+esc(pageRef[1])+(item.id.startsWith('chem-')?' (legacy edition)':'')+'</p>':'')+'<p class="lesson-duration">'+esc(item.minutes)+' min · '+esc(done(item.id)?'Completed':'Lesson')+'</p></div>'+(revision?revision+'<details class="card lesson-reference"><summary>Full detailed study notes</summary>'+studyNotesHTML(p,item)+'</details>':(typeof VisualAids!=='undefined'?VisualAids.lesson(item.id):'')+studyNotesHTML(p,item,true))+'<details class="card lesson-reference"><summary>Learning objectives</summary><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>'+(rawRef?'<div class="card lesson-reading">'+lessonReading(item)+'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button></div>':'')+'<div class="card"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+'</div>'+(w?.examTips?.length?'<div class="card lesson-exam"><h3>Exam tips for this week</h3><ul>'+w.examTips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'<details class="card lesson-reference"><summary>Related resources</summary>'+sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)))+(!rawRef?'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button>':'')+'</details>'+(plannerAtTask()?'':'<div class="lesson-completion">'+packCompletion(item)+'</div>')+'</article>';
  }
  const paragraphs=(a)=>a.map(x=>'<p>'+esc(x)+'</p>').join('');
  const answer=(v)=>'<details class="study-answer"><summary>Show answer / guidance</summary>'+paragraphs(Array.isArray(v)?v:[v])+'</details>';
@@ -457,7 +481,7 @@ const Study=(()=>{
   if(lessons.length){
    h+='<h2>Study lessons</h2>';
    for(const lesson of lessons){
-    h+='<h3>'+esc(lesson.title)+'</h3><p class="bk-meta">'+esc(lesson.minutes)+' minutes</p><strong>Learning objectives</strong>'+bkList(lesson.objectives)+'<strong>Study notes</strong>'+studyNotesHTML(p,lesson);
+    h+='<h3>'+esc(lesson.title)+'</h3><p class="bk-meta">'+esc(lesson.minutes)+' minutes</p><strong>Learning objectives</strong>'+bkList(lesson.objectives)+biologyRevisionHTML(lesson,true)+'<strong>'+(lesson.id.startsWith('bio-')?'Full study notes':'Study notes')+'</strong>'+studyNotesHTML(p,lesson);
     if(lesson.exercises?.length){
      h+='<h3>Practice exercises</h3>';
      answers+='<h3>'+esc(lesson.title)+'</h3>';
@@ -495,7 +519,7 @@ const Study=(()=>{
  function exportWeeklyBooklet(p,w){
   if(!w)return;
   const title='IBStudy - '+p.subject+' - Week '+(p.studyPlan.weeks.indexOf(w)+1),filename='IBStudy-'+p.subject.replace(/[^a-z0-9]+/gi,'-')+'-Weekly-Study-'+w.start+'.html';
-  const doc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>'+esc(title)+'</title><style>body{margin:16px auto;padding:0 12px;max-width:850px;font:16px/1.5 Arial,sans-serif;background:#fff;color:#162d33}'+bookletStyle+notePrintStyle+'<\/style></head><body>'+weeklyBooklet(p,w)+'</body></html>';
+  const doc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>'+esc(title)+'</title><style>body{margin:16px auto;padding:0 12px;max-width:850px;font:16px/1.5 Arial,sans-serif;background:#fff;color:#162d33}'+bookletStyle+notePrintStyle+".bio-print{margin:1em 0}.bio-print .bio-section{margin:.85em 0;border-top:1px solid #bbb;padding-top:.6em}.bio-print .bio-term{font-weight:700}.bio-print .bio-equation{font-weight:700;padding:.45em;border:1px solid #888;overflow-wrap:anywhere}.bio-print .bio-point{margin:.4em 0}.bio-print .bio-print-table{width:100%;border-collapse:collapse;table-layout:fixed}.bio-print-table th,.bio-print-table td{border:1px solid #aaa;text-align:left;vertical-align:top;padding:5px;overflow-wrap:anywhere}.bio-print .bio-print-visual,.bio-print .bio-formula,.bio-print .bio-example{break-inside:avoid;page-break-inside:avoid}.bio-print .bio-warning{border-left:3px solid #777;padding-left:.6em}.bio-print h4{margin:.6em 0 .3em}"+'<\/style></head><body>'+weeklyBooklet(p,w)+'</body></html>';
   const blob=new Blob([doc],{type:'text/html;charset=utf-8'});
   const download=()=>{const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};
   try{const file=new File([blob],filename,{type:'text/html'});if(navigator.canShare?.({files:[file]})){navigator.share({files:[file],title}).catch(e=>{if(e?.name!=='AbortError')download()});return}}catch(e){}

@@ -1638,5 +1638,5 @@ const VisualAids=(()=>{
   return '';
  }
  function render(record){if(!record)return '';const [title,kind,items,cue]=record;return '<section class="card va-card"><h3>'+esc(title)+'</h3><figure class="va-figure">'+diagram(kind,items)+'<figcaption>'+esc(cue)+'</figcaption></figure></section>'}
- return {lesson:id=>render(lessons[id]),topic:(subject,id)=>render(topics[subject+':'+id]),hasTopic:(subject,id)=>!!topics[subject+':'+id],lessonIds:Object.keys(lessons),topicIds:Object.keys(topics)};
+ return {inline:record=>{if(!record)return '';const [title,kind,items,cue]=record;return '<div class="va-card bio-visual"><h4>'+esc(title)+'</h4><figure class="va-figure">'+diagram(kind,items)+'<figcaption>'+esc(cue)+'</figcaption></figure></div>'},lesson:id=>render(lessons[id]),topic:(subject,id)=>render(topics[subject+':'+id]),hasTopic:(subject,id)=>!!topics[subject+':'+id],lessonIds:Object.keys(lessons),topicIds:Object.keys(topics)};
 })();
