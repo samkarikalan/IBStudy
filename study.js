@@ -91,7 +91,7 @@ const Study=(()=>{
  const plannerDays=[['bio','eng'],['math','jpn'],['chem','bus'],['bio','eng'],['math','jpn'],['chem','bus']];
  const plannerTargets={bio:180,chem:180,math:180,eng:150,jpn:120,bus:120};
  const plannerNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
- let plannerWeek='',plannerKey='',plannerReturn=false,plannerSubjectId='',plannerSessionReturn='planner';
+ let plannerWeek='',plannerSubjectId='',plannerRun=null;
  const addDate=(v,n)=>{const d=new Date(v+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
  const monday=v=>{const d=new Date(v+'T00:00:00Z');return addDate(v,-((d.getUTCDay()+6)%7))};
  const clampWeek=v=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(v)||!Number.isFinite(Date.parse(v+'T00:00:00Z')))return plannerStart;return [plannerStart,monday(v),plannerEnd].sort()[1]};
@@ -144,7 +144,7 @@ const Study=(()=>{
   return days;
  }
  const plannerAll=()=>plannerSchedule(plannerWeek).flatMap(d=>d.slots);
- const plannerSlot=()=>plannerAll().find(x=>x.key===plannerKey);
+ const plannerSlot=()=>plannerRun?.slot||null;
  function plannerRow(action,id,title,detail){
   return '<button class="study-topic-row" data-study-action="'+esc(action)+'" data-planner-id="'+esc(id)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(detail)+'</small></span><span class="chevron" aria-hidden="true">›</span></button>';
  }
@@ -186,32 +186,58 @@ const Study=(()=>{
   html+='<details class="card study-details"><summary>Study hours by subject</summary>'+subjects().map(s=>{const plan=required.filter(x=>x.subject===s.id).reduce((n,x)=>n+x.minutes,0),used=all.filter(x=>(plannerLog(x.key)?plannerLog(x.key).subject:x.subject)===s.id).reduce((n,x)=>n+(plannerLog(x.key)?.minutes||0),0);return bar(plannerLabel(s.id),pct(used/plan*100),duration(used)+' recorded / '+duration(plan)+' planned')}).join('')+'</details><div class="card"><h3>Schedule settings</h3><form id="plannerSettingsForm"><div class="field"><label>Daily study start (Japan time)</label><input name="start" type="time" min="06:00" max="18:00" required value="'+esc(plannerPrefs().start||'17:30')+'"></div><p class="hint">A 15-minute break separates the two subjects each day. Change the start time to suit school and family commitments.</p><button type="submit" class="button secondary full">Save start time</button></form></div>';
   return html;
  }
- function plannerSession(){
-  const x=plannerSlot();if(!x)return '<div class="card">Session is not available.</div>';
-  const log=plannerLog(x.key),p=plannerPack(x.subject),week=x.week;
-  let html='<div class="card"><p class="hint">'+esc(dateLabel(x.date))+' · '+clock(x.start)+'–'+clock(x.end)+' JST</p><h2>'+esc(x.optional?'Optional revision':plannerLabel(x.subject))+'</h2><p class="hint">'+duration(x.minutes)+(x.optional?' optional · '+x.reason:' planned study')+'</p>'+(x.exam?'<p class="notice">GIIS exam: '+esc(dateLabel(x.exam.date))+' · check the actual test scope.</p>':'')+'</div>';
-  const scope=x.subject?list(x.subject).filter(t=>(selected()?.topics?.[x.subject]||[]).includes(t.key)):[];
-  if(x.subject){
-   html+='<div class="card"><h3>Session tasks</h3>';
-   if(week&&x.items.length)html+=x.items.map(a=>plannerRow('planner-open',a.id,a.title,a.minutes+' min · '+a.kind+(['understood','practiced','exam-ready'].includes(data.topics[x.subject+':pack:'+a.id]?.status)?' · Completed':''))).join('')+'<p class="hint">'+(scope.length?'Linked to selected IB syllabus topics. Check practice against the school scope.':'Suggested IB revision · not a GIIS-confirmed examination scope.')+'</p>';
-   else if(scope.length)html+=plannerRow('planner-subject','','Open selected syllabus topics',scope.length+' confirmed IB topics');
-   else html+='<p class="hint">No confirmed school topics for this subject. Use the IB syllabus for general revision.</p>'+plannerRow('planner-subject','','Open IB syllabus','Shared study content');
-   html+='</div>';
-  }
-  html+='<div class="card"><h3>Record actual study time</h3><form id="plannerLogForm">'+(x.optional?'<div class="field"><label>Subject studied (optional)</label><select name="subject"><option value="">General revision / rest</option>'+subjects().map(s=>'<option value="'+s.id+'" '+((log?log.subject:x.subject)===s.id?'selected':'')+'>'+esc(plannerLabel(s.id))+'</option>').join('')+'</select></div>':'')+'<div class="field"><label>Actual minutes</label><input name="minutes" type="number" min="0" max="720" step="1" required placeholder="e.g. '+x.minutes+'" value="'+(log?log.minutes:'')+'"></div><div class="field"><label>Study note (optional)</label><textarea name="note" rows="3" maxlength="1000">'+esc(log?.note||'')+'</textarea></div><button type="submit" class="button full">Save study time</button><p class="hint">Only the time you enter is counted as actual study time. Saved in private GitHub.</p></form></div>';
-  return html;
+ function plannerOpen(x){
+  plannerRun={slot:x,origin:view==='planner-by-subject'?'planner-by-subject':'planner',index:0,finished:new Set(),returnView:null};
+  packTrail=[];packId='';subjectId=x.subject||'';
+  plannerOpenTask();
  }
+ function plannerOpenTask(){
+  const x=plannerSlot(),a=x?.items[plannerRun.index];
+  packTrail=[];packId='';
+  if(a){view=a.kind==='lesson'?'pack-lesson':'pack-practice-one';packId=a.id}
+  else if(x.subject){view=semesterTopics().confirmed?'subject-semester':'subject-all'}
+  else view='planner-revision';
+  plannerRun.rootView=view;error='';repaint();
+ }
+ function plannerAtTask(){
+  if(!plannerRun||view==='planner-finish'||packTrail.length)return false;
+  const a=plannerSlot().items[plannerRun.index];
+  return a?view===plannerRun.rootView&&packId===a.id:view===plannerRun.rootView||(view==='topic'&&topicParent===plannerRun.rootView);
+ }
+ function plannerLeave(){
+  view=plannerRun?.origin||'planner';plannerRun=null;packTrail=[];packId='';error='';repaint();
+ }
+ function plannerAdvance(){
+  if(!plannerAtTask())return;
+  const x=plannerSlot(),a=x.items[plannerRun.index];
+  if(a)plannerRun.finished.add(a.id);
+  if(plannerRun.index+1<x.items.length){plannerRun.index++;plannerOpenTask();return}
+  plannerRun.returnView=view;view='planner-finish';error='';repaint();
+ }
+ function plannerStudyAction(){
+  if(!plannerAtTask())return '';
+  const x=plannerSlot(),more=plannerRun.index+1<x.items.length;
+  return '<div class="lesson-completion"><button class="button full" data-study-action="planner-advance">'+(more?'Next study task':'Finish study')+'</button></div>';
+ }
+ function plannerRevision(){
+  return '<div class="card"><h2>Optional revision</h2><p class="hint">Revise a weak topic, review your notes or take a rest.</p></div>';
+ }
+ function plannerFinish(){
+  const x=plannerSlot();if(!x)return '';
+  const log=plannerLog(x.key);
+  return '<div class="card planner-finish"><h2>Finish study session</h2><p class="hint">'+esc(x.subject?plannerLabel(x.subject):'Optional revision')+' · '+esc(dateLabel(x.date))+'</p><div class="subject row"><span>Planned study time</span><strong>'+x.minutes+' min</strong></div><div class="divider"></div><form id="plannerLogForm">'+(x.optional?'<div class="field"><label for="plannerLogSubject">Subject studied (optional)</label><select id="plannerLogSubject" name="subject"><option value="">General revision / rest</option>'+subjects().map(s=>'<option value="'+s.id+'" '+((log?log.subject:x.subject)===s.id?'selected':'')+'>'+esc(plannerLabel(s.id))+'</option>').join('')+'</select></div>':'')+'<div class="field"><label for="plannerActualMinutes">Actual study time (minutes)</label><input id="plannerActualMinutes" name="minutes" type="number" inputmode="numeric" min="0" max="720" step="1" required placeholder="Enter minutes" value="'+(log?log.minutes:'')+'"></div><div class="field"><label for="plannerStudyNote">Study note (optional)</label><textarea id="plannerStudyNote" name="note" rows="4" maxlength="1000" placeholder="Enter your study notes...">'+esc(log?.note||'')+'</textarea></div><button type="submit" class="button full">Save &amp; Finish</button></form></div>';
+ }
+
  function plannerClick(action,id){
-  if(action==='planner-home'){plannerWeek=plannerWeek||clampWeek(localDate());view='planner';repaint();return}
-  if(action==='planner-subject-home'){view='planner-subject-home';repaint();return}
+  if(action==='planner-home'){plannerRun=null;plannerWeek=plannerWeek||clampWeek(localDate());view='planner';repaint();return}
+  if(action==='planner-subject-home'){plannerRun=null;view='planner-subject-home';repaint();return}
   if(action==='planner-subject-select'&&subjects().some(s=>s.id===id)){plannerSubjectId=id;plannerWeek=plannerWeek||clampWeek(localDate());view='planner-by-subject';repaint();return}
   if(action==='planner-subject-week'&&view==='planner-by-subject'&&plannerWeekData(plannerSubjectId,id)){plannerWeek=clampWeek(id);repaint();return}
   if(action==='planner-materials'&&view==='planner-by-subject'&&id===plannerSubjectId&&plannerItems(id,plannerWeek).length){subjectId=id;packTrail=[];packGo('pack-week',plannerWeek);return}
   if(action==='planner-prev'||action==='planner-next'){plannerWeek=clampWeek(addDate(plannerWeek,action==='planner-prev'?-7:7));repaint();return}
-  if(action==='planner-session'){if(plannerAll().some(x=>x.key===id)){plannerKey=id;plannerSessionReturn=view==='planner-by-subject'?'planner-by-subject':'planner';view='planner-session';repaint()}return}
-  const x=plannerSlot();if(!x||!x.subject)return;
-  if(action==='planner-subject'){subjectId=x.subject;plannerReturn=true;view=(selected()?.topics?.[subjectId]||[]).length?'subject-semester':'subject-all';repaint();return}
-  if(action==='planner-open'&&x.week){subjectId=x.subject;packTrail=[];if(id==='week')packGo('pack-week',plannerWeek);else if(id==='flash')packGo('pack-week-flash',plannerWeek);else{const a=x.items.find(i=>i.id===id);if(a)packGo(a.kind==='lesson'?'pack-lesson':'pack-practice-one',id)}}
+  if(action==='planner-session'){const x=plannerAll().find(x=>x.key===id);if(x)plannerOpen(x);return}
+  if(action==='planner-advance'){plannerAdvance();return}
+
  }
 
  function sourceLinks(def){
@@ -378,7 +404,7 @@ const Study=(()=>{
   const pageRef=rawRef.match(/(?:pp?\.\s*)(\d+\s*[–-]\s*\d+|\d+)/i);
   const w=p.studyPlan?.weeks?.find(w=>(w.lessonIds||[]).includes(item.id));
   const heading=item.id==='bio-l01'?'Evolution and speciation':item.title;
-  return '<article class="visual-lesson"><div class="lesson-hero"><p class="lesson-kicker">'+esc(p.subject)+(codes.length?' · '+esc(codes.join(', ')):'')+'</p><h2>'+esc(heading)+'</h2>'+(heading!==item.title?'<p>'+esc(item.title)+'</p>':'')+(pageRef?'<p>Textbook reference: pages '+esc(pageRef[1])+(item.id.startsWith('chem-')?' (legacy edition)':'')+'</p>':'')+'<p class="lesson-duration">'+esc(item.minutes)+' min · '+esc(done(item.id)?'Completed':'Lesson')+'</p></div>'+ (typeof VisualAids!=='undefined'?VisualAids.lesson(item.id):'')+studyNotesHTML(p,item,true)+'<details class="card lesson-reference"><summary>Learning objectives</summary><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>'+(rawRef?'<div class="card lesson-reading">'+lessonReading(item)+'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button></div>':'')+'<div class="card"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+'</div>'+(w?.examTips?.length?'<div class="card lesson-exam"><h3>Exam tips for this week</h3><ul>'+w.examTips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'<details class="card lesson-reference"><summary>Related resources</summary>'+sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)))+(!rawRef?'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button>':'')+'</details><div class="lesson-completion">'+packCompletion(item)+'</div></article>';
+  return '<article class="visual-lesson"><div class="lesson-hero"><p class="lesson-kicker">'+esc(p.subject)+(codes.length?' · '+esc(codes.join(', ')):'')+'</p><h2>'+esc(heading)+'</h2>'+(heading!==item.title?'<p>'+esc(item.title)+'</p>':'')+(pageRef?'<p>Textbook reference: pages '+esc(pageRef[1])+(item.id.startsWith('chem-')?' (legacy edition)':'')+'</p>':'')+'<p class="lesson-duration">'+esc(item.minutes)+' min · '+esc(done(item.id)?'Completed':'Lesson')+'</p></div>'+ (typeof VisualAids!=='undefined'?VisualAids.lesson(item.id):'')+studyNotesHTML(p,item,true)+'<details class="card lesson-reference"><summary>Learning objectives</summary><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>'+(rawRef?'<div class="card lesson-reading">'+lessonReading(item)+'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button></div>':'')+'<div class="card"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+'</div>'+(w?.examTips?.length?'<div class="card lesson-exam"><h3>Exam tips for this week</h3><ul>'+w.examTips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'<details class="card lesson-reference"><summary>Related resources</summary>'+sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)))+(!rawRef?'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button>':'')+'</details>'+(plannerAtTask()?'':'<div class="lesson-completion">'+packCompletion(item)+'</div>')+'</article>';
  }
  const paragraphs=(a)=>a.map(x=>'<p>'+esc(x)+'</p>').join('');
  const answer=(v)=>'<details class="study-answer"><summary>Show answer / guidance</summary>'+paragraphs(Array.isArray(v)?v:[v])+'</details>';
@@ -394,6 +420,7 @@ const Study=(()=>{
   return '<div class="card"><h3>'+({lessons:'Lessons',practice:'Practice assessments',flashcards:'Flashcards'}[kind])+'</h3>'+arr.map(x=>packRow(x.title||flashTitle(x),(done(x.id)?'Completed · ':'')+(x.minutes?x.minutes+' min':kind==='flashcards'?'Tap to review':'Practice'),kind==='lessons'?'pack-lesson':kind==='practice'?'pack-practice-one':'pack-flash-one',x.id)).join('')+'</div>';
  }
  function packCompletion(item){
+  if(plannerAtTask())return '';
   return '<button class="button '+(done(item.id)?'secondary ':'')+'full" data-study-action="pack-complete" data-pack-id="'+esc(item.id)+'" '+(done(item.id)?'disabled':'')+'>'+ (done(item.id)?'Completed · saved to GitHub':'Mark complete')+'</button>';
  }
  function packResults(p){
@@ -619,8 +646,8 @@ const Study=(()=>{
   if(loading)return '<div class="card" role="status">Loading syllabus and private study progress…</div>';
   if(error&&!data)return '<div class="card"><h3>Study data unavailable</h3><p class="notice">'+esc(error)+'</p><button class="button full" data-study-action="refresh">Retry</button></div>';
   if(!catalog||!data)return '<div class="card"><p>Study data has not been loaded.</p><button class="button full" data-study-action="refresh">Load study data</button></div>';
-  const html=view==='ib-home'?ibHome():view==='giis-home'?giisHome():view==='term-home'?termHome():view==='subject-all'?subjectAll():view==='subject-semester'?subjectSemester():view==='subject-books'||view==='linked-books'?subjectBooks():view==='subject-progress'?subjectProgress():view==='planner'?plannerOverview():view==='planner-subject-home'?plannerSubjectHome():view==='planner-by-subject'?plannerOverview(plannerSubjectId):view==='planner-session'?plannerSession():view.startsWith('pack-')?packScreen():view==='subject'?subject():view==='assign'?assign():view==='topic'?topic():view==='new-term'?termForm():view==='link-term'?termForm(true):root();
-  return '<div class="study-layout" id="studyLayout"><div id="studyMessage" role="status">'+(error?'<p class="notice">'+esc(error)+'</p>':'')+'</div>'+html+'</div>';
+  const html=view==='ib-home'?ibHome():view==='giis-home'?giisHome():view==='term-home'?termHome():view==='subject-all'?subjectAll():view==='subject-semester'?subjectSemester():view==='subject-books'||view==='linked-books'?subjectBooks():view==='subject-progress'?subjectProgress():view==='planner'?plannerOverview():view==='planner-subject-home'?plannerSubjectHome():view==='planner-by-subject'?plannerOverview(plannerSubjectId):view==='planner-finish'?plannerFinish():view==='planner-revision'?plannerRevision():view.startsWith('pack-')?packScreen():view==='subject'?subject():view==='assign'?assign():view==='topic'?topic():view==='new-term'?termForm():view==='link-term'?termForm(true):root();
+  return '<div class="study-layout" id="studyLayout"><div id="studyMessage" role="status">'+(error?'<p class="notice">'+esc(error)+'</p>':'')+'</div>'+html+plannerStudyAction()+'</div>';
  }
  function repaint(){if(page==='study'){render();window.scrollTo(0,0)}}
  function validateCatalog(c){
@@ -642,19 +669,19 @@ const Study=(()=>{
   }catch(e){if(g===epoch){data=null;error=e.message||'Could not load study data.'}}
   finally{if(g===epoch){loading=false;repaint()}}
  }
- function reset(){topicParent='subject-all';formReturn='home';semesterChoice=null;plannerWeek='';plannerKey='';plannerReturn=false;plannerSubjectId='';plannerSessionReturn='planner';epoch++;catalog=null;materials=null;materialsError='';books=null;booksError='';readings=null;readingsError='';termSettingsOpen=false;packId='';packTrail=[];data=null;loading=false;busy=false;error='';view='home';mode='giis';termId='';subjectId='';topicId='';pendingRecordId=null}
+ function reset(){topicParent='subject-all';formReturn='home';semesterChoice=null;plannerWeek='';plannerRun=null;plannerSubjectId='';epoch++;catalog=null;materials=null;materialsError='';books=null;booksError='';readings=null;readingsError='';termSettingsOpen=false;packId='';packTrail=[];data=null;loading=false;busy=false;error='';view='home';mode='giis';termId='';subjectId='';topicId='';pendingRecordId=null}
  function back(){
   if(busy)return true;
   if(view==='home')return false;
   if(view==='linked-books'){view=booksReturn;repaint();return true}
-  if(view==='planner-session'){view=plannerSessionReturn;error='';repaint();return true}
+  if(view==='planner-finish'&&plannerRun){view=plannerRun.returnView;error='';repaint();return true}
+  if(plannerAtTask()&&view!=='topic'){if(plannerRun.index>0){plannerRun.index--;plannerOpenTask()}else plannerLeave();return true}
   if(view==='planner'||view==='planner-subject-home'){view='giis-home';error='';repaint();return true}
   if(view==='planner-by-subject'){view='planner-subject-home';error='';repaint();return true}
-  if(['subject','subject-all','subject-semester'].includes(view)&&plannerReturn){plannerReturn=false;view='planner-session';repaint();return true}
   if(view.startsWith('pack-')){const last=packTrail.pop();view=last?.view||'subject';packId=last?.id||'';error='';repaint();return true}
   view=view==='topic'?topicParent:(view==='assign'||view==='new-term'||view==='link-term')?formReturn:view==='subject-semester'?'term-home':view==='term-home'?'giis-home':view==='subject'?'ib-home':(['subject-all','subject-books','subject-progress'].includes(view))?'subject':'home';error='';repaint();return true;
  }
- function openTerm(id){if(busy)return;mode='giis';pendingRecordId=id;termId='record:'+id;view='term-home';go('study')}
+ function openTerm(id){if(busy)return;plannerRun=null;mode='giis';pendingRecordId=id;termId='record:'+id;view='term-home';go('study')}
  function status(message){const el=document.getElementById('studyMessage');if(el)el.innerHTML='<p class="notice">'+esc(message)+'</p>'}
  async function commit(next,after){
   if(busy||!data)return;
@@ -680,10 +707,10 @@ const Study=(()=>{
    if(studyAction==='pack-flash-step'){if(flashDeck(p).some(x=>x.id===id)){packId=id;repaint()}return true}
    packGo(studyAction,id);return true;
   }
-  if(studyMode){mode=studyMode;view=mode==='ib'?'ib-home':'giis-home';packTrail=[];repaint()}
-  else if(studySubject){plannerReturn=false;subjectId=studySubject;view=view==='term-home'?'subject-semester':'subject';packTrail=[];packId='';repaint()}
+  if(studyMode){plannerRun=null;mode=studyMode;view=mode==='ib'?'ib-home':'giis-home';packTrail=[];repaint()}
+  else if(studySubject){plannerRun=null;subjectId=studySubject;view=view==='term-home'?'subject-semester':'subject';packTrail=[];packId='';repaint()}
   else if(studyTopic){topicParent=view;topicId=studyTopic;view='topic';repaint()}
-  else if(['ib-home','giis-home','term-home'].includes(studyAction)){mode=studyAction==='ib-home'?'ib':'giis';view=studyAction;packTrail=[];repaint()}
+  else if(['ib-home','giis-home','term-home'].includes(studyAction)){plannerRun=null;mode=studyAction==='ib-home'?'ib':'giis';view=studyAction;packTrail=[];repaint()}
   else if(studyAction==='lesson-books'||studyAction==='topic-books'){booksReturn=view;view='linked-books';repaint()}
   else if(studyAction==='refresh-books'){enter()}
   else if(['subject-all','subject-semester','subject-books','subject-progress'].includes(studyAction)){view=studyAction;repaint()}
@@ -714,9 +741,13 @@ const Study=(()=>{
    const start=String(f.get('start')||'');if(!/^((0[6-9]|1[0-7]):[0-5][0-9]|18:00)$/.test(start)){status('Choose a start time between 06:00 and 18:00.');return true}
    next.planner=copy(plannerPrefs());next.planner.start=start;commit(next);
   }else if(e.target.id==='plannerLogForm'){
+   if(view!=='planner-finish'||!plannerRun)return true;
    const x=plannerSlot(),raw=f.get('minutes'),minutes=Number(raw);if(!x||raw===null||raw===''||!Number.isInteger(minutes)||minutes<0||minutes>720){status('Enter actual minutes from 0 to 720.');return true}
    const subject=x.optional?String(f.get('subject')||''):x.subject;if(subject&&!subjects().some(s=>s.id===subject)){status('Select a valid subject.');return true}
-   next.planner=copy(plannerPrefs());next.planner.logs??={};next.planner.logs[x.key]={date:x.date,subject,minutes,note:String(f.get('note')||'').slice(0,1000),updatedAt:new Date().toISOString()};commit(next);
+   next.planner=copy(plannerPrefs());next.planner.logs??={};next.planner.logs[x.key]={date:x.date,subject,minutes,note:String(f.get('note')||'').slice(0,1000),updatedAt:new Date().toISOString()};
+   // Only explicitly finished tasks are marked; preserve grades and existing completion.
+   if(minutes>0&&subject===x.subject)for(const id of plannerRun.finished){const key=subject+':pack:'+id,record=next.topics[key];if(!['understood','practiced','exam-ready'].includes(record?.status)){next.topics[key]={...(record||{attempts:[],note:''}),status:'understood',updatedAt:new Date().toISOString()}}}
+   commit(next,()=>{view=plannerRun.origin;plannerRun=null;packTrail=[];packId=''});
   }else if(e.target.id==='studyPackResultForm'){
    const item=pack()?.practice.find(x=>x.id===packId),c=practiceCriteria(item);if(!c)return true;
    const marks={},date=String(f.get('date')||''),scoreSource=String(f.get('scoreSource')||'');
@@ -751,5 +782,5 @@ const Study=(()=>{
   }
   return true;
  }
- return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,openHome:()=>{view='home';packTrail=[];plannerReturn=false;},openGIIS:()=>{mode='giis';view='giis-home';packTrail=[];plannerReturn=false;},openTermHome:()=>{mode='giis';view='term-home';packTrail=[];plannerReturn=false;},title:()=>view==='ib-home'?'IB':view==='giis-home'?'GIIS':view==='term-home'?'Term examination':view==='subject-books'||view==='linked-books'?'Textbooks & resources':view==='subject-progress'?'My progress':view==='subject-all'?'Complete syllabus':view==='subject-semester'?'Term syllabus':view==='planner'?'Weekly study plan':view==='planner-subject-home'?'Subject study plan':view==='planner-by-subject'?plannerLabel(plannerSubjectId):view==='planner-session'?'Study session':view.startsWith('pack-')?({'pack-home':'Study plan','pack-weeks':'Weekly plan','pack-extra':'Extra revision','pack-week':'Study week','pack-week-print':'Weekly study booklet','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?((subjectId==='jpn'?subjectDef('jpn')?.title:subjectId==='eng'?'English A SL':subjects().find(s=>s.id===subjectId)?.name)||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
+ return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,openHome:()=>{view='home';packTrail=[];plannerRun=null;},openGIIS:()=>{mode='giis';view='giis-home';packTrail=[];plannerRun=null;},openTermHome:()=>{mode='giis';view='term-home';packTrail=[];plannerRun=null;},title:()=>view==='ib-home'?'IB':view==='giis-home'?'GIIS':view==='term-home'?'Term examination':view==='subject-books'||view==='linked-books'?'Textbooks & resources':view==='subject-progress'?'My progress':view==='subject-all'?'Complete syllabus':view==='subject-semester'?'Term syllabus':view==='planner'?'Weekly study plan':view==='planner-subject-home'?'Subject study plan':view==='planner-by-subject'?plannerLabel(plannerSubjectId):view==='planner-finish'?'Finish study':view==='planner-revision'?'Optional revision':view.startsWith('pack-')?({'pack-home':'Study plan','pack-weeks':'Weekly plan','pack-extra':'Extra revision','pack-week':'Study week','pack-week-print':'Weekly study booklet','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?((subjectId==='jpn'?subjectDef('jpn')?.title:subjectId==='eng'?'English A SL':subjects().find(s=>s.id===subjectId)?.name)||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
 })();

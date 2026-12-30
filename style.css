@@ -433,3 +433,5 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
 .planner-day .study-topic-row:last-of-type{padding-bottom:0}
 .planner-day .study-topic-row small,.planner-day .study-topic-row .chevron{color:var(--day-muted)}
 .planner-day .study-topic-row strong{font-weight:700}
+
+.planner-finish .subject.row{align-items:center;justify-content:space-between;gap:12px}.planner-finish .subject.row strong{white-space:nowrap}.planner-finish form{margin-top:1em}
