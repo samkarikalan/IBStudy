@@ -70,11 +70,12 @@ function latest(){return sorted().at(-1)||null}
 function basis(){return state.assessmentMode==='official'?(sorted().filter(t=>t.kind==='Final').at(-1)||sorted().filter(t=>t.kind==='Predicted').at(-1)||latest()):latest()}
 function calc(t){let vals=SUBJECTS.map(([k])=>t?.grades[k]);let count=vals.filter(validGrade).length;let total=vals.reduce((a,b)=>a+(validGrade(b)?b:0),0);return{count,total,complete:count===6,full:count===6&&validCore(t?.core)?total+t.core:null}}
 const dateLabel=s=>s?new Date(s+'T12:00:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'';
-function go(p){if(page==='study'&&Study.isBusy())return;if(p==='studyHub'){Study.openHome();p='study'}if(!PAGES[p])return;if(page==='schoolImport'&&schoolBusy)return;if(page==='schoolImport'&&p!=='schoolImport'){schoolDraft=null;schoolNotice=''}if(p==='universities'&&page!=='program'&&page!=='universities'){uniCategory='menu';uniSearch='';filter='all'}if(p!=='program')programId=null;page=p;editId=null;uniEdit=null;menuOpen=false;render();window.scrollTo(0,0);if(p==='recovery')refreshRecovery();if(p==='study')Study.enter()}
+let schoolScheduleParent='school';
+function go(p){if(p==='schoolSchedule')schoolScheduleParent=page==='study'?'term':'school';if(page==='study'&&Study.isBusy())return;if(p==='studyHub'){Study.openHome();p='study'}if(!PAGES[p])return;if(page==='schoolImport'&&schoolBusy)return;if(page==='schoolImport'&&p!=='schoolImport'){schoolDraft=null;schoolNotice=''}if(p==='universities'&&page!=='program'&&page!=='universities'){uniCategory='menu';uniSearch='';filter='all'}if(p!=='program')programId=null;page=p;editId=null;uniEdit=null;menuOpen=false;render();window.scrollTo(0,0);if(p==='recovery')refreshRecovery();if(p==='study')Study.enter()}
 function statTag(txt,type=''){return '<span class="tag '+type+'">'+esc(txt)+'</span>'}
-const PAGES={studyHub:'Study',universityHub:'University',study:'My Study',schoolLearning:'Learning',schoolUpdates:'School updates',schoolServices:'School services',schoolArchive:'Saved school archive',schoolDetail:'School records',schoolReport:'School report',school:'MyGIIS',schoolRecords:'School results',schoolSchedule:'Exams & calendar',schoolAttendance:'Attendance',schoolCore:'TOK, EE & CAS',schoolOther:'Assignments & feedback',schoolSync:'Refresh school data',schoolPortal:'School portal',schoolImport:'Import school report',home:'IBStudy',academics:'My Academics',terms:'Term records',dashboard:'Academic progress',universities:'University Finder',program:'University Details',preparation:'Admission Preparation',exams:'Entrance Exams',guide:'Admission Guide',applications:'My Applications',prep:'Preparation Checklist',settings:'Settings',manager:'University Manager',recovery:'Data Protection'};
+const PAGES={studyHub:'Study',universityHub:'University',study:'My Study',schoolLearning:'Learning',schoolUpdates:'School updates',schoolServices:'School services',schoolArchive:'Saved school archive',schoolDetail:'School records',schoolReport:'School report',school:'MyGIIS',schoolRecords:'School results',schoolSchedule:'Exams & calendar',schoolAttendance:'Attendance',schoolCore:'TOK, EE & CAS',schoolOther:'Assignments & feedback',schoolSync:'Refresh school data',schoolPortal:'School portal',schoolImport:'Import school report',home:'IBStudy',academics:'School marks & progress',terms:'Term records',dashboard:'Academic progress',universities:'University Finder',program:'University Details',preparation:'Admission Preparation',exams:'Entrance Exams',guide:'Admission Guide',applications:'My Applications',prep:'Preparation Checklist',settings:'Settings',manager:'University Manager',recovery:'Data Protection'};
 function screenTitle(){if(page==='study')return Study.title();if(page==='schoolDetail')return SchoolArchive.labels[archiveSelected]||'School records';if(page==='schoolReport')return 'Report card';if(page==='terms'&&editId!==null)return editId==='new'?'Enter marks':'Edit marks';if(page==='universities'&&CATEGORIES[uniCategory])return CATEGORIES[uniCategory][0];if(page==='manager'&&uniEdit!==null)return uniEdit==='new'?'Add program':'Edit program';return PAGES[page]}
-function backAction(){if(page==='study'){if(!Study.back())go('home');return}if(page==='schoolDetail'){go(archiveParent);return}if(page==='schoolReport'){go(archiveReportParent);return}if(['schoolLearning','schoolUpdates','schoolServices','schoolArchive'].includes(page)){go('school');return}if(['schoolRecords','schoolSchedule','schoolAttendance','schoolCore','schoolOther','schoolSync'].includes(page)){if(schoolWriteBusy)return;go('school');return}if(['schoolPortal','schoolImport'].includes(page)){if(schoolBusy)return;if(schoolDraft&&!confirm('Discard the unsaved report review?'))return;schoolDraft=null;schoolNotice='';go(page==='schoolImport'?'academics':'school');return}if(page==='program'){go('universities');return}if(page==='universities'&&uniCategory!=='menu'){uniCategory='menu';uniSearch='';filter='all';render();window.scrollTo(0,0);return}if(page==='terms'&&editId!==null){editId=null;render();return}if(page==='manager'&&uniEdit!==null){uniEdit=null;render();return}if(['manager','recovery'].includes(page)){go('settings');return}if(['terms','dashboard'].includes(page)){go('academics');return}if(['prep','exams','guide'].includes(page)){go('preparation');return}if(['school','academics'].includes(page)){go('studyHub');return}if(['universities','preparation','applications'].includes(page)){go('universityHub');return}go('home')}
+function backAction(){if(page==='study'){if(!Study.back())go('home');return}if(page==='schoolDetail'){go(archiveParent);return}if(page==='schoolReport'){go(archiveReportParent);return}if(['schoolLearning','schoolUpdates','schoolServices','schoolArchive'].includes(page)){go('school');return}if(page==='schoolSchedule'&&schoolScheduleParent==='term'){Study.openTermHome();go('study');return}if(['schoolRecords','schoolSchedule','schoolAttendance','schoolCore','schoolOther','schoolSync'].includes(page)){if(schoolWriteBusy)return;go('school');return}if(['schoolPortal','schoolImport'].includes(page)){if(schoolBusy)return;if(schoolDraft&&!confirm('Discard the unsaved report review?'))return;schoolDraft=null;schoolNotice='';go(page==='schoolImport'?'academics':'school');return}if(page==='program'){go('universities');return}if(page==='universities'&&uniCategory!=='menu'){uniCategory='menu';uniSearch='';filter='all';render();window.scrollTo(0,0);return}if(page==='terms'&&editId!==null){editId=null;render();return}if(page==='manager'&&uniEdit!==null){uniEdit=null;render();return}if(['manager','recovery'].includes(page)){go('settings');return}if(['terms','dashboard'].includes(page)){go('academics');return}if(['prep','exams','guide'].includes(page)){go('preparation');return}if(page==='school'){go('academics');return}if(page==='academics'){Study.openGIIS();go('study');return}if(['universities','preparation','applications'].includes(page)){go('universityHub');return}go('home')}
 function render(){
  const editing=page==='schoolImport'||(page==='terms'&&editId!==null)||(page==='manager'&&uniEdit!==null);
  document.body.classList.add('connected');
@@ -94,14 +95,7 @@ function home(){
  ['universityHub','My University','University search, admission & applications','','universities']
  ]);
 }
-function studyHub(){
- const c=calc(basis());
- return moduleCards([
- ['study','Study materials','IB units, semester study & master planner','','guide'],
- ['academics','My Academics','Term marks & academic progress',c.complete?(c.full!==null?c.full+'/45':c.total+'/42'):'No complete score','terms'],
- ['school','MyGIIS','School records, exams & updates','','home']
- ]);
-}
+function studyHub(){return Study.renderPage()}
 function universityHub(){
  const all=catalog(),tracked=all.filter(u=>isTracked(u)).length,done=TASKS.filter(([k])=>state.prep[k]).length;
  return moduleCards([
@@ -115,7 +109,8 @@ function academics(){
  return moduleCards([
  ['schoolImport','Import school report','Import a MyGIIS PDF','','terms'],
  ['terms','Term records','Enter or edit your term marks',state.terms.length+' records','terms'],
- ['dashboard','Academic progress','Scores, targets and subject progress',c.complete?(c.full!==null?c.full+'/45':c.total+'/42'):'No complete score','dashboard']
+ ['dashboard','Academic progress','Scores, targets and subject progress',c.complete?(c.full!==null?c.full+'/45':c.total+'/42'):'No complete score','dashboard'],
+ ['school','Saved MyGIIS records','Official reports, attendance, announcements & services','','home']
  ]);
 }
 function preparation(){
@@ -265,7 +260,6 @@ function school(){
  const a=archiveData(),n=SchoolArchive.schedule(a).length;
  return moduleCards([
  ['schoolRecords','Results & reports','Official school reports and grades',a?a.documents.length+' PDFs':'','terms'],
- ['schoolSchedule','Exams & calendar','Exam dates, events and timetable',n?n+' exams':'','applications'],
  ['schoolAttendance','Attendance','School attendance and report summaries','','dashboard'],
  ['schoolLearning','Learning','Assignments, resources, syllabus and teachers','','guide'],
  ['schoolUpdates','School updates','Announcements and parent-teacher feedback','','prep'],
@@ -463,7 +457,7 @@ function rememberToken(token,remember){
 }
 function setupHeader(){
  document.body.classList.remove('connected');
- document.getElementById('shell').innerHTML='<div class="header-inner"><div><p class="eyebrow">JAPAN · 2028 ADMISSION</p><h1>IBStudy</h1></div><span class="version">v5.14</span></div>';
+ document.getElementById('shell').innerHTML='<div class="header-inner"><div><p class="eyebrow">JAPAN · 2028 ADMISSION</p><h1>IBStudy</h1></div><span class="version">v5.15</span></div>';
 }
 function setup(message=''){
  setupHeader();
@@ -506,7 +500,7 @@ function disconnectDevice(){
 }
 
 // Public app-version metadata only. The private GitHub database and credentials are never sent to this endpoint.
-const APP_VERSION='5.14';
+const APP_VERSION='5.15';
 let availableAppVersion='',appVersionChecking=false,appVersionMessage='',appVersionApplying=false;
 function isNewerAppVersion(next,current=APP_VERSION){
  if(typeof next!=='string'||!/^\d{1,4}(?:\.\d{1,4}){1,2}$/.test(next))return false;
