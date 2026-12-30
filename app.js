@@ -457,7 +457,7 @@ function rememberToken(token,remember){
 }
 function setupHeader(){
  document.body.classList.remove('connected');
- document.getElementById('shell').innerHTML='<div class="header-inner"><div><p class="eyebrow">JAPAN · 2028 ADMISSION</p><h1>IBStudy</h1></div><span class="version">v5.20</span></div>';
+ document.getElementById('shell').innerHTML='<div class="header-inner"><div><p class="eyebrow">JAPAN · 2028 ADMISSION</p><h1>IBStudy</h1></div><span class="version">v5.21</span></div>';
 }
 function setup(message=''){
  setupHeader();
@@ -500,7 +500,7 @@ function disconnectDevice(){
 }
 
 // Public app-version metadata only. The private GitHub database and credentials are never sent to this endpoint.
-const APP_VERSION='5.20';
+const APP_VERSION='5.21';
 let availableAppVersion='',appVersionChecking=false,appVersionMessage='',appVersionApplying=false;
 function isNewerAppVersion(next,current=APP_VERSION){
  if(typeof next!=='string'||!/^\d{1,4}(?:\.\d{1,4}){1,2}$/.test(next))return false;
