@@ -1,6 +1,6 @@
 {
   "format": "ibstudy-materials-pilot-v1",
-  "version": "2026-12-30.1",
+  "version": "2026-12-30.2",
   "reviewed": "2026-12-30",
   "syllabusCatalogVersion": "2026-12-28.1",
   "scope": {
@@ -103,9 +103,9 @@
       ],
       "studyPack": {
         "format": "ibstudy-study-pack-v1",
-        "version": "2026-12-29.1",
+        "version": "2026-12-30.2",
         "subject": "Biology HL",
-        "reviewed": "2026-12-29",
+        "reviewed": "2026-12-30",
         "intakeAim": "2028 entry, personal target 7/7; no grade forecast",
         "scope": {
           "status": "provisional-next-term",
@@ -114,7 +114,7 @@
           "missing": [
             "GIIS teacher-confirmed topics and assessment format"
           ],
-          "note": "Follow GIIS syllabus first; this is a provisional supplementary plan."
+          "note": "IB is the master syllabus. This January–March plan follows the provisional external-school topic mapping; GIIS has not confirmed its exact term scope. Study with C. J. Clegg, Andrew Davis and Christopher Talbot, Biology for the IB Diploma, Third Edition (Hodder Education, 2023, ISBN 9781398364240), using printed-page references. No textbook files are distributed."
         },
         "assessment": {
           "sourceId": "bio-ib",
@@ -245,18 +245,27 @@
               "a4-1"
             ],
             "component": "paper2",
-            "minutes": 45,
+            "minutes": 75,
             "objectives": [
               "Explain evolution as change in inherited characteristics of populations across generations.",
               "Link reproductive isolation to divergence and speciation.",
               "Interpret evidence from homologous structures and DNA comparisons."
             ],
             "notes": [
+              "Textbook study: Clegg, Davis & Talbot, Biology for the IB Diploma, 3rd edition (Hodder, 2023), printed textbook pages: A4.1 pp. 138–155; supporting A3.2 pp. 125–137. Read the relevant section in your own Drive copy.",
               "Evolution occurs in populations over generations; individuals do not evolve during their lives. Allele frequency is the fraction of copies of a particular allele in a gene pool.",
               "Homologous structures have a shared evolutionary origin even if their functions differ. Similar DNA sequences, fossils and anatomy provide independent lines of evidence for common ancestry.",
               "The biological species concept uses successful interbreeding and fertile offspring; it has limitations for asexual organisms, fossils and some hybridizing populations.",
               "Allopatric speciation begins when a geographic barrier reduces gene flow. Mutation, selection and genetic drift can produce divergence; reproductive isolation can persist even when a barrier disappears.",
-              "Conclusion: Isolation reduces gene flow, but geographic separation alone is not proof of new species; evidence of reproductive isolation is needed."
+              "Conclusion: Isolation reduces gene flow, but geographic separation alone is not proof of new species; evidence of reproductive isolation is needed.",
+              "Core distinction: evolution is a population-level change in inherited variation across generations; speciation is the origin of a reproductively separate lineage. A morphological difference by itself does not establish speciation.",
+              "Evidence: compare aligned DNA or protein sequences in homologous genes; fewer substitutions can support recent common ancestry, provided sequence identity, rate differences and the chosen gene are considered. Fossils add temporal evidence; selective breeding demonstrates that heritable variation can change under selection.",
+              "Homology means shared evolutionary origin (e.g. forelimb bones in a cat and seal); analogy means a similar function acquired independently (e.g. camera-like eyes in vertebrates and cephalopods). Convergent selection can produce similarity without close relatedness.",
+              "Allopatric speciation: a barrier reduces gene flow. Independently arising variation, drift and differing selection pressures produce divergence. If reproductive isolation persists even after contact, the populations may form distinct species. Sympatric speciation occurs without a geographic barrier, for instance through distinct ecological or mating preferences.",
+              "HL reproductive barriers: prezygotic barriers include different flowering times, courtship or gamete incompatibility; postzygotic barriers include hybrid inviability or sterility. In polyploid plants, chromosome doubling can restore pairing within a new lineage while impairing crosses with diploid parents.",
+              "Adaptive radiation: a common ancestral lineage diversifies into several lineages exploiting different ecological opportunities. Distinguish a branching history from unrelated organisms converging on the same adaptation.",
+              "Draw a diagram: one ancestral population → barrier or niche partition → restricted allele exchange → divergence → reproductive barriers. Sketch two alternative phylogenetic trees and check which pair shares the most recent node.",
+              "Revision: attempt the worked examples without revealing answers, then complete both practice sets and revisit missed concepts."
             ],
             "exercises": [
               {
@@ -266,6 +275,26 @@
               {
                 "q": "Why are a bat wing and whale flipper evidence for common ancestry?",
                 "answer": "Their corresponding underlying limb bones suggest inheritance from a common ancestor despite different functions."
+              },
+              {
+                "q": "Foundation / application — Foundation: Why do wings of butterflies and birds illustrate analogy?",
+                "answer": "Both facilitate flight, but their anatomical origins and evolutionary histories differ; flight evolved independently."
+              },
+              {
+                "q": "Foundation / application — Evidence: Species X,Y and Z differ from one another by 3 (X–Y), 12 (X–Z) and 11 (Y–Z) DNA bases in one aligned gene. Which pair is tentatively closer?",
+                "answer": "X and Y, because their sequences differ least. A single gene and mutation-rate variation limit the conclusion."
+              },
+              {
+                "q": "HL / exam reasoning — Explain: River formation divides a beetle population. Why is a river alone insufficient proof of new species?",
+                "answer": "It limits gene flow, but reproductive isolation must develop; if individuals can still produce fertile offspring after contact, separation alone may not establish distinct biological species."
+              },
+              {
+                "q": "HL / exam reasoning — HL: Compare sympatric speciation by niche specialization with allopatric speciation.",
+                "answer": "Both restrict gene flow and can lead to divergent allele frequencies. Sympatric occurs in the same region through ecological/mating isolation; allopatric starts with a spatial barrier."
+              },
+              {
+                "q": "Review and explain — HL: Why can chromosome doubling enable fertility in a hybrid plant?",
+                "answer": "Chromosome duplication supplies homologous partners for pairing in meiosis; balanced gametes may become possible within the new polyploid lineage."
               }
             ],
             "resourceIds": [
@@ -282,18 +311,27 @@
               "a4-1"
             ],
             "component": "paper2",
-            "minutes": 45,
+            "minutes": 75,
             "objectives": [
               "Explain natural selection through heritable variation and differential reproductive success.",
               "Calculate frequency and percentage-point change.",
               "Distinguish selection from drift and changes in individuals."
             ],
             "notes": [
+              "Textbook study: Clegg, Davis & Talbot, Biology for the IB Diploma, 3rd edition (Hodder, 2023), printed textbook pages: D4.1 pp. 779–797; A4.1 pp. 138–155. Read the relevant section in your own Drive copy.",
               "A population contains heritable variation. Environmental conditions affect survival and reproduction, so some inherited variants contribute more offspring than others.",
               "Natural selection acts on phenotypes, whereas evolution is measured as change in the genetic composition of populations. Adaptation is not a purposeful response to need.",
               "Directional selection favours one end of a trait distribution; stabilizing selection favours intermediate values; disruptive selection favours both extremes over intermediates.",
               "For a diploid sample of N individuals, frequency of A = (2 × number AA + number Aa)/(2N). A change from 0.20 to 0.50 is 30 percentage points, or a 150% relative increase.",
-              "Conclusion: Explain a selection mechanism using variation, selection pressure, reproductive success and inheritance; frequency data alone do not prove causation."
+              "Conclusion: Explain a selection mechanism using variation, selection pressure, reproductive success and inheritance; frequency data alone do not prove causation.",
+              "Selection acts on phenotypic differences: variation arises by mutation and recombination; resources are limited; individuals differ in survival or reproductive success; heritable alleles associated with greater success can increase in frequency. An individual does not evolve because it needs to.",
+              "Fitness is relative reproductive contribution in a particular environment, not muscular strength or lifespan. A trait can help in one environment but hinder in another. Sexual selection can favor traits that increase mating success despite survival costs.",
+              "HL gene pool calculations: for diploid counts AA, Aa, aa, p(A)=(2AA+Aa)/(2N), q(a)=(2aa+Aa)/(2N). Frequencies are fractions between 0 and 1, and p+q=1 for two alleles.",
+              "Hardy–Weinberg equilibrium (HL): p²+2pq+q²=1, where terms predict AA, Aa, aa under random mating, very large population, no net migration, mutation or selection. It provides a null model, not a universal law for actual genotype frequencies.",
+              "Worked example: 9% of a large equilibrium population expresses a fully recessive trait: q²=0.09, q=0.30, p=0.70, carriers=2(0.70)(0.30)=0.42, dominant homozygotes=0.49. Do not treat 9% as q.",
+              "Selection patterns: directional shifts the optimum toward one extreme; stabilizing favors intermediate values; disruptive favors both extremes relative to the middle. Draw three frequency graphs with identical axes, before and after selection; label changes in peak and spread.",
+              "Artificial selection differs by human choice of breeding parents. Model selection using simulated organisms of different heritable phenotypes on two backgrounds, with replicate populations and standardized sampling effort; use proportions across generations rather than one final count.",
+              "Revision: attempt the worked examples without revealing answers, then complete both practice sets and revisit missed concepts."
             ],
             "exercises": [
               {
@@ -303,6 +341,26 @@
               {
                 "q": "Why does antibiotic resistance become more common in a bacterial population exposed to an antibiotic?",
                 "answer": "Pre-existing or newly arising heritable resistance can improve survival/reproduction under exposure; resistant variants contribute disproportionately to later generations."
+              },
+              {
+                "q": "Foundation / application — In 100 individuals there are 30 AA, 50 Aa and 20 aa. Find p and q.",
+                "answer": "p=(60+50)/200=0.55, q=0.45."
+              },
+              {
+                "q": "Foundation / application — Recessive phenotype frequency is 0.16 in an equilibrium population. Find carrier frequency.",
+                "answer": "q=0.4, p=0.6, 2pq=0.48 (48%)."
+              },
+              {
+                "q": "HL / exam reasoning — In the same case, estimate number of carriers in 500 organisms.",
+                "answer": "0.48×500=240."
+              },
+              {
+                "q": "HL / exam reasoning — A seed-eating bird population shifts toward larger beaks during drought. Which selection pattern?",
+                "answer": "Directional selection if larger-beaked individuals leave more surviving offspring."
+              },
+              {
+                "q": "Review and explain — Explain why a trait favored by mate choice may increase even if it increases predation risk.",
+                "answer": "Net reproductive contribution may rise because mating advantage outweighs reduced survival."
               }
             ],
             "resourceIds": [
@@ -318,18 +376,27 @@
               "d3-2"
             ],
             "component": "paper2",
-            "minutes": 45,
+            "minutes": 75,
             "objectives": [
               "Distinguish genotype, phenotype, allele and dominance.",
               "Predict offspring using Punnett squares.",
               "Apply probability rules and explain expected versus observed ratios."
             ],
             "notes": [
+              "Textbook study: Clegg, Davis & Talbot, Biology for the IB Diploma, 3rd edition (Hodder, 2023), printed textbook pages: D3.2 pp. 725–759; supporting D2.1 pp. 648–669. Read the relevant section in your own Drive copy.",
               "Genotype is an individual’s allele combination; phenotype is its observable or measurable characteristic, influenced by genotype and environment.",
               "For a simple autosomal gene with complete dominance, Aa and AA have the dominant phenotype; aa has the recessive phenotype. Dominance does not mean an allele is common, beneficial or stronger.",
               "Meiosis separates homologous chromosomes, so heterozygous Aa parents each produce A and a gametes under the simple Mendelian model.",
               "For Aa × Aa: AA, Aa, Aa, aa; genotype ratio 1:2:1 and phenotype ratio 3:1 if A is fully dominant. Expected ratios are probabilities, not guaranteed outcomes in small families.",
-              "Conclusion: State the inheritance assumptions, allele symbols, gametes and probabilities; relate the genotype ratio to phenotype only when the dominance pattern is known."
+              "Conclusion: State the inheritance assumptions, allele symbols, gametes and probabilities; relate the genotype ratio to phenotype only when the dominance pattern is known.",
+              "Meiosis produces haploid gametes from diploid cells; fertilization restores diploidy. Homologous chromosomes separate in meiosis I, sister chromatids in meiosis II. Segregation of alleles explains why a heterozygote usually produces two allele types in equal numbers.",
+              "Genotype describes the allele combination; phenotype results from genotype, environmental influences and their interaction. Dominant does not mean common or advantageous. In a fully penetrant simple model, AA and Aa may have the same phenotype.",
+              "Monohybrid cross procedure: define symbols, write parents, identify possible gametes, construct Punnett squares, calculate genotype and phenotype probabilities, then answer the exact question. Aa×Aa yields 1 AA:2 Aa:1 aa and usually 3 dominant:1 recessive.",
+              "Test cross: cross an organism displaying a dominant phenotype with a homozygous recessive individual. A 1:1 phenotype split is expected from Aa×aa; all dominant offspring are expected from AA×aa. A small sample cannot prove a genotype.",
+              "Incomplete dominance yields intermediate heterozygotes; codominance expresses both allele products. The ABO locus has Iᴬ, Iᴮ and i in the gene pool; IᴬIᴮ expresses AB, and ii expresses O. A diploid individual has at most two alleles at that locus.",
+              "Phenylketonuria illustrates how a recessive metabolic gene variant affects phenotype and how early dietary management can change outcome; it is not a universal example of complete penetrance for all genetic disorders. Phenotypic plasticity means the same genotype can yield different phenotypes in different environments.",
+              "Diagram task: draw meiosis of an Aa cell and a 2×2 Punnett table. For a flowering plant cross, explain how controlled pollen transfer, preventing unwanted pollen and scoring offspring phenotypes test the inheritance hypothesis.",
+              "Revision: attempt the worked examples without revealing answers, then complete both practice sets and revisit missed concepts."
             ],
             "exercises": [
               {
@@ -339,6 +406,26 @@
               {
                 "q": "Two Aa parents have two offspring. What is the chance both are aa (independent segregation)?",
                 "answer": "(1/4)×(1/4)=1/16."
+              },
+              {
+                "q": "Foundation / application — Cross Rr×rr with R dominant. Probability of recessive phenotype?",
+                "answer": "1/2; Rr and rr in equal expected proportions."
+              },
+              {
+                "q": "Foundation / application — A heterozygous red/white flower is pink under incomplete dominance. Pink×pink outcomes?",
+                "answer": "1 red:2 pink:1 white."
+              },
+              {
+                "q": "HL / exam reasoning — Iᴬi × Iᴮi. Give ABO phenotypes and probabilities.",
+                "answer": "A, B, AB and O each 25% under standard ABO inheritance."
+              },
+              {
+                "q": "HL / exam reasoning — Two unaffected heterozygous parents have one affected child. Probability next child is affected for an autosomal recessive trait?",
+                "answer": "1/4, assuming independent pregnancies and simple inheritance."
+              },
+              {
+                "q": "Review and explain — A plant grows taller in high light than low light with similar genotypes. Explain why height is not solely genetic.",
+                "answer": "Environment changes gene expression and growth; phenotype reflects both genotype and conditions."
               }
             ],
             "resourceIds": [
@@ -353,18 +440,28 @@
               "d3-2"
             ],
             "component": "paper2",
-            "minutes": 45,
+            "minutes": 75,
             "objectives": [
               "Use independent assortment when genes assort independently.",
               "Recognize how linkage and recombination alter expected ratios.",
               "Interpret X-linked inheritance and codominance."
             ],
             "notes": [
+              "Textbook study: Clegg, Davis & Talbot, Biology for the IB Diploma, 3rd edition (Hodder, 2023), printed textbook pages: D3.2 pp. 725–759 (HL linkage and chi-square); D2.1 pp. 648–669. Read the relevant section in your own Drive copy.",
               "For independently assorting genes AaBb, gametes AB, Ab, aB, ab have probability 1/4 each. AaBb × AaBb gives 9:3:3:1 only if loci assort independently, both show complete dominance and other assumptions hold.",
               "Linked genes lie on the same chromosome and may be inherited together. Crossing over during meiosis can generate recombinant chromosomes; closer loci generally have lower recombination frequencies.",
               "For X-linked recessive inheritance in a simplified XX/XY model, a male with the recessive allele on his single X chromosome expresses the trait. A carrier mother XᴬXᵃ and unaffected father XᴬY have a 1/2 chance of an affected son among sons.",
               "Codominance means both alleles are expressed in the heterozygote, such as IᴬIᴮ in the ABO blood group system. Incomplete dominance differs: the heterozygote shows an intermediate phenotype.",
-              "Conclusion: Choose the correct model before calculating; independent assortment, linked inheritance and sex-linked crosses are not interchangeable."
+              "Conclusion: Choose the correct model before calculating; independent assortment, linked inheritance and sex-linked crosses are not interchangeable.",
+              "Dihybrid crosses: if loci assort independently, AaBb produces AB, Ab, aB, ab each with probability 1/4. AaBb×AaBb gives 9:3:3:1 phenotypes only for two genes with complete dominance, independence and equal viability.",
+              "Product rule for independent events: P(A_bb)=P(A_)×P(bb)=3/4×1/4=3/16. For either of mutually exclusive classes, add probabilities. A test cross AaBb×aabb yields four expected equal classes when unlinked.",
+              "HL linkage: loci on the same chromosome tend to be inherited together. Crossing over between homologous chromosomes in prophase I creates recombinants. In AB/ab × ab/ab, AB and ab are parental; Ab and aB are recombinant. Recombination frequency=(recombinant offspring/total)×100%.",
+              "Worked example: offspring 42 AB, 40 ab, 9 Ab, 9 aB. Recombinants=18/100=18%. For close loci this approximates 18 map units; double crossovers mean frequencies can underestimate long distances. A frequency near 50% can reflect independent or distant linked loci.",
+              "X-linked recessive model: XᴴXʰ mother and XᴴY father produce equal expected classes: unaffected carrier daughter, unaffected noncarrier daughter, unaffected son, affected son. Among sons 1/2 affected; among all births 1/4 under equal sex probabilities. Pedigree patterns give evidence, not absolute proof.",
+              "Polygenic inheritance and environment often yield continuous distributions. A box plot shows median, quartiles and spread; compare numerical summaries rather than assuming all distributions normal.",
+              "HL chi-square goodness-of-fit: χ²=Σ(O−E)²/E, for adequate expected counts. Four specified phenotype categories gives 3 degrees of freedom when no parameters estimated. If calculated χ² exceeds critical value at chosen significance level, reject the model; otherwise fail to reject, not prove it.",
+              "Example: 160 offspring under 9:3:3:1 predict 90,30,30,10; observed 84,34,32,10. χ²=36/90+16/30+4/30+0=1.07; below 7.815 at df=3 and α=0.05, so no strong evidence against the ratio.",
+              "Revision: attempt the worked examples without revealing answers, then complete both practice sets and revisit missed concepts."
             ],
             "exercises": [
               {
@@ -374,6 +471,26 @@
               {
                 "q": "Why can a linked-gene testcross yield more parental than recombinant offspring?",
                 "answer": "Linked alleles are often passed together; crossing over can separate them, but may be relatively infrequent."
+              },
+              {
+                "q": "Foundation / application — AaBb×AaBb independent. Probability aaB_?",
+                "answer": "1/4×3/4=3/16."
+              },
+              {
+                "q": "Foundation / application — Test cross has parental 37 and 38, recombinant 13 and 12. Find recombination frequency.",
+                "answer": "25/100×100=25%."
+              },
+              {
+                "q": "HL / exam reasoning — Carrier mother and unaffected father for X-linked recessive disorder. Expected affected fraction among sons?",
+                "answer": "1/2, conditional on male offspring."
+              },
+              {
+                "q": "HL / exam reasoning — A box plot has Q1=12 cm, Q3=18 cm. Find IQR.",
+                "answer": "18−12=6 cm."
+              },
+              {
+                "q": "Review and explain — Observed 48,52 vs expected 50,50. Find χ².",
+                "answer": "4/50+4/50=0.16; compare to df=1 critical value."
               }
             ],
             "resourceIds": [
@@ -389,18 +506,28 @@
               "d3-2"
             ],
             "component": "paper2",
-            "minutes": 45,
+            "minutes": 75,
             "objectives": [
               "Distinguish substitutions, insertions and deletions.",
               "Explain how mutations may alter amino-acid sequences and phenotype.",
               "Differentiate germline from somatic mutations and evaluate claims about fitness."
             ],
             "notes": [
+              "Textbook study: Clegg, Davis & Talbot, Biology for the IB Diploma, 3rd edition (Hodder, 2023), printed textbook pages: D1.3 pp. 637–647; supporting D1.2 pp. 615–636. Read the relevant section in your own Drive copy.",
               "A mutation is a change in genetic material. DNA replication errors or environmental mutagens can introduce changes; cells also possess repair mechanisms.",
               "A substitution changes one nucleotide. A synonymous substitution may retain the amino acid, a missense change may alter one amino acid, and a nonsense change may introduce a premature stop codon.",
               "Insertion or deletion in a coding region causes a frameshift if the number of nucleotides is not a multiple of three. Effects depend on position and context; many mutations have no detectable phenotype.",
               "Regulatory mutations can alter when or how much a gene is expressed without changing the coding sequence. Germline mutations may be inherited by offspring; somatic mutations usually remain in descendant cells of the affected individual.",
-              "Conclusion: Connect DNA sequence, RNA/codons, protein structure or quantity, phenotype and environment; a mutation is not automatically harmful or beneficial."
+              "Conclusion: Connect DNA sequence, RNA/codons, protein structure or quantity, phenotype and environment; a mutation is not automatically harmful or beneficial.",
+              "Gene mutation is a persistent sequence alteration. Replication errors can escape proofreading; UV or ionizing radiation and certain chemicals can increase mutation rates. Mutations are random with respect to whether they meet an organism’s needs; selection acts on resulting variation.",
+              "A substitution replaces a nucleotide; a synonymous coding substitution may leave amino acid unchanged due to genetic-code degeneracy. Missense changes an amino acid, nonsense introduces a premature stop. Effects vary with the position, protein and context.",
+              "Insertions or deletions in a coding region change the reading frame when their length is not a multiple of three. A three-base insertion or deletion can add or remove an amino acid without shifting downstream codons; it can still disrupt function.",
+              "Worked sequence example: coding DNA 5′-ATG GAA TTT TGA-3′ gives mRNA AUG GAA UUU UGA and Met–Glu–Phe–stop. GAA→GAG is synonymous; GAA→GTA gives Val instead of Glu; GAA→TAA introduces an early stop. Always distinguish coding strand from template strand.",
+              "DNA changes can modify transcriptional regulation, mRNA processing or protein sequence. A change in active-site shape may reduce enzyme activity; a change in surface region may have minimal effect. Avoid claiming every mutation is harmful.",
+              "Germline mutations can be passed to descendants if carried by a gamete. Somatic mutations are inherited by daughter cells of that lineage but generally not by offspring in animals; accumulation can contribute to cancer. Mutation introduces new alleles, while recombination reshuffles existing ones.",
+              "Conserved sequences across taxa suggest functional constraint: purifying selection may remove variants that impair essential function. Alternative explanations include recent shared ancestry or low mutation rates; compare multiple loci and species.",
+              "Draw three sequences aligned at the start codon. Highlight changed nucleotide in substitution, deleted nucleotide and resulting downstream regrouping. Annotate the predicted polypeptide consequence without assuming phenotype.",
+              "Revision: attempt the worked examples without revealing answers, then complete both practice sets and revisit missed concepts."
             ],
             "exercises": [
               {
@@ -410,6 +537,26 @@
               {
                 "q": "A single nucleotide is deleted early in a coding sequence. Predict a possible effect.",
                 "answer": "Reading frame shifts, potentially changing downstream amino acids or introducing an early stop codon."
+              },
+              {
+                "q": "Foundation / application — Coding DNA GCT→GCC; both encode alanine. Mutation type and effect?",
+                "answer": "Substitution, synonymous at protein sequence level; other effects are possible."
+              },
+              {
+                "q": "Foundation / application — Delete two nucleotides near start of coding region. Explain why protein could alter substantially.",
+                "answer": "Reading frame shifts; downstream codons change and an early stop may appear."
+              },
+              {
+                "q": "HL / exam reasoning — Coding DNA TGG→TAG. What is predicted?",
+                "answer": "mRNA UGG→UAG; tryptophan replaced by stop, usually shortening polypeptide."
+              },
+              {
+                "q": "HL / exam reasoning — Why is a mutation in skin cell unlikely to be inherited by a child?",
+                "answer": "It is somatic and typically absent from gametes."
+              },
+              {
+                "q": "Review and explain — Why might an essential protein motif show low variation across species?",
+                "answer": "Purifying selection removes changes that reduce function; shared ancestry also contributes."
               }
             ],
             "resourceIds": [
@@ -424,18 +571,27 @@
               "d1-3"
             ],
             "component": "paper2",
-            "minutes": 45,
+            "minutes": 75,
             "objectives": [
               "Describe gene editing at a conceptual level.",
               "Distinguish targeted editing from selective breeding and random mutation.",
               "Evaluate benefits, uncertainty, ethics and validation of editing."
             ],
             "notes": [
+              "Textbook study: Clegg, Davis & Talbot, Biology for the IB Diploma, 3rd edition (Hodder, 2023), printed textbook pages: D1.3 pp. 637–647 (HL gene knockout and editing). Read the relevant section in your own Drive copy.",
               "Gene editing deliberately alters a selected DNA region. Unlike selective breeding of whole organisms, editing aims at specific sequences, although outcomes still require verification.",
               "In a conceptual CRISPR-Cas system, a guide RNA helps direct a Cas protein to a target DNA region. The DNA may be cut, and cellular repair or an editing mechanism can lead to a sequence change.",
               "A change at the target is not proof of a predictable phenotype. Verify the DNA sequence and investigate gene expression or phenotype; unintended changes and mosaicism are possible.",
               "Compare experimental conditions against suitable controls. Assess limitations, ethical implications, environmental effects and uncertainty before making claims about benefits.",
-              "Conclusion: Explain the targeting and sequence-change principle, then distinguish successful molecular modification from demonstrated functional improvement. This lesson is conceptual; no experimental editing protocol."
+              "Conclusion: Explain the targeting and sequence-change principle, then distinguish successful molecular modification from demonstrated functional improvement. This lesson is conceptual; no experimental editing protocol.",
+              "Gene knockout removes or disrupts gene function; comparison with an otherwise similar control can reveal whether the gene contributes to a phenotype. Loss of function may show necessity under the conditions, not sufficiency. Compensation by other genes can mask effects.",
+              "CRISPR–Cas9 concept: a guide RNA provides sequence recognition and Cas9 cleaves DNA near the recognized target; cells repair the break, sometimes introducing disruptive changes. This is a conceptual syllabus explanation, not a laboratory protocol.",
+              "Gene editing may change the DNA sequence at a defined locus. Gene expression modulation changes how much RNA or protein is produced without necessarily changing sequence. Sequencing can verify a DNA change, while expression and phenotypic assays address different questions.",
+              "A valid comparison considers matched genetic background, a negative control, independent replicates, consistent measurements and unplanned effects. A phenotype associated with disruption could reflect unrelated variation; complementary evidence including rescue of function can strengthen causal reasoning.",
+              "Illustrative synthetic data: control plant cells produce 98, 102, 100 arbitrary units of a pigment; loss-of-function group 40, 44, 42. Group means 100 and 42, difference −58 units (58% reduction). Results suggest a contribution, not proof that the gene alone determines pigment.",
+              "Interpretation limits: mosaic individuals can contain cells with different genotypes; off-target changes or incomplete disruption can complicate inference. Germline editing can be inherited whereas somatic editing generally affects treated tissues only. Consider ethics and consent when discussing human applications.",
+              "Draw a simple evidence flow: selected gene → altered gene function → measure RNA/protein and phenotype → compare against controls → infer role with limitations. No experimental procedural details are needed for this revision.",
+              "Revision: attempt the worked examples without revealing answers, then complete both practice sets and revisit missed concepts."
             ],
             "exercises": [
               {
@@ -445,6 +601,26 @@
               {
                 "q": "What is one difference between selecting parents for a trait and gene editing?",
                 "answer": "Selective breeding recombines existing genetic variation across generations; editing aims to alter a specified DNA region."
+              },
+              {
+                "q": "Foundation / application — What does loss of pigment after gene knockout suggest?",
+                "answer": "The gene contributes to pigment production or regulation under tested conditions; other explanations require controls."
+              },
+              {
+                "q": "Foundation / application — Why measure protein as well as DNA?",
+                "answer": "Sequence change does not establish loss of protein function; protein amount/activity can test the biological consequence."
+              },
+              {
+                "q": "HL / exam reasoning — Mean growth control 20 units, altered group 15 units. Find relative decrease.",
+                "answer": "(20−15)/20×100=25%."
+              },
+              {
+                "q": "HL / exam reasoning — How can gene restoration strengthen an inference?",
+                "answer": "If restoring function restores phenotype, it provides independent evidence linking the gene to the phenotype."
+              },
+              {
+                "q": "Review and explain — Why are independent groups important?",
+                "answer": "They help separate reproducible gene-associated effects from incidental background variation."
               }
             ],
             "resourceIds": [
@@ -460,18 +636,28 @@
               "d1-3"
             ],
             "component": "paper2",
-            "minutes": 45,
+            "minutes": 75,
             "objectives": [
               "Explain how cells with the same genome express different genes.",
               "Describe transcription factors and chromatin accessibility.",
               "Interpret expression data without confusing RNA abundance and protein activity."
             ],
             "notes": [
+              "Textbook study: Clegg, Davis & Talbot, Biology for the IB Diploma, 3rd edition (Hodder, 2023), printed textbook pages: D2.2 pp. 670–680 (HL); supporting D1.2 pp. 615–636. Read the relevant section in your own Drive copy.",
               "Gene expression involves using genetic information to produce functional RNA or protein. Most nucleated somatic cells in an organism share a genome, but cell specialization involves differential expression.",
               "Transcription factors bind regulatory DNA regions and can influence transcription; activators or repressors change how likely transcription is to occur.",
               "Chromatin organization influences access to DNA. Histone modifications and DNA methylation can affect gene expression; effects depend on genomic context, and epigenetic changes need not change the base sequence.",
               "Regulation can occur at transcription, RNA processing, translation and protein modification or degradation. More mRNA can suggest greater transcription or stability but does not automatically mean more active protein.",
-              "Conclusion: Separate DNA sequence, gene accessibility, mRNA level and protein function; use the measured variable to support a specific claim."
+              "Conclusion: Separate DNA sequence, gene accessibility, mRNA level and protein function; use the measured variable to support a specific claim.",
+              "Cells in one individual usually share a genome but produce different transcriptomes and proteomes. A transcriptome is the RNA expressed in a cell at a specified time; a proteome is its protein complement. Differentiation depends on patterns of expression, not wholesale loss of genes.",
+              "Transcription factors bind regulatory DNA sequences, influencing recruitment or activity of transcription machinery. Activators or repressors change transcription rates. The promoter is a DNA region involved in initiation; regulatory regions may act at a distance.",
+              "Gene output can also change after transcription: mRNA processing, transport, degradation and translation influence protein production. A short mRNA half-life usually reduces the available message if transcription remains constant. Protein degradation and modifications affect final protein levels or activity.",
+              "Epigenetic marks such as methylation of DNA at certain promoter sites and modifications to histones affect chromatin accessibility or regulatory recruitment. Promoter methylation is often associated with reduced transcription, but effects depend on genomic context. The DNA base sequence is not necessarily altered.",
+              "During development, cell signals establish different gene expression states. Some epigenetic patterns can persist through cell division; many are reset during gamete formation or early development, while some marks may escape resetting. Distinguish mitotic inheritance from heritable changes across generations.",
+              "Environmental factors (nutrition, temperature, hormones and other signals) can influence gene expression. Monozygotic twin comparisons can help investigate environment-associated epigenetic variation, but differences in age, tissue type, exposures and stochastic effects confound inference.",
+              "Synthetic dataset: two cells have equal gene copy number. A has mRNA abundance 50 and protein 100 arbitrary units; B has mRNA 50 and protein 30. Equal transcript abundance cannot explain the protein difference alone; translation efficiency or protein turnover may differ.",
+              "Diagram task: DNA with promoter → transcription factor binding → mRNA → protein → phenotype. Add control points for promoter methylation, mRNA degradation and protein turnover. Explain which measurements distinguish mechanisms.",
+              "Revision: attempt the worked examples without revealing answers, then complete both practice sets and revisit missed concepts."
             ],
             "exercises": [
               {
@@ -481,6 +667,26 @@
               {
                 "q": "Gene X mRNA doubles but measured enzyme activity is unchanged. Give one explanation.",
                 "answer": "Translation, protein degradation, post-translational regulation or substrate availability could uncouple RNA abundance from enzyme activity."
+              },
+              {
+                "q": "Foundation / application — Why can a neuron and hepatocyte express different proteins despite similar genomes?",
+                "answer": "Different regulatory signals and transcription factors turn different sets of genes on or off."
+              },
+              {
+                "q": "Foundation / application — mRNA abundance falls from 240 to 60 units. Give fold change and percent decrease.",
+                "answer": "60/240=0.25-fold (one-quarter), decrease 75%."
+              },
+              {
+                "q": "HL / exam reasoning — Why can protein abundance remain high after transcription stops?",
+                "answer": "Previously produced mRNA may persist and protein degradation may be slow."
+              },
+              {
+                "q": "HL / exam reasoning — Why does promoter methylation not count as a DNA substitution?",
+                "answer": "It changes chemical tagging of DNA rather than the underlying nucleotide sequence."
+              },
+              {
+                "q": "Review and explain — Monozygotic twins exhibit different expression of one gene. Suggest alternative explanations to inherited sequence difference.",
+                "answer": "Environmental exposure, age-related regulatory changes, tissue composition or stochastic epigenetic changes."
               }
             ],
             "resourceIds": [
@@ -499,18 +705,27 @@
               "d2-2"
             ],
             "component": "paper2",
-            "minutes": 45,
+            "minutes": 75,
             "objectives": [
               "Calculate means, relative changes and allele frequencies.",
               "Identify independent/dependent variables and suitable controls.",
               "Evaluate data with uncertainty, confounding and limitations."
             ],
             "notes": [
+              "Textbook study: Clegg, Davis & Talbot, Biology for the IB Diploma, 3rd edition (Hodder, 2023), printed textbook pages: A4.1 pp. 138–155; D4.1 pp. 779–797; D3.2 pp. 725–759; D1.3 pp. 637–647; D2.2 pp. 670–680; Tools and Inquiry pp. viii–x (introductory section). Read the relevant section in your own Drive copy.",
               "Identify the measured variable and units before interpreting a graph or table. Compare groups using numbers and relevant time points; avoid unsupported causal claims.",
               "Mean = sum of values/number of values. Percent change = (new−initial)/initial×100, if initial is nonzero. For proportions, use percentage points when subtracting percentages.",
               "In experimental design, an independent variable is manipulated, the dependent variable is measured and relevant controlled variables are held comparable. Biological replication samples independent organisms or units.",
               "Variation between samples may reflect biological differences or measurement error. Increased sample size and independent replication improve precision but do not eliminate systematic bias.",
-              "Conclusion: State pattern, quantify comparison, offer a mechanism where supported, and evaluate limitations; correlation is not proof of causation."
+              "Conclusion: State pattern, quantify comparison, offer a mechanism where supported, and evaluate limitations; correlation is not proof of causation.",
+              "Treat data-based questions as a sequence: read graph axes, identify independent/dependent variable and units, then describe pattern using values before explaining with biology. Do not extrapolate beyond observed measurements without qualification.",
+              "Distinguish association from causation. A comparison of populations in different habitats may reveal correlation, but confounding variables can explain differences. Controlled studies and replicates can strengthen inference; randomization helps reduce systematic bias.",
+              "Mean=Σx/n, range=max−min. Percent change=(new−old)/old×100. Percentage point change is arithmetic difference between percentages. For distributions compare median, IQR and outliers; choose statistics suitable to the data.",
+              "Graph interpretation example: allele frequency changes from 0.25 to 0.40 over four generations. Increase is 0.15, or 15 percentage points; relative rise is 60%. This is consistent with evolutionary change; selection is only one possible cause.",
+              "Synthetic selection data: light background survival pale 82/100 and dark 46/100; dark background pale 43/100 and dark 79/100. These data show environment-associated differential survival. Replicate, measure reproductive success and verify heritability to infer selection over generations.",
+              "Uncertainty: repeatability refers to agreement under same measurement conditions; wider biological variability can reflect real differences. Standard deviation describes data spread, whereas confidence intervals estimate precision of a parameter; interpret error bars only when type and sample sizes are known.",
+              "Plan a data response: command word 'state' requires concise fact; 'describe' identifies trend; 'explain' links cause and mechanism; 'evaluate' weighs evidence, limitations and improvement. Avoid generic 'human error' without specifying mechanism and effect.",
+              "Revision: attempt the worked examples without revealing answers, then complete both practice sets and revisit missed concepts."
             ],
             "exercises": [
               {
@@ -520,6 +735,26 @@
               {
                 "q": "Why is one treatment plant measured three times not three independent biological replicates?",
                 "answer": "Repeated readings measure the same biological unit; independent organisms are needed to capture between-individual variation."
+              },
+              {
+                "q": "Foundation / application — Allele frequency 0.30→0.42. Report percentage-point and relative changes.",
+                "answer": "12 percentage points; relative increase 0.12/0.30×100=40%."
+              },
+              {
+                "q": "Foundation / application — Mean values 15,18,21 units. Mean and range?",
+                "answer": "Mean 18 units; range 6 units."
+              },
+              {
+                "q": "HL / exam reasoning — Pale phenotype survival 82%, dark 46% on light background. Compare.",
+                "answer": "Pale survival 36 percentage points higher (82% vs 46%)."
+              },
+              {
+                "q": "HL / exam reasoning — Why is survival not enough to establish higher fitness?",
+                "answer": "Reproduction and transmission of heritable traits also determine contribution to next generation."
+              },
+              {
+                "q": "Review and explain — No error bar definition is given. Can statistical significance be concluded from nonoverlap?",
+                "answer": "No; need bar type, sample sizes and appropriate statistical inference."
               }
             ],
             "resourceIds": [
@@ -539,18 +774,27 @@
               "d2-2"
             ],
             "component": "paper2",
-            "minutes": 45,
+            "minutes": 75,
             "objectives": [
               "Connect inheritance, mutation, expression and selection.",
               "Apply knowledge to unfamiliar data.",
               "Identify weak areas by question marks and correct mistakes."
             ],
             "notes": [
+              "Textbook study: Clegg, Davis & Talbot, Biology for the IB Diploma, 3rd edition (Hodder, 2023), printed textbook pages: Review A4.1, D4.1, D3.2, D1.3 and D2.2 from the chapter ranges above. Read the relevant section in your own Drive copy.",
               "Concept map: mutation generates genetic variants; inheritance transmits alleles; expression affects phenotype; selection changes frequency of heritable variants when reproductive success differs.",
               "Retrieval method: write a definition and example without notes, then check accuracy. Rework errors rather than rereading entire chapters.",
               "In calculation questions, show equation and substitution. In explain questions, connect cause to consequence. In evaluate questions, weigh evidence and limitations.",
               "Before the school test, check the teacher’s actual syllabus and format. Spend remaining revision time on weak topics rather than assuming the entire provisional plan is assessed.",
-              "Conclusion: A good response combines accurate terminology, appropriate mechanisms, precise data and a reasoned conclusion; practice marks are not official IB grades."
+              "Conclusion: A good response combines accurate terminology, appropriate mechanisms, precise data and a reasoned conclusion; practice marks are not official IB grades.",
+              "Retrieval map: evolution (population-level change) and speciation (reproductive isolation); selection (differential reproductive success); inheritance (allele transmission); mutation (new sequence variation); expression (regulated gene output).",
+              "Formula recap: diploid allele frequency=(2 homozygotes+heterozygotes)/2N; Hardy–Weinberg p²+2pq+q²=1 under assumptions; recombinant frequency=R/N×100%; χ²=Σ(O−E)²/E; percent change=(new−old)/old×100%.",
+              "Integrated example: population with 60 AA, 30 Aa and 10 aa gives p=(120+30)/200=0.75. Under equilibrium predicted Aa=2(0.75)(0.25)=0.375 versus observed 0.30. This difference could reflect chance or non-equilibrium conditions; a test and context are needed.",
+              "Link DNA to evolution: mutation creates a new variant, expression may change phenotype, environment determines effect on fitness, differential reproduction alters allele frequency. Over time gene flow restriction and reproductive barriers can contribute to speciation.",
+              "Link genetic crosses to molecules: dominance often reflects the products or activity of alleles, but not all traits follow complete dominance. Predict ratios from assumptions, then test observed counts; distinguish genetic linkage from incomplete viability or gene interactions.",
+              "Make an error log for each question: topic/code, command word, your answer, missed scientific point, corrected answer, next retry date. Reattempt after 48 hours without notes; mark against the original guidance.",
+              "Final revision routine: 10 minutes recall formulas and definitions, 20 minutes reconstruct two diagrams, 30 minutes answer mixed calculations and explanations, 15 minutes correct errors. Finish with a short confidence score by topic, not a prediction of your final IB grade.",
+              "Revision: attempt the worked examples without revealing answers, then complete both practice sets and revisit missed concepts."
             ],
             "exercises": [
               {
@@ -560,6 +804,26 @@
               {
                 "q": "What should you revise if a four-mark explanation earns one mark because it names the process but omits causal steps?",
                 "answer": "Write a cause-and-effect chain using specific mechanisms and check each required marking point."
+              },
+              {
+                "q": "Foundation / application — 100 diploid individuals: 24 GG, 52 Gg, 24 gg. Compute G frequency.",
+                "answer": "(48+52)/200=0.50."
+              },
+              {
+                "q": "Foundation / application — Assuming equilibrium, predict Gg frequency for p=q=0.5.",
+                "answer": "2×0.5×0.5=0.50."
+              },
+              {
+                "q": "HL / exam reasoning — Explain why a missense mutation may not alter the phenotype.",
+                "answer": "Protein activity may be retained, redundant pathways can compensate or allele effects can be context-dependent."
+              },
+              {
+                "q": "HL / exam reasoning — A new trait spreads but populations continue freely interbreeding. Is speciation established?",
+                "answer": "No; selection may change allele frequency without reproductive isolation."
+              },
+              {
+                "q": "Review and explain — Which evidence supports gene regulation rather than sequence change?",
+                "answer": "Similar DNA sequence but changed mRNA/protein abundance, with controls for tissue or measurement conditions."
               }
             ],
             "resourceIds": [
@@ -1072,6 +1336,488 @@
               "Model answer: Frequency rose 30 percentage points; Data alone do not distinguish selection from drift/migration or sampling effects; Need additional evidence of heritable fitness differences or replicated controlled comparisons.",
               "Conclusion and revision: A good response combines accurate terminology, appropriate mechanisms, precise data and a reasoned conclusion; practice marks are not official IB grades.",
               "Review missed marking points and attempt again after revising. This is an original topic test, not an official IB paper or grade."
+            ]
+          },
+          {
+            "id": "bio-extension-p01",
+            "component": "weekly",
+            "title": "Evolution and speciation — HL extension test",
+            "kind": "original-topic-test",
+            "minutes": 25,
+            "maxMarks": 11,
+            "instructions": "Attempt independently after studying the lesson. Show calculations and support explanations with data. Mark one point for each stated idea or scientifically equivalent response. All numerical data and questions are original practice, not official IB or GIIS papers.",
+            "question": "Q1 [3 marks] — Define convergent evolution and contrast analogous with homologous structures.\n\nQ2 [4 marks] — A lake divides into two isolated basins with different food types. Explain how a fish lineage might split into two species.\n\nQ3 [2 marks] — Two plants produce offspring that survive but cannot form balanced gametes. Identify and explain the barrier.\n\nQ4 [2 marks] — Explain one limitation of using a single gene to reconstruct evolutionary relationships.",
+            "markGroups": [
+              [
+                "Q1",
+                "Define convergent evolution and contrast analogous with homologous structures.",
+                3
+              ],
+              [
+                "Q2",
+                "A lake divides into two isolated basins with different food types. Explain how a fish lineage might split into two species.",
+                4
+              ],
+              [
+                "Q3",
+                "Two plants produce offspring that survive but cannot form balanced gametes. Identify and explain the barrier.",
+                2
+              ],
+              [
+                "Q4",
+                "Explain one limitation of using a single gene to reconstruct evolutionary relationships.",
+                2
+              ]
+            ],
+            "answerGuide": [
+              "Q1 — 3 marks:",
+              "Similar traits evolve independently under similar pressures. (1)",
+              "Analogous structures share function but not necessarily ancestry. (1)",
+              "Homologous structures have a shared origin. (1)",
+              "Model response: Similar traits evolve independently under similar pressures. Analogous structures share function but not necessarily ancestry. Homologous structures have a shared origin.",
+              "Q2 — 4 marks:",
+              "Gene flow is reduced by physical separation. (1)",
+              "Heritable variation occurs within each basin. (1)",
+              "Different selection pressures or drift change populations. (1)",
+              "Reproductive isolation develops. (1)",
+              "Model response: Gene flow is reduced by physical separation. Heritable variation occurs within each basin. Different selection pressures or drift change populations. Reproductive isolation develops.",
+              "Q3 — 2 marks:",
+              "Postzygotic reproductive isolation. (1)",
+              "Sterility reduces alleles passing between lineages. (1)",
+              "Model response: Postzygotic reproductive isolation. Sterility reduces alleles passing between lineages.",
+              "Q4 — 2 marks:",
+              "Rates and histories of genes can differ. (1)",
+              "More genes and independent evidence would strengthen inference. (1)",
+              "Model response: Rates and histories of genes can differ. More genes and independent evidence would strengthen inference.",
+              "Review: reattempt missed marks after 48 hours. This test is supplementary original practice, not a conversion to IB grades."
+            ]
+          },
+          {
+            "id": "bio-extension-p02",
+            "component": "weekly",
+            "title": "Natural selection and changing allele frequencies — HL extension test",
+            "kind": "original-topic-test",
+            "minutes": 25,
+            "maxMarks": 12,
+            "instructions": "Attempt independently after studying the lesson. Show calculations and support explanations with data. Mark one point for each stated idea or scientifically equivalent response. All numerical data and questions are original practice, not official IB or GIIS papers.",
+            "question": "Q1 [3 marks] — Define relative fitness and explain why selection can alter allele frequencies.\n\nQ2 [3 marks] — A population has 42 PP, 36 Pp and 22 pp individuals. Calculate p(P).\n\nQ3 [3 marks] — Assuming equilibrium with p=0.6, predict heterozygote and recessive homozygote frequencies.\n\nQ4 [3 marks] — A population shows fewer intermediate phenotypes after several generations. Suggest the selection type and a way to test it.",
+            "markGroups": [
+              [
+                "Q1",
+                "Define relative fitness and explain why selection can alter allele frequencies.",
+                3
+              ],
+              [
+                "Q2",
+                "A population has 42 PP, 36 Pp and 22 pp individuals. Calculate p(P).",
+                3
+              ],
+              [
+                "Q3",
+                "Assuming equilibrium with p=0.6, predict heterozygote and recessive homozygote frequencies.",
+                3
+              ],
+              [
+                "Q4",
+                "A population shows fewer intermediate phenotypes after several generations. Suggest the selection type and a way to test it.",
+                3
+              ]
+            ],
+            "answerGuide": [
+              "Q1 — 3 marks:",
+              "Fitness depends on reproductive success relative to others. (1)",
+              "Heritable differences influence survival or reproduction. (1)",
+              "Alleles associated with greater reproductive success become more common. (1)",
+              "Model response: Fitness depends on reproductive success relative to others. Heritable differences influence survival or reproduction. Alleles associated with greater reproductive success become more common.",
+              "Q2 — 3 marks:",
+              "2×42+36=120 copies. (1)",
+              "Total 200 copies. (1)",
+              "p=0.60. (1)",
+              "Model response: 2×42+36=120 copies. Total 200 copies. p=0.60.",
+              "Q3 — 3 marks:",
+              "q=0.4. (1)",
+              "2pq=0.48. (1)",
+              "q²=0.16. (1)",
+              "Model response: q=0.4. 2pq=0.48. q²=0.16.",
+              "Q4 — 3 marks:",
+              "Disruptive selection. (1)",
+              "Measure reproductive success of each phenotype under controlled or comparable conditions. (1)",
+              "Replicate and compare phenotype frequencies. (1)",
+              "Model response: Disruptive selection. Measure reproductive success of each phenotype under controlled or comparable conditions. Replicate and compare phenotype frequencies.",
+              "Review: reattempt missed marks after 48 hours. This test is supplementary original practice, not a conversion to IB grades."
+            ]
+          },
+          {
+            "id": "bio-extension-p03",
+            "component": "weekly",
+            "title": "Inheritance: Mendelian crosses — HL extension test",
+            "kind": "original-topic-test",
+            "minutes": 25,
+            "maxMarks": 9,
+            "instructions": "Attempt independently after studying the lesson. Show calculations and support explanations with data. Mark one point for each stated idea or scientifically equivalent response. All numerical data and questions are original practice, not official IB or GIIS papers.",
+            "question": "Q1 [3 marks] — Explain why gametes are haploid and the zygote diploid.\n\nQ2 [2 marks] — A plant with a dominant phenotype is crossed with a recessive plant; 18 dominant and 17 recessive seedlings result. Infer genotype and justify.\n\nQ3 [2 marks] — Give genotypes and probabilities of offspring for Iᴬi×ii.\n\nQ4 [2 marks] — Contrast codominance and incomplete dominance, with an example of each.",
+            "markGroups": [
+              [
+                "Q1",
+                "Explain why gametes are haploid and the zygote diploid.",
+                3
+              ],
+              [
+                "Q2",
+                "A plant with a dominant phenotype is crossed with a recessive plant; 18 dominant and 17 recessive seedlings result. Infer genotype and justify.",
+                2
+              ],
+              [
+                "Q3",
+                "Give genotypes and probabilities of offspring for Iᴬi×ii.",
+                2
+              ],
+              [
+                "Q4",
+                "Contrast codominance and incomplete dominance, with an example of each.",
+                2
+              ]
+            ],
+            "answerGuide": [
+              "Q1 — 3 marks:",
+              "Meiosis halves chromosome number. (1)",
+              "Gametes fuse during fertilization. (1)",
+              "Two haploid sets restore diploidy. (1)",
+              "Model response: Meiosis halves chromosome number. Gametes fuse during fertilization. Two haploid sets restore diploidy.",
+              "Q2 — 2 marks:",
+              "Dominant parent likely heterozygous. (1)",
+              "Aa×aa predicts a 1:1 phenotypic ratio. (1)",
+              "Model response: Dominant parent likely heterozygous. Aa×aa predicts a 1:1 phenotypic ratio.",
+              "Q3 — 2 marks:",
+              "Iᴬi (A) 1/2. (1)",
+              "ii (O) 1/2. (1)",
+              "Model response: Iᴬi (A) 1/2. ii (O) 1/2.",
+              "Q4 — 2 marks:",
+              "Both allele products expressed: AB blood group. (1)",
+              "Intermediate heterozygous phenotype: pink flower in a red/white model. (1)",
+              "Model response: Both allele products expressed: AB blood group. Intermediate heterozygous phenotype: pink flower in a red/white model.",
+              "Review: reattempt missed marks after 48 hours. This test is supplementary original practice, not a conversion to IB grades."
+            ]
+          },
+          {
+            "id": "bio-extension-p04",
+            "component": "weekly",
+            "title": "Inheritance: complex patterns and probability — HL extension test",
+            "kind": "original-topic-test",
+            "minutes": 25,
+            "maxMarks": 10,
+            "instructions": "Attempt independently after studying the lesson. Show calculations and support explanations with data. Mark one point for each stated idea or scientifically equivalent response. All numerical data and questions are original practice, not official IB or GIIS papers.",
+            "question": "Q1 [2 marks] — Explain why a dihybrid 9:3:3:1 ratio might not occur.\n\nQ2 [3 marks] — Cross AB/ab with ab/ab gives 70 AB, 66 ab, 16 Ab and 18 aB. Calculate recombinant frequency.\n\nQ3 [2 marks] — For 80 offspring expected 9:3:3:1, find expected numbers.\n\nQ4 [3 marks] — Observed 44,18,14,4 against prior expectations. χ² and interpretation if critical=7.815.",
+            "markGroups": [
+              [
+                "Q1",
+                "Explain why a dihybrid 9:3:3:1 ratio might not occur.",
+                2
+              ],
+              [
+                "Q2",
+                "Cross AB/ab with ab/ab gives 70 AB, 66 ab, 16 Ab and 18 aB. Calculate recombinant frequency.",
+                3
+              ],
+              [
+                "Q3",
+                "For 80 offspring expected 9:3:3:1, find expected numbers.",
+                2
+              ],
+              [
+                "Q4",
+                "Observed 44,18,14,4 against prior expectations. χ² and interpretation if critical=7.815.",
+                3
+              ]
+            ],
+            "answerGuide": [
+              "Q1 — 2 marks:",
+              "Loci may be linked or interact. (1)",
+              "Phenotypic dominance or viability assumptions may fail. (1)",
+              "Model response: Loci may be linked or interact. Phenotypic dominance or viability assumptions may fail.",
+              "Q2 — 3 marks:",
+              "34 recombinants. (1)",
+              "Total 170. (1)",
+              "20.0%. (1)",
+              "Model response: 34 recombinants. Total 170. 20.0%.",
+              "Q3 — 2 marks:",
+              "45,15,15,5. (1)",
+              "All expected counts total 80. (1)",
+              "Model response: 45,15,15,5. All expected counts total 80.",
+              "Q4 — 3 marks:",
+              "χ²=1/45+9/15+1/15+1/5=0.889 approximately. (1)",
+              "Below critical value. (1)",
+              "Fail to reject model; it is not proven. (1)",
+              "Model response: χ²=1/45+9/15+1/15+1/5=0.889 approximately. Below critical value. Fail to reject model; it is not proven.",
+              "Review: reattempt missed marks after 48 hours. This test is supplementary original practice, not a conversion to IB grades."
+            ]
+          },
+          {
+            "id": "bio-extension-p05",
+            "component": "weekly",
+            "title": "Mutations and their consequences — HL extension test",
+            "kind": "original-topic-test",
+            "minutes": 25,
+            "maxMarks": 11,
+            "instructions": "Attempt independently after studying the lesson. Show calculations and support explanations with data. Mark one point for each stated idea or scientifically equivalent response. All numerical data and questions are original practice, not official IB or GIIS papers.",
+            "question": "Q1 [3 marks] — Describe two ways a mutation may arise and distinguish mutation from selection.\n\nQ2 [3 marks] — Coding DNA 5′-ATG GCT TGG TAA-3′ changes to 5′-ATG GCT TAG TAA-3′. State mutation category and protein consequence.\n\nQ3 [3 marks] — Explain how a deletion of 3 versus 4 bases may differ in a coding region.\n\nQ4 [2 marks] — Why is a change in a conserved active-site region often more consequential than one in a nonessential region?",
+            "markGroups": [
+              [
+                "Q1",
+                "Describe two ways a mutation may arise and distinguish mutation from selection.",
+                3
+              ],
+              [
+                "Q2",
+                "Coding DNA 5′-ATG GCT TGG TAA-3′ changes to 5′-ATG GCT TAG TAA-3′. State mutation category and protein consequence.",
+                3
+              ],
+              [
+                "Q3",
+                "Explain how a deletion of 3 versus 4 bases may differ in a coding region.",
+                3
+              ],
+              [
+                "Q4",
+                "Why is a change in a conserved active-site region often more consequential than one in a nonessential region?",
+                2
+              ]
+            ],
+            "answerGuide": [
+              "Q1 — 3 marks:",
+              "Replication error escapes repair. (1)",
+              "Mutagen damages DNA. (1)",
+              "Mutation generates variants; selection changes their frequencies. (1)",
+              "Model response: Replication error escapes repair. Mutagen damages DNA. Mutation generates variants; selection changes their frequencies.",
+              "Q2 — 3 marks:",
+              "Base substitution. (1)",
+              "Nonsense (UGG becomes UAG). (1)",
+              "Premature termination removes the tryptophan and later amino acids if present. (1)",
+              "Model response: Base substitution. Nonsense (UGG becomes UAG). Premature termination removes the tryptophan and later amino acids if present.",
+              "Q3 — 3 marks:",
+              "Three-base deletion retains frame after deletion. (1)",
+              "Four-base deletion shifts frame. (1)",
+              "Both can alter protein function. (1)",
+              "Model response: Three-base deletion retains frame after deletion. Four-base deletion shifts frame. Both can alter protein function.",
+              "Q4 — 2 marks:",
+              "Active site is important for catalysis or binding. (1)",
+              "Altered structure can reduce activity; selection may remove harmful variants. (1)",
+              "Model response: Active site is important for catalysis or binding. Altered structure can reduce activity; selection may remove harmful variants.",
+              "Review: reattempt missed marks after 48 hours. This test is supplementary original practice, not a conversion to IB grades."
+            ]
+          },
+          {
+            "id": "bio-extension-p06",
+            "component": "weekly",
+            "title": "Gene editing and evaluating evidence — HL extension test",
+            "kind": "original-topic-test",
+            "minutes": 25,
+            "maxMarks": 10,
+            "instructions": "Attempt independently after studying the lesson. Show calculations and support explanations with data. Mark one point for each stated idea or scientifically equivalent response. All numerical data and questions are original practice, not official IB or GIIS papers.",
+            "question": "Q1 [3 marks] — Explain the conceptual roles of guide RNA and Cas9 in editing.\n\nQ2 [2 marks] — A disrupted gene gives reduced but not absent enzyme activity. Give two plausible explanations.\n\nQ3 [3 marks] — A control has mean signal 80; altered group 52. Calculate relative reduction and interpret.\n\nQ4 [2 marks] — Suggest two controls or evidence types that strengthen inference from knockout phenotype.",
+            "markGroups": [
+              [
+                "Q1",
+                "Explain the conceptual roles of guide RNA and Cas9 in editing.",
+                3
+              ],
+              [
+                "Q2",
+                "A disrupted gene gives reduced but not absent enzyme activity. Give two plausible explanations.",
+                2
+              ],
+              [
+                "Q3",
+                "A control has mean signal 80; altered group 52. Calculate relative reduction and interpret.",
+                3
+              ],
+              [
+                "Q4",
+                "Suggest two controls or evidence types that strengthen inference from knockout phenotype.",
+                2
+              ]
+            ],
+            "answerGuide": [
+              "Q1 — 3 marks:",
+              "Guide RNA recognizes a complementary target region. (1)",
+              "Cas9 cleaves DNA. (1)",
+              "Cell repair can produce changes in sequence. (1)",
+              "Model response: Guide RNA recognizes a complementary target region. Cas9 cleaves DNA. Cell repair can produce changes in sequence.",
+              "Q2 — 2 marks:",
+              "Other genes or isoenzymes contribute. (1)",
+              "Disruption may be incomplete or residual protein persists. (1)",
+              "Model response: Other genes or isoenzymes contribute. Disruption may be incomplete or residual protein persists.",
+              "Q3 — 3 marks:",
+              "Difference 28 units. (1)",
+              "28/80×100=35%. (1)",
+              "Signal lower in altered group, but causal interpretation needs controls. (1)",
+              "Model response: Difference 28 units. 28/80×100=35%. Signal lower in altered group, but causal interpretation needs controls.",
+              "Q4 — 2 marks:",
+              "Matched comparison group with the same genetic background. (1)",
+              "Independent biological replicates and/or restoration of function or confirmation of altered protein. (1)",
+              "Model response: Matched comparison group with the same genetic background. Independent biological replicates and/or restoration of function or confirmation of altered protein.",
+              "Review: reattempt missed marks after 48 hours. This test is supplementary original practice, not a conversion to IB grades."
+            ]
+          },
+          {
+            "id": "bio-extension-p07",
+            "component": "weekly",
+            "title": "HL gene expression and regulation — HL extension test",
+            "kind": "original-topic-test",
+            "minutes": 25,
+            "maxMarks": 11,
+            "instructions": "Attempt independently after studying the lesson. Show calculations and support explanations with data. Mark one point for each stated idea or scientifically equivalent response. All numerical data and questions are original practice, not official IB or GIIS papers.",
+            "question": "Q1 [3 marks] — Distinguish genome, transcriptome and proteome.\n\nQ2 [3 marks] — A promoter becomes methylated and mRNA falls. Explain a plausible link.\n\nQ3 [2 marks] — Equal mRNA levels but protein is twice as high in group B. Give two explanations.\n\nQ4 [3 marks] — Explain a strength and limitation of monozygotic twin studies for epigenetic research.",
+            "markGroups": [
+              [
+                "Q1",
+                "Distinguish genome, transcriptome and proteome.",
+                3
+              ],
+              [
+                "Q2",
+                "A promoter becomes methylated and mRNA falls. Explain a plausible link.",
+                3
+              ],
+              [
+                "Q3",
+                "Equal mRNA levels but protein is twice as high in group B. Give two explanations.",
+                2
+              ],
+              [
+                "Q4",
+                "Explain a strength and limitation of monozygotic twin studies for epigenetic research.",
+                3
+              ]
+            ],
+            "answerGuide": [
+              "Q1 — 3 marks:",
+              "Genome: genetic DNA information. (1)",
+              "Transcriptome: expressed RNA complement. (1)",
+              "Proteome: protein complement. (1)",
+              "Model response: Genome: genetic DNA information. Transcriptome: expressed RNA complement. Proteome: protein complement.",
+              "Q2 — 3 marks:",
+              "Methylation can alter accessibility or regulatory binding. (1)",
+              "Transcription may decrease. (1)",
+              "Fewer mRNA molecules are produced. (1)",
+              "Model response: Methylation can alter accessibility or regulatory binding. Transcription may decrease. Fewer mRNA molecules are produced.",
+              "Q3 — 2 marks:",
+              "Higher translation rate. (1)",
+              "Slower protein degradation or altered processing. (1)",
+              "Model response: Higher translation rate. Slower protein degradation or altered processing.",
+              "Q4 — 3 marks:",
+              "Similar inherited genomes reduce genetic differences. (1)",
+              "Exposure or tissue composition can differ. (1)",
+              "Association does not by itself establish causal effect. (1)",
+              "Model response: Similar inherited genomes reduce genetic differences. Exposure or tissue composition can differ. Association does not by itself establish causal effect.",
+              "Review: reattempt missed marks after 48 hours. This test is supplementary original practice, not a conversion to IB grades."
+            ]
+          },
+          {
+            "id": "bio-extension-p08",
+            "component": "weekly",
+            "title": "Integrated genetics, selection and data analysis — HL extension test",
+            "kind": "original-topic-test",
+            "minutes": 25,
+            "maxMarks": 9,
+            "instructions": "Attempt independently after studying the lesson. Show calculations and support explanations with data. Mark one point for each stated idea or scientifically equivalent response. All numerical data and questions are original practice, not official IB or GIIS papers.",
+            "question": "Q1 [2 marks] — Survival A=75/100 and B=48/100. Give proportions and absolute difference.\n\nQ2 [2 marks] — Reproductive output means are A=12 and B=15. Calculate relative increase from A to B.\n\nQ3 [3 marks] — Suggest how to strengthen evidence that a difference in trait frequencies is due to selection rather than chance.\n\nQ4 [2 marks] — A population has 80 dominant and 20 recessive phenotypes. Can the dominant allele frequency be read as 0.80? Explain.",
+            "markGroups": [
+              [
+                "Q1",
+                "Survival A=75/100 and B=48/100. Give proportions and absolute difference.",
+                2
+              ],
+              [
+                "Q2",
+                "Reproductive output means are A=12 and B=15. Calculate relative increase from A to B.",
+                2
+              ],
+              [
+                "Q3",
+                "Suggest how to strengthen evidence that a difference in trait frequencies is due to selection rather than chance.",
+                3
+              ],
+              [
+                "Q4",
+                "A population has 80 dominant and 20 recessive phenotypes. Can the dominant allele frequency be read as 0.80? Explain.",
+                2
+              ]
+            ],
+            "answerGuide": [
+              "Q1 — 2 marks:",
+              "75% and 48%. (1)",
+              "27 percentage points. (1)",
+              "Model response: 75% and 48%. 27 percentage points.",
+              "Q2 — 2 marks:",
+              "(15−12)/12×100. (1)",
+              "25%. (1)",
+              "Model response: (15−12)/12×100. 25%.",
+              "Q3 — 3 marks:",
+              "Replicate populations with comparable initial composition. (1)",
+              "Control other environmental variables. (1)",
+              "Measure inherited traits and reproductive success across generations. (1)",
+              "Model response: Replicate populations with comparable initial composition. Control other environmental variables. Measure inherited traits and reproductive success across generations.",
+              "Q4 — 2 marks:",
+              "No; dominant phenotype includes heterozygotes and homozygotes. (1)",
+              "Genotype information or an explicitly justified model is required. (1)",
+              "Model response: No; dominant phenotype includes heterozygotes and homozygotes. Genotype information or an explicitly justified model is required.",
+              "Review: reattempt missed marks after 48 hours. This test is supplementary original practice, not a conversion to IB grades."
+            ]
+          },
+          {
+            "id": "bio-extension-p09",
+            "component": "weekly",
+            "title": "Cumulative revision and mini-assessment — HL extension test",
+            "kind": "original-topic-test",
+            "minutes": 35,
+            "maxMarks": 12,
+            "instructions": "Attempt independently after studying the lesson. Show calculations and support explanations with data. Mark one point for each stated idea or scientifically equivalent response. All numerical data and questions are original practice, not official IB or GIIS papers.",
+            "question": "Q1 [3 marks] — A population has 18 MM, 24 Mm and 8 mm. Calculate p(M) and expected Mm frequency in equilibrium.\n\nQ2 [4 marks] — Explain a sequence by which a new mutation could spread in a population.\n\nQ3 [2 marks] — A testcross gives 36 AB, 36 ab, 14 Ab and 14 aB. Calculate recombination frequency and suggest what the result indicates.\n\nQ4 [3 marks] — Two genetically similar cells produce different proteins from the same gene. Explain two plausible regulatory processes and one test.",
+            "markGroups": [
+              [
+                "Q1",
+                "A population has 18 MM, 24 Mm and 8 mm. Calculate p(M) and expected Mm frequency in equilibrium.",
+                3
+              ],
+              [
+                "Q2",
+                "Explain a sequence by which a new mutation could spread in a population.",
+                4
+              ],
+              [
+                "Q3",
+                "A testcross gives 36 AB, 36 ab, 14 Ab and 14 aB. Calculate recombination frequency and suggest what the result indicates.",
+                2
+              ],
+              [
+                "Q4",
+                "Two genetically similar cells produce different proteins from the same gene. Explain two plausible regulatory processes and one test.",
+                3
+              ]
+            ],
+            "answerGuide": [
+              "Q1 — 3 marks:",
+              "2×18+24=60 copies out of 100. (1)",
+              "p=0.60 and q=0.40. (1)",
+              "2pq=0.48. (1)",
+              "Model response: 2×18+24=60 copies out of 100. p=0.60 and q=0.40. 2pq=0.48.",
+              "Q2 — 4 marks:",
+              "Mutation produces heritable variation. (1)",
+              "Variant may alter phenotype affecting fitness. (1)",
+              "Individuals with variant leave more surviving offspring. (1)",
+              "Allele frequency increases across generations. (1)",
+              "Model response: Mutation produces heritable variation. Variant may alter phenotype affecting fitness. Individuals with variant leave more surviving offspring. Allele frequency increases across generations.",
+              "Q3 — 2 marks:",
+              "28/100×100=28%. (1)",
+              "Parental classes predominate, consistent with linkage. (1)",
+              "Model response: 28/100×100=28%. Parental classes predominate, consistent with linkage.",
+              "Q4 — 3 marks:",
+              "Transcription may differ due to transcription factors or chromatin state. (1)",
+              "Translation or RNA/protein degradation may differ. (1)",
+              "Measure mRNA and protein separately under comparable conditions. (1)",
+              "Model response: Transcription may differ due to transcription factors or chromatin state. Translation or RNA/protein degradation may differ. Measure mRNA and protein separately under comparable conditions.",
+              "Review: reattempt missed marks after 48 hours. This test is supplementary original practice, not a conversion to IB grades."
             ]
           }
         ],
@@ -1705,12 +2451,552 @@
             "meaning": "Observations or data supporting or challenging a conclusion.",
             "example": "Allele-frequency measurements provide evidence of evolution.",
             "back": "Meaning: Observations or data supporting or challenging a conclusion.\nExample: Allele-frequency measurements provide evidence of evolution."
+          },
+          {
+            "id": "bio-w01-ext-fc1",
+            "front": "analogous structure",
+            "word": "analogous structure",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Similar function but independent evolutionary origin.",
+            "example": "Bird wings compared with insect wings.",
+            "back": "Meaning: Similar function but independent evolutionary origin.\nExample: Bird wings compared with insect wings."
+          },
+          {
+            "id": "bio-w01-ext-fc2",
+            "front": "adaptive radiation",
+            "word": "adaptive radiation",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Diversification from one ancestral lineage into multiple ecological niches.",
+            "example": "A colonizing ancestor gives rise to distinct island species.",
+            "back": "Meaning: Diversification from one ancestral lineage into multiple ecological niches.\nExample: A colonizing ancestor gives rise to distinct island species."
+          },
+          {
+            "id": "bio-w01-ext-fc3",
+            "front": "prezygotic barrier",
+            "word": "prezygotic barrier",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Process preventing fertilization between populations.",
+            "example": "Different breeding seasons.",
+            "back": "Meaning: Process preventing fertilization between populations.\nExample: Different breeding seasons."
+          },
+          {
+            "id": "bio-w01-ext-fc4",
+            "front": "postzygotic barrier",
+            "word": "postzygotic barrier",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Process reducing hybrid survival or reproduction after fertilization.",
+            "example": "A sterile hybrid.",
+            "back": "Meaning: Process reducing hybrid survival or reproduction after fertilization.\nExample: A sterile hybrid."
+          },
+          {
+            "id": "bio-w01-ext-fc5",
+            "front": "polyploidy",
+            "word": "polyploidy",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "More than two complete chromosome sets.",
+            "example": "A tetraploid flowering plant.",
+            "back": "Meaning: More than two complete chromosome sets.\nExample: A tetraploid flowering plant."
+          },
+          {
+            "id": "bio-w01-ext-fc6",
+            "front": "allopatric speciation",
+            "word": "allopatric speciation",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Lineage splitting following geographic isolation.",
+            "example": "A river separates two reproducing populations.",
+            "back": "Meaning: Lineage splitting following geographic isolation.\nExample: A river separates two reproducing populations."
+          },
+          {
+            "id": "bio-w02-ext-fc1",
+            "front": "sexual selection",
+            "word": "sexual selection",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Differential mating success associated with inherited traits.",
+            "example": "A display trait increases chances of mating.",
+            "back": "Meaning: Differential mating success associated with inherited traits.\nExample: A display trait increases chances of mating."
+          },
+          {
+            "id": "bio-w02-ext-fc2",
+            "front": "gene pool",
+            "word": "gene pool",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "All alleles in a reproducing population.",
+            "example": "Alleles of a pigment locus.",
+            "back": "Meaning: All alleles in a reproducing population.\nExample: Alleles of a pigment locus."
+          },
+          {
+            "id": "bio-w02-ext-fc3",
+            "front": "Hardy–Weinberg equilibrium",
+            "word": "Hardy–Weinberg equilibrium",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Null model for allele and genotype frequencies under specified assumptions.",
+            "example": "p²+2pq+q²=1.",
+            "back": "Meaning: Null model for allele and genotype frequencies under specified assumptions.\nExample: p²+2pq+q²=1."
+          },
+          {
+            "id": "bio-w02-ext-fc4",
+            "front": "artificial selection",
+            "word": "artificial selection",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Humans choose which organisms reproduce based on desired traits.",
+            "example": "Breeding crops for seed yield.",
+            "back": "Meaning: Humans choose which organisms reproduce based on desired traits.\nExample: Breeding crops for seed yield."
+          },
+          {
+            "id": "bio-w02-ext-fc5",
+            "front": "random mating",
+            "word": "random mating",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Mating independent of the genotype at the locus considered.",
+            "example": "One assumption of Hardy–Weinberg equilibrium.",
+            "back": "Meaning: Mating independent of the genotype at the locus considered.\nExample: One assumption of Hardy–Weinberg equilibrium."
+          },
+          {
+            "id": "bio-w02-ext-fc6",
+            "front": "disruptive selection",
+            "word": "disruptive selection",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Selection favoring both ends over intermediate phenotypes.",
+            "example": "Small and large seeds favor distinct beak sizes.",
+            "back": "Meaning: Selection favoring both ends over intermediate phenotypes.\nExample: Small and large seeds favor distinct beak sizes."
+          },
+          {
+            "id": "bio-w03-ext-fc1",
+            "front": "haploid",
+            "word": "haploid",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "One chromosome set.",
+            "example": "A typical human gamete.",
+            "back": "Meaning: One chromosome set.\nExample: A typical human gamete."
+          },
+          {
+            "id": "bio-w03-ext-fc2",
+            "front": "diploid",
+            "word": "diploid",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Two homologous chromosome sets.",
+            "example": "A zygote after fertilization.",
+            "back": "Meaning: Two homologous chromosome sets.\nExample: A zygote after fertilization."
+          },
+          {
+            "id": "bio-w03-ext-fc3",
+            "front": "multiple alleles",
+            "word": "multiple alleles",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "More than two different alleles exist at a locus in the population.",
+            "example": "Iᴬ, Iᴮ and i at the ABO locus.",
+            "back": "Meaning: More than two different alleles exist at a locus in the population.\nExample: Iᴬ, Iᴮ and i at the ABO locus."
+          },
+          {
+            "id": "bio-w03-ext-fc4",
+            "front": "autosome",
+            "word": "autosome",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Chromosome other than sex chromosomes.",
+            "example": "Human chromosome 7.",
+            "back": "Meaning: Chromosome other than sex chromosomes.\nExample: Human chromosome 7."
+          },
+          {
+            "id": "bio-w03-ext-fc5",
+            "front": "gamete",
+            "word": "gamete",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Reproductive cell that can fuse with another at fertilization.",
+            "example": "An ovum or sperm.",
+            "back": "Meaning: Reproductive cell that can fuse with another at fertilization.\nExample: An ovum or sperm."
+          },
+          {
+            "id": "bio-w03-ext-fc6",
+            "front": "penetrance",
+            "word": "penetrance",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Fraction of individuals with a genotype expressing its associated phenotype.",
+            "example": "A variant may not produce a phenotype in every carrier.",
+            "back": "Meaning: Fraction of individuals with a genotype expressing its associated phenotype.\nExample: A variant may not produce a phenotype in every carrier."
+          },
+          {
+            "id": "bio-w04-ext-fc1",
+            "front": "parental combination",
+            "word": "parental combination",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Combination of linked alleles originally present together on a parental chromosome.",
+            "example": "AB and ab in AB/ab.",
+            "back": "Meaning: Combination of linked alleles originally present together on a parental chromosome.\nExample: AB and ab in AB/ab."
+          },
+          {
+            "id": "bio-w04-ext-fc2",
+            "front": "genetic map",
+            "word": "genetic map",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Representation of relative positions of loci inferred from recombination.",
+            "example": "Close loci show relatively low recombinant fractions.",
+            "back": "Meaning: Representation of relative positions of loci inferred from recombination.\nExample: Close loci show relatively low recombinant fractions."
+          },
+          {
+            "id": "bio-w04-ext-fc3",
+            "front": "recombination frequency",
+            "word": "recombination frequency",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Percentage of recombinant offspring in an informative cross.",
+            "example": "18 recombinant of 100=18%.",
+            "back": "Meaning: Percentage of recombinant offspring in an informative cross.\nExample: 18 recombinant of 100=18%."
+          },
+          {
+            "id": "bio-w04-ext-fc4",
+            "front": "hemizygous",
+            "word": "hemizygous",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Having only one copy of a gene locus in a diploid organism.",
+            "example": "Many X-linked loci in XY individuals.",
+            "back": "Meaning: Having only one copy of a gene locus in a diploid organism.\nExample: Many X-linked loci in XY individuals."
+          },
+          {
+            "id": "bio-w04-ext-fc5",
+            "front": "polygenic trait",
+            "word": "polygenic trait",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Trait influenced by multiple genes.",
+            "example": "Height, influenced also by environment.",
+            "back": "Meaning: Trait influenced by multiple genes.\nExample: Height, influenced also by environment."
+          },
+          {
+            "id": "bio-w04-ext-fc6",
+            "front": "chi-square",
+            "word": "chi-square",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Statistic comparing observed and predicted category counts.",
+            "example": "Σ(O−E)²/E.",
+            "back": "Meaning: Statistic comparing observed and predicted category counts.\nExample: Σ(O−E)²/E."
+          },
+          {
+            "id": "bio-w05-ext-fc1",
+            "front": "indel",
+            "word": "indel",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "An insertion or deletion of DNA bases.",
+            "example": "A three-base deletion may preserve reading frame.",
+            "back": "Meaning: An insertion or deletion of DNA bases.\nExample: A three-base deletion may preserve reading frame."
+          },
+          {
+            "id": "bio-w05-ext-fc2",
+            "front": "transition",
+            "word": "transition",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Substitution between two purines or two pyrimidines.",
+            "example": "A→G.",
+            "back": "Meaning: Substitution between two purines or two pyrimidines.\nExample: A→G."
+          },
+          {
+            "id": "bio-w05-ext-fc3",
+            "front": "transversion",
+            "word": "transversion",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Substitution between purine and pyrimidine.",
+            "example": "A→T.",
+            "back": "Meaning: Substitution between purine and pyrimidine.\nExample: A→T."
+          },
+          {
+            "id": "bio-w05-ext-fc4",
+            "front": "DNA repair",
+            "word": "DNA repair",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Cellular processes correcting DNA damage or copying errors.",
+            "example": "Repair of some replication mismatches.",
+            "back": "Meaning: Cellular processes correcting DNA damage or copying errors.\nExample: Repair of some replication mismatches."
+          },
+          {
+            "id": "bio-w05-ext-fc5",
+            "front": "somatic mutation",
+            "word": "somatic mutation",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Sequence change in a non-germline cell lineage.",
+            "example": "A mutation in a skin cell.",
+            "back": "Meaning: Sequence change in a non-germline cell lineage.\nExample: A mutation in a skin cell."
+          },
+          {
+            "id": "bio-w05-ext-fc6",
+            "front": "purifying selection",
+            "word": "purifying selection",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Selection against deleterious variants.",
+            "example": "Conserves essential protein regions.",
+            "back": "Meaning: Selection against deleterious variants.\nExample: Conserves essential protein regions."
+          },
+          {
+            "id": "bio-w06-ext-fc1",
+            "front": "gene knockout",
+            "word": "gene knockout",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Loss or disruption of function of a selected gene.",
+            "example": "Phenotype compared with control.",
+            "back": "Meaning: Loss or disruption of function of a selected gene.\nExample: Phenotype compared with control."
+          },
+          {
+            "id": "bio-w06-ext-fc2",
+            "front": "loss of function",
+            "word": "loss of function",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "A reduction or absence of a gene product’s normal activity.",
+            "example": "Disruption reduces an enzyme’s activity.",
+            "back": "Meaning: A reduction or absence of a gene product’s normal activity.\nExample: Disruption reduces an enzyme’s activity."
+          },
+          {
+            "id": "bio-w06-ext-fc3",
+            "front": "negative control",
+            "word": "negative control",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Comparison lacking the intended causal intervention.",
+            "example": "Otherwise similar reference group.",
+            "back": "Meaning: Comparison lacking the intended causal intervention.\nExample: Otherwise similar reference group."
+          },
+          {
+            "id": "bio-w06-ext-fc4",
+            "front": "functional assay",
+            "word": "functional assay",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Measurement designed to assess a biological activity.",
+            "example": "Measure pigment or enzyme activity.",
+            "back": "Meaning: Measurement designed to assess a biological activity.\nExample: Measure pigment or enzyme activity."
+          },
+          {
+            "id": "bio-w06-ext-fc5",
+            "front": "genetic background",
+            "word": "genetic background",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Other inherited variants that may affect phenotype.",
+            "example": "Compare groups with similar genotypes.",
+            "back": "Meaning: Other inherited variants that may affect phenotype.\nExample: Compare groups with similar genotypes."
+          },
+          {
+            "id": "bio-w06-ext-fc6",
+            "front": "rescue experiment",
+            "word": "rescue experiment",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Restoration of gene function to test whether phenotype returns.",
+            "example": "Complementary causal evidence.",
+            "back": "Meaning: Restoration of gene function to test whether phenotype returns.\nExample: Complementary causal evidence."
+          },
+          {
+            "id": "bio-w07-ext-fc1",
+            "front": "transcriptome",
+            "word": "transcriptome",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "The RNA population expressed by a cell or tissue at a specified time.",
+            "example": "Two cell types express different mRNAs.",
+            "back": "Meaning: The RNA population expressed by a cell or tissue at a specified time.\nExample: Two cell types express different mRNAs."
+          },
+          {
+            "id": "bio-w07-ext-fc2",
+            "front": "proteome",
+            "word": "proteome",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "The set of proteins present in a cell or tissue under specified conditions.",
+            "example": "Enzyme levels differ by tissue.",
+            "back": "Meaning: The set of proteins present in a cell or tissue under specified conditions.\nExample: Enzyme levels differ by tissue."
+          },
+          {
+            "id": "bio-w07-ext-fc3",
+            "front": "activator",
+            "word": "activator",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "A regulatory protein that increases transcription in context.",
+            "example": "Recruitment of transcription machinery.",
+            "back": "Meaning: A regulatory protein that increases transcription in context.\nExample: Recruitment of transcription machinery."
+          },
+          {
+            "id": "bio-w07-ext-fc4",
+            "front": "histone modification",
+            "word": "histone modification",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Chemical alteration of histone proteins affecting chromatin regulation.",
+            "example": "Acetylation can influence accessibility.",
+            "back": "Meaning: Chemical alteration of histone proteins affecting chromatin regulation.\nExample: Acetylation can influence accessibility."
+          },
+          {
+            "id": "bio-w07-ext-fc5",
+            "front": "genomic imprinting",
+            "word": "genomic imprinting",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Parent-of-origin-dependent gene expression associated with epigenetic regulation.",
+            "example": "Some alleles expressed differently according to parental origin.",
+            "back": "Meaning: Parent-of-origin-dependent gene expression associated with epigenetic regulation.\nExample: Some alleles expressed differently according to parental origin."
+          },
+          {
+            "id": "bio-w07-ext-fc6",
+            "front": "mRNA half-life",
+            "word": "mRNA half-life",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Time for half of an mRNA population to decay under given conditions.",
+            "example": "A shorter half-life can reduce abundance.",
+            "back": "Meaning: Time for half of an mRNA population to decay under given conditions.\nExample: A shorter half-life can reduce abundance."
+          },
+          {
+            "id": "bio-w08-ext-fc1",
+            "front": "interquartile range",
+            "word": "interquartile range",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Difference between third and first quartile.",
+            "example": "Q3=18, Q1=12: IQR=6.",
+            "back": "Meaning: Difference between third and first quartile.\nExample: Q3=18, Q1=12: IQR=6."
+          },
+          {
+            "id": "bio-w08-ext-fc2",
+            "front": "standard deviation",
+            "word": "standard deviation",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Measure of dispersion around the mean.",
+            "example": "Higher SD indicates more spread in comparable units.",
+            "back": "Meaning: Measure of dispersion around the mean.\nExample: Higher SD indicates more spread in comparable units."
+          },
+          {
+            "id": "bio-w08-ext-fc3",
+            "front": "confidence interval",
+            "word": "confidence interval",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Interval estimate constructed to reflect sampling uncertainty.",
+            "example": "A 95% confidence interval for a mean.",
+            "back": "Meaning: Interval estimate constructed to reflect sampling uncertainty.\nExample: A 95% confidence interval for a mean."
+          },
+          {
+            "id": "bio-w08-ext-fc4",
+            "front": "percentage point",
+            "word": "percentage point",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Absolute difference between percentages.",
+            "example": "25% to 40% =15 points.",
+            "back": "Meaning: Absolute difference between percentages.\nExample: 25% to 40% =15 points."
+          },
+          {
+            "id": "bio-w08-ext-fc5",
+            "front": "relative change",
+            "word": "relative change",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Change relative to the original magnitude, expressed as a fraction or percentage.",
+            "example": "25% to 40% is a 60% relative rise.",
+            "back": "Meaning: Change relative to the original magnitude, expressed as a fraction or percentage.\nExample: 25% to 40% is a 60% relative rise."
+          },
+          {
+            "id": "bio-w08-ext-fc6",
+            "front": "null hypothesis",
+            "word": "null hypothesis",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Specified model of no effect or expected relationship.",
+            "example": "Phenotype counts fit 9:3:3:1.",
+            "back": "Meaning: Specified model of no effect or expected relationship.\nExample: Phenotype counts fit 9:3:3:1."
+          },
+          {
+            "id": "bio-w09-ext-fc1",
+            "front": "calculate",
+            "word": "calculate",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Determine a numerical answer showing relevant working.",
+            "example": "Calculate 2pq before reporting carrier frequency.",
+            "back": "Meaning: Determine a numerical answer showing relevant working.\nExample: Calculate 2pq before reporting carrier frequency."
+          },
+          {
+            "id": "bio-w09-ext-fc2",
+            "front": "compare",
+            "word": "compare",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Give relevant similarities and/or differences as requested.",
+            "example": "Compare selection before and after a disturbance.",
+            "back": "Meaning: Give relevant similarities and/or differences as requested.\nExample: Compare selection before and after a disturbance."
+          },
+          {
+            "id": "bio-w09-ext-fc3",
+            "front": "distinguish",
+            "word": "distinguish",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Make explicit how two concepts differ.",
+            "example": "Distinguish genotype from phenotype.",
+            "back": "Meaning: Make explicit how two concepts differ.\nExample: Distinguish genotype from phenotype."
+          },
+          {
+            "id": "bio-w09-ext-fc4",
+            "front": "justify",
+            "word": "justify",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Support a conclusion with evidence or sound reasoning.",
+            "example": "Use predicted and observed values.",
+            "back": "Meaning: Support a conclusion with evidence or sound reasoning.\nExample: Use predicted and observed values."
+          },
+          {
+            "id": "bio-w09-ext-fc5",
+            "front": "outline",
+            "word": "outline",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Give a brief account of major features or stages.",
+            "example": "Outline meiosis and fertilization.",
+            "back": "Meaning: Give a brief account of major features or stages.\nExample: Outline meiosis and fertilization."
+          },
+          {
+            "id": "bio-w09-ext-fc6",
+            "front": "suggest",
+            "word": "suggest",
+            "pos": "",
+            "category": "Biology terminology / exam command terms",
+            "meaning": "Propose a plausible answer based on evidence and reasoning.",
+            "example": "Suggest a cause of a protein-level difference.",
+            "back": "Meaning: Propose a plausible answer based on evidence and reasoning.\nExample: Suggest a cause of a protein-level difference."
           }
         ],
         "studyPlan": {
           "status": "suggested-not-school-schedule",
-          "weeklyMinutes": 150,
-          "goal": "Improve knowledge, written explanations and data analysis. Target 7 as a personal goal, not a prediction.",
+          "weeklyMinutes": 180,
+          "goal": "Two non-overlapping Biology study sessions each week (Monday and Thursday; 90 minutes each in the planner). Use a 75-minute lesson, original foundation assessment, new HL extension assessment and flashcards. Nine weeks cover the provisional genetics and evolution scope. Target 7 as a personal goal, not a prediction.",
           "weeks": [
             {
               "start": "2027-01-04",
@@ -1719,7 +3005,8 @@
                 "bio-l01"
               ],
               "practiceIds": [
-                "bio-p01"
+                "bio-p01",
+                "bio-extension-p01"
               ],
               "flashcardIds": [
                 "bio-w01-fc1",
@@ -1728,12 +3015,21 @@
                 "bio-w01-fc4",
                 "bio-w01-fc5",
                 "bio-w01-fc6",
-                "bio-w01-fc7"
+                "bio-w01-fc7",
+                "bio-w01-ext-fc1",
+                "bio-w01-ext-fc2",
+                "bio-w01-ext-fc3",
+                "bio-w01-ext-fc4",
+                "bio-w01-ext-fc5",
+                "bio-w01-ext-fc6"
               ],
               "examTips": [
                 "State the population and generations when defining evolution.",
                 "Distinguish barriers to gene flow from evidence of reproductive isolation.",
-                "Use homologous for shared origin, not necessarily shared function."
+                "Use homologous for shared origin, not necessarily shared function.",
+                "For explain questions link each stage with cause and effect.",
+                "Use a named reproductive barrier rather than merely stating isolation.",
+                "When comparing phylogenies follow nodes, not tip spacing."
               ]
             },
             {
@@ -1743,7 +3039,8 @@
                 "bio-l02"
               ],
               "practiceIds": [
-                "bio-p02"
+                "bio-p02",
+                "bio-extension-p02"
               ],
               "flashcardIds": [
                 "bio-w02-fc1",
@@ -1752,12 +3049,21 @@
                 "bio-w02-fc4",
                 "bio-w02-fc5",
                 "bio-w02-fc6",
-                "bio-w02-fc7"
+                "bio-w02-fc7",
+                "bio-w02-ext-fc1",
+                "bio-w02-ext-fc2",
+                "bio-w02-ext-fc3",
+                "bio-w02-ext-fc4",
+                "bio-w02-ext-fc5",
+                "bio-w02-ext-fc6"
               ],
               "examTips": [
                 "Use allele frequencies rather than saying organisms changed because they needed to.",
                 "Show numerator and denominator in calculations.",
-                "Distinguish percentage points from relative percent change."
+                "Distinguish percentage points from relative percent change.",
+                "State equilibrium assumptions before using p² or q².",
+                "Distinguish percentage points from relative change.",
+                "Never say mutation occurs because an organism needs it."
               ]
             },
             {
@@ -1767,7 +3073,8 @@
                 "bio-l03"
               ],
               "practiceIds": [
-                "bio-p03"
+                "bio-p03",
+                "bio-extension-p03"
               ],
               "flashcardIds": [
                 "bio-w03-fc1",
@@ -1776,12 +3083,21 @@
                 "bio-w03-fc4",
                 "bio-w03-fc5",
                 "bio-w03-fc6",
-                "bio-w03-fc7"
+                "bio-w03-fc7",
+                "bio-w03-ext-fc1",
+                "bio-w03-ext-fc2",
+                "bio-w03-ext-fc3",
+                "bio-w03-ext-fc4",
+                "bio-w03-ext-fc5",
+                "bio-w03-ext-fc6"
               ],
               "examTips": [
                 "Define allele symbols before the cross.",
                 "Show gametes and distinguish genotype and phenotype ratios.",
-                "Do not confuse dominance with frequency."
+                "Do not confuse dominance with frequency.",
+                "Use clear superscripts for ABO alleles.",
+                "Label gametes and genotypes, not just final ratios.",
+                "Probability for a new offspring is independent of previous outcomes in a simple cross."
               ]
             },
             {
@@ -1791,7 +3107,8 @@
                 "bio-l04"
               ],
               "practiceIds": [
-                "bio-p04"
+                "bio-p04",
+                "bio-extension-p04"
               ],
               "flashcardIds": [
                 "bio-w04-fc1",
@@ -1800,12 +3117,21 @@
                 "bio-w04-fc4",
                 "bio-w04-fc5",
                 "bio-w04-fc6",
-                "bio-w04-fc7"
+                "bio-w04-fc7",
+                "bio-w04-ext-fc1",
+                "bio-w04-ext-fc2",
+                "bio-w04-ext-fc3",
+                "bio-w04-ext-fc4",
+                "bio-w04-ext-fc5",
+                "bio-w04-ext-fc6"
               ],
               "examTips": [
                 "State independent assortment before applying a 9:3:3:1 ratio.",
                 "Use recombinant count divided by total, not parental count.",
-                "Specify whether probability is conditional on an offspring being male."
+                "Specify whether probability is conditional on an offspring being male.",
+                "Mark parental versus recombinant classes using phase information.",
+                "Show expected numbers before chi-square calculations.",
+                "When discussing significance say fail to reject, not accept as proven."
               ]
             },
             {
@@ -1815,7 +3141,8 @@
                 "bio-l05"
               ],
               "practiceIds": [
-                "bio-p05"
+                "bio-p05",
+                "bio-extension-p05"
               ],
               "flashcardIds": [
                 "bio-w05-fc1",
@@ -1824,12 +3151,21 @@
                 "bio-w05-fc4",
                 "bio-w05-fc5",
                 "bio-w05-fc6",
-                "bio-w05-fc7"
+                "bio-w05-fc7",
+                "bio-w05-ext-fc1",
+                "bio-w05-ext-fc2",
+                "bio-w05-ext-fc3",
+                "bio-w05-ext-fc4",
+                "bio-w05-ext-fc5",
+                "bio-w05-ext-fc6"
               ],
               "examTips": [
                 "Use ‘may’ when predicting effects without experimental evidence.",
                 "Check whether a mutation changes a coding or regulatory region.",
-                "Explain sequence-to-function links, not just mutation names."
+                "Explain sequence-to-function links, not just mutation names.",
+                "Specify DNA or mRNA and strand orientation.",
+                "Explain mechanism from DNA through protein to phenotype.",
+                "Use conditional language when phenotype has not been measured."
               ]
             },
             {
@@ -1839,7 +3175,8 @@
                 "bio-l06"
               ],
               "practiceIds": [
-                "bio-p06"
+                "bio-p06",
+                "bio-extension-p06"
               ],
               "flashcardIds": [
                 "bio-w06-fc1",
@@ -1848,12 +3185,21 @@
                 "bio-w06-fc4",
                 "bio-w06-fc5",
                 "bio-w06-fc6",
-                "bio-w06-fc7"
+                "bio-w06-fc7",
+                "bio-w06-ext-fc1",
+                "bio-w06-ext-fc2",
+                "bio-w06-ext-fc3",
+                "bio-w06-ext-fc4",
+                "bio-w06-ext-fc5",
+                "bio-w06-ext-fc6"
               ],
               "examTips": [
                 "Describe the concept rather than memorizing laboratory protocols.",
                 "Distinguish a molecular result from a phenotype result.",
-                "When discussing, include a limitation and its consequence."
+                "When discussing, include a limitation and its consequence.",
+                "Distinguish DNA change from demonstrated functional change.",
+                "For evaluate include evidence and a limitation.",
+                "Do not infer exclusive causality from one comparison."
               ]
             },
             {
@@ -1863,7 +3209,8 @@
                 "bio-l07"
               ],
               "practiceIds": [
-                "bio-p07"
+                "bio-p07",
+                "bio-extension-p07"
               ],
               "flashcardIds": [
                 "bio-w07-fc1",
@@ -1872,12 +3219,21 @@
                 "bio-w07-fc4",
                 "bio-w07-fc5",
                 "bio-w07-fc6",
-                "bio-w07-fc7"
+                "bio-w07-fc7",
+                "bio-w07-ext-fc1",
+                "bio-w07-ext-fc2",
+                "bio-w07-ext-fc3",
+                "bio-w07-ext-fc4",
+                "bio-w07-ext-fc5",
+                "bio-w07-ext-fc6"
               ],
               "examTips": [
                 "Do not equate DNA methylation with a DNA mutation.",
                 "State clearly whether mRNA, protein or activity was measured.",
-                "Explain differential expression using a mechanism."
+                "Explain differential expression using a mechanism.",
+                "Do not equate gene expression with gene copy number.",
+                "Specify measurement level: DNA, RNA, protein or phenotype.",
+                "Explain how regulatory change affects transcription or translation."
               ]
             },
             {
@@ -1887,7 +3243,8 @@
                 "bio-l08"
               ],
               "practiceIds": [
-                "bio-p08"
+                "bio-p08",
+                "bio-extension-p08"
               ],
               "flashcardIds": [
                 "bio-w08-fc1",
@@ -1896,12 +3253,21 @@
                 "bio-w08-fc4",
                 "bio-w08-fc5",
                 "bio-w08-fc6",
-                "bio-w08-fc7"
+                "bio-w08-fc7",
+                "bio-w08-ext-fc1",
+                "bio-w08-ext-fc2",
+                "bio-w08-ext-fc3",
+                "bio-w08-ext-fc4",
+                "bio-w08-ext-fc5",
+                "bio-w08-ext-fc6"
               ],
               "examTips": [
                 "Show calculation steps and units.",
                 "Use exact values to support comparisons.",
-                "Suggest a specific improvement linked to a limitation."
+                "Suggest a specific improvement linked to a limitation.",
+                "Always state units and the denominator.",
+                "Describe before explaining.",
+                "Distinguish inference from directly measured result."
               ]
             },
             {
@@ -1911,7 +3277,8 @@
                 "bio-l09"
               ],
               "practiceIds": [
-                "bio-p09"
+                "bio-p09",
+                "bio-extension-p09"
               ],
               "flashcardIds": [
                 "bio-w09-fc1",
@@ -1920,12 +3287,21 @@
                 "bio-w09-fc4",
                 "bio-w09-fc5",
                 "bio-w09-fc6",
-                "bio-w09-fc7"
+                "bio-w09-fc7",
+                "bio-w09-ext-fc1",
+                "bio-w09-ext-fc2",
+                "bio-w09-ext-fc3",
+                "bio-w09-ext-fc4",
+                "bio-w09-ext-fc5",
+                "bio-w09-ext-fc6"
               ],
               "examTips": [
                 "Use a short timed attempt, then correct every missed marking point.",
                 "Do not spend all revision time on topics already mastered.",
-                "Check GIIS’s actual test scope before final revision."
+                "Check GIIS’s actual test scope before final revision.",
+                "Prioritize weak topics using practice data, not raw confidence alone.",
+                "Write calculations before interpreting biological implications.",
+                "Finish timed tests, then review missed marking points."
               ]
             }
           ]
@@ -1941,8 +3317,8 @@
           ],
           "note": "Weekly tests use original marking points. Store attempts only in existing private GitHub study progress."
         },
-        "license": "Original study notes, examples, questions, model answers and flashcards; third-party materials linked only.",
-        "qualityNote": "Supplementary topic coverage, not exhaustive IB syllabus or confirmed GIIS term content.",
+        "license": "Original explanations, synthetic examples and original assessment questions and answers. The supplied textbook is referenced by printed pages only. No original textbook contents or private Drive links published.",
+        "qualityNote": "Expanded original notes, calculation examples, drawing tasks, data interpretation, flashcards and marking guidance aligned to the five chapters in the 2023 third edition. Additional connected topics are used for explanation. Not confirmed GIIS teaching order, not full semester coverage unless GIIS confirms scope, and not a substitute for the textbook or laboratory coursework.",
         "vocabularyNote": "Original biology definitions and examples. Scientific terms are contextual; consult the linked course resources for further detail. Not dictionary quotations.",
         "modelAnswerNote": "Original marking guidance and model responses, not official IB markschemes or automatic grade predictions."
       }
