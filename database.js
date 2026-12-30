@@ -136,7 +136,18 @@ const TrackerDB=(()=>{
       studySHA=result.content.sha;studyCurrent=snapshot;return clone(snapshot);
     });studyQueue=job;return job;
   }
+  // Read-only personal textbook links. Never writes to the student database.
+  async function textbookReadingsRead(){
+    if(!ready)throw Error('Connect to GitHub first.');
+    const g=generation;await verifyPrivate();let file;
+    try{file=await api('/contents/textbook-readings.json?ref='+encodeURIComponent(branch))}catch(e){if(e.status===404)return null;throw e}
+    if(g!==generation||!ready)throw Error('Disconnected.');
+    const d=decodeSchool(file);
+    if(d?.format!=='ibstudy-textbook-readings-v1'||!d.subjects||typeof d.subjects!=='object')throw Error('Invalid textbook reading index.');
+    return d;
+  }
   function disconnect(){generation++;ready=false;token="";branch="";sha=null;current=null;queue=Promise.resolve();schoolSHA=null;schoolReadOK=false;schoolCurrent=null;schoolQueue=Promise.resolve();studySHA=null;studyReadOK=false;studyCurrent=null;studyQueue=Promise.resolve()}
-  return {connect,initialize,save,history,recover,disconnect,schoolRead,schoolAppend,schoolArchiveRead,schoolReportRead,studyRead,studySave,repo:REPO};
+  return {connect,initialize,save,history,recover,disconnect,schoolRead,schoolAppend,schoolArchiveRead,schoolReportRead,studyRead,studySave,textbookReadingsRead,repo:REPO};
 })();
+
 
