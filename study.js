@@ -21,7 +21,7 @@ const Study=(()=>{
   const related=materials?.subjects?.[id]?.studyPack?.lessons||[];
   return related.some(l=>l.topicIds?.includes(t.id)&&['understood','practiced','exam-ready'].includes(data?.topics[id+':pack:'+l.id]?.status))?{...r,status:'studying'}:r;
  };
- const latestPractice=t=>(progress(t).attempts||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)||a.recordedAt.localeCompare(b.recordedAt)).at(-1);
+ const latestPractice=t=>(progress(t).attempts||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)||a.recordedAt.localeCompare(b.recordedAt)).slice(-1)[0];
  const actualRecord=id=>state.terms.find(t=>t.id===id&&t.kind==='Term'&&!t.archived)||null;
  const activeTerms=()=>{
   const saved=data?.terms||[], used=new Set(saved.map(t=>t.recordId).filter(Boolean));
@@ -49,7 +49,7 @@ const Study=(()=>{
   const w=340,h=150,pad=30,plotW=w-2*pad,plotH=h-2*pad;
   const xy=points.map((p,i)=>[points.length===1?w/2:pad+i*plotW/(points.length-1),h-pad-p.value/maximum*plotH]);
   const marks=maximum===100?[0,25,50,75,100]:maximum===7?[0,2,4,6,7]:[0,Math.round(maximum/3),Math.round(maximum*2/3),maximum];
-  return '<div class="study-chart"><svg viewBox="0 0 340 160" role="img" aria-label="'+esc(label)+'">'+marks.map(v=>{let y=h-pad-v/maximum*plotH;return '<line x1="'+pad+'" y1="'+y+'" x2="'+(w-pad)+'" y2="'+y+'" stroke="var(--line)"/><text x="3" y="'+(y+4)+'" font-size="11" fill="var(--muted)">'+v+'</text>'}).join('')+(target!==null?'<line x1="'+pad+'" y1="'+(h-pad-target/maximum*plotH)+'" x2="'+(w-pad)+'" y2="'+(h-pad-target/maximum*plotH)+'" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 4"/>':'')+'<polyline fill="none" stroke="var(--primary)" stroke-width="3" points="'+xy.map(p=>p.join(',')).join(' ')+'"/>'+xy.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="var(--primary)"><title>'+esc(points[i].label)+': '+points[i].value+(maximum===100?'%':'/'+maximum)+'</title></circle>'+((points.length<=7||i===0||i===xy.length-1)?'<text x="'+p[0]+'" y="'+Math.max(12,p[1]-9)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+points[i].value+'</text>':'')).join('')+'<text x="'+pad+'" y="145" font-size="10" fill="var(--muted)">'+esc(points[0].label.slice(0,16))+'</text>'+(points.length>1?'<text x="'+(w-pad)+'" y="145" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(points.at(-1).label.slice(0,16))+'</text>':'')+'</svg></div>';
+  return '<div class="study-chart"><svg viewBox="0 0 340 160" role="img" aria-label="'+esc(label)+'">'+marks.map(v=>{let y=h-pad-v/maximum*plotH;return '<line x1="'+pad+'" y1="'+y+'" x2="'+(w-pad)+'" y2="'+y+'" stroke="var(--line)"/><text x="3" y="'+(y+4)+'" font-size="11" fill="var(--muted)">'+v+'</text>'}).join('')+(target!==null?'<line x1="'+pad+'" y1="'+(h-pad-target/maximum*plotH)+'" x2="'+(w-pad)+'" y2="'+(h-pad-target/maximum*plotH)+'" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="5 4"/>':'')+'<polyline fill="none" stroke="var(--primary)" stroke-width="3" points="'+xy.map(p=>p.join(',')).join(' ')+'"/>'+xy.map((p,i)=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="var(--primary)"><title>'+esc(points[i].label)+': '+points[i].value+(maximum===100?'%':'/'+maximum)+'</title></circle>'+((points.length<=7||i===0||i===xy.length-1)?'<text x="'+p[0]+'" y="'+Math.max(12,p[1]-9)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+points[i].value+'</text>':'')).join('')+'<text x="'+pad+'" y="145" font-size="10" fill="var(--muted)">'+esc(points[0].label.slice(0,16))+'</text>'+(points.length>1?'<text x="'+(w-pad)+'" y="145" text-anchor="end" font-size="10" fill="var(--muted)">'+esc(points.slice(-1)[0].label.slice(0,16))+'</text>':'')+'</svg></div>';
  }
  function markChart(id=null){
   let a=sorted().filter(t=>t.kind==='Term');
@@ -127,7 +127,7 @@ const Study=(()=>{
  function plannerPriority(day,exams,w){
   const upcoming=exams.find(e=>e.date>=day&&e.date<=addDate(day,7));
   if(upcoming)return {subject:upcoming.id,reason:'Upcoming GIIS exam · '+dateLabel(upcoming.date)};
-  const gap=subjects().map(s=>{const grade=sorted().filter(t=>t.kind==='Term'&&t.date<=day&&validGrade(t.grades?.[s.id])).at(-1)?.grades?.[s.id];return {...s,grade,gap:validGrade(grade)?s.target-grade:-1}}).sort((a,b)=>b.gap-a.gap)[0];
+  const gap=subjects().map(s=>{const grade=sorted().filter(t=>t.kind==='Term'&&t.date<=day&&validGrade(t.grades?.[s.id])).slice(-1)[0]?.grades?.[s.id];return {...s,grade,gap:validGrade(grade)?s.target-grade:-1}}).sort((a,b)=>b.gap-a.gap)[0];
   if(gap?.gap>0)return {subject:gap.id,reason:'Largest recorded gap to subject target · '+gap.grade+'/'+gap.target};
   const remaining=subjects().map(s=>({id:s.id,minutes:plannerItems(s.id,w).filter(x=>!['understood','practiced','exam-ready'].includes(data?.topics[s.id+':pack:'+x.id]?.status)).reduce((n,x)=>n+x.minutes,0)})).sort((a,b)=>b.minutes-a.minutes)[0];
   return remaining?.minutes>0?{subject:remaining.id,reason:'Unfinished weekly materials'}:{subject:'',reason:'Rest or revise any weak topic'};
@@ -213,7 +213,7 @@ const Study=(()=>{
   return h+dictionaryReference(x,printed);
  };
  const packExtra=p=>[['lessons','lessonIds'],['practice','practiceIds'],['flashcards','flashcardIds']].flatMap(([kind,field])=>{const assigned=new Set(p.studyPlan.weeks.flatMap(w=>w[field]||[]));return (p[kind]||[]).filter(x=>!assigned.has(x.id)).map(item=>({kind,item}))});
- const flashDeck=p=>{const parent=packTrail.at(-1);return parent?.view==='pack-week-flash'?weekCards(p,p.studyPlan.weeks.find(w=>w.start===parent.id)):parent?.view==='pack-extra'?packExtra(p).filter(x=>x.kind==='flashcards').map(x=>x.item):p.flashcards};
+ const flashDeck=p=>{const parent=packTrail.slice(-1)[0];return parent?.view==='pack-week-flash'?weekCards(p,p.studyPlan.weeks.find(w=>w.start===parent.id)):parent?.view==='pack-extra'?packExtra(p).filter(x=>x.kind==='flashcards').map(x=>x.item):p.flashcards};
  const component=(id)=>pack()?.assessment.components.find(c=>c.id===id);
  const practiceCriteria=(item,p=pack())=>{
   if(!item)return null;
@@ -232,18 +232,25 @@ const Study=(()=>{
   const subject=String(lesson.id||'').split('-')[0],notes=Array.isArray(lesson.notes)?lesson.notes:[];
   const week=p.studyPlan?.weeks?.find(w=>(w.lessonIds||[]).includes(lesson.id));
   const cards=week?(week.flashcardIds||[]).map(id=>p.flashcards?.find(x=>x.id===id)).filter(Boolean):[];
-  const terms=[...(noteTerms[subject]||[]),...cards.map(c=>c.word||c.front)].filter(x=>typeof x==='string'&&x.length>=3&&x.length<=65&&/[\p{L}]/u.test(x));
+  const terms=[...(noteTerms[subject]||[]),...cards.map(c=>c.word||c.front)].filter(x=>typeof x==='string'&&x.length>=3&&x.length<=65&&/[A-Za-z\u3040-\u30ff\u3400-\u9fff]/.test(x));
   const unique=[...new Map(terms.map(x=>[x.toLowerCase(),x])).values()].sort((a,b)=>b.length-a.length);
   const escapePattern=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-  const matcher=unique.length?new RegExp('(?<![\\p{L}\\p{N}])(?:'+unique.map(escapePattern).join('|')+')(?![\\p{L}\\p{N}])','giu'):null;
+  let matcher=null;
+  if(unique.length){
+   const alternatives=unique.map(escapePattern).join('|');
+   // Use a captured leading boundary, not lookbehind (older iPad Safari).
+   try{matcher=new RegExp('(^|[^\\p{L}\\p{N}])('+alternatives+')(?![\\p{L}\\p{N}])','giu')}
+   catch(e){try{matcher=new RegExp('(^|[^A-Za-z0-9])('+alternatives+')(?![A-Za-z0-9])','gi')}catch(ignore){}}
+  }
   function mark(value){
    if(!matcher)return esc(value);
-   let out='',last=0,count=0;const used=new Set();
-   for(const m of value.matchAll(matcher)){
-    const key=m[0].toLowerCase();
-    if(count>=5||used.has(key))continue;
-    out+=esc(value.slice(last,m.index))+'<mark class="note-key">'+esc(m[0])+'</mark>';
-    last=m.index+m[0].length;used.add(key);count++;
+   let out='',last=0,count=0,m;const used=new Set();
+   matcher.lastIndex=0;
+   while(count<5&&(m=matcher.exec(value))!==null){
+    const term=m[2],key=term.toLowerCase(),index=m.index+m[1].length;
+    if(used.has(key))continue;
+    out+=esc(value.slice(last,index))+'<mark class="note-key">'+esc(term)+'</mark>';
+    last=index+term.length;used.add(key);count++;
    }
    return out+esc(value.slice(last));
   }
@@ -261,7 +268,7 @@ const Study=(()=>{
 
  const paragraphs=(a)=>a.map(x=>'<p>'+esc(x)+'</p>').join('');
  const answer=(v)=>'<details class="study-answer"><summary>Show answer / guidance</summary>'+paragraphs(Array.isArray(v)?v:[v])+'</details>';
- const sourceList=rs=>rs.filter(x=>typeof x.url==='string'&&/^https:\/\//i.test(x.url)).map(x=>'<div class="pack-source"><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a><p class="hint">'+esc([x.access?.replaceAll('-',' '),x.note].filter(Boolean).join(' · '))+'</p></div>').join('');
+ const sourceList=rs=>rs.filter(x=>typeof x.url==='string'&&/^https:\/\//i.test(x.url)).map(x=>'<div class="pack-source"><a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a><p class="hint">'+esc([x.access?.replace(/-/g,' '),x.note].filter(Boolean).join(' · '))+'</p></div>').join('');
  function packEntry(){
   const p=pack();
   if(!p)return (subjectId==='eng'||subjectId==='bio')&&materialsError?'<div class="card"><h3>Study materials unavailable</h3><p class="hint">'+esc(materialsError)+'</p><button class="button secondary full" data-study-action="refresh">Reload study data</button></div>':'';
@@ -280,13 +287,13 @@ const Study=(()=>{
   let html='<div class="card"><h3>Study progress</h3>'+bar('Lessons completed',pct(p.lessons.filter(x=>done(x.id)).length/p.lessons.length*100),p.lessons.filter(x=>done(x.id)).length+' of '+p.lessons.length)+bar('Practice completed',pct(p.practice.filter(x=>done(x.id)).length/p.practice.length*100),p.practice.filter(x=>done(x.id)).length+' of '+p.practice.length)+bar('Flashcards reviewed',pct(p.flashcards.filter(x=>done(x.id)).length/p.flashcards.length*100),p.flashcards.filter(x=>done(x.id)).length+' of '+p.flashcards.length)+'</div>';
   const weekly=p.practice.filter(x=>practiceCriteria(x,p)?.custom);
   if(weekly.length){
-   const a=weekly.flatMap(x=>packRecord(x.id).attempts.filter(t=>t.max===x.maxMarks).map(t=>({...t,practiceId:x.id,title:x.title}))).sort((a,b)=>a.date.localeCompare(b.date)||a.recordedAt.localeCompare(b.recordedAt)),last=a.at(-1);
+   const a=weekly.flatMap(x=>packRecord(x.id).attempts.filter(t=>t.max===x.maxMarks).map(t=>({...t,practiceId:x.id,title:x.title}))).sort((a,b)=>a.date.localeCompare(b.date)||a.recordedAt.localeCompare(b.recordedAt)),last=a.slice(-1)[0];
    html+='<div class="card"><h3>Weekly practice test trend</h3>'+plot(a.slice(-12).map(x=>({label:dateLabel(x.date),value:pct(x.score/x.max*100)})),100,null,'Weekly practice percentages');
    if(last){const item=weekly.find(x=>x.id===last.practiceId),c=practiceCriteria(item,p);html+='<p class="hint">'+esc(last.title)+' · '+esc(last.score+'/'+last.max)+' · '+esc(last.scoreSource||'Recorded')+'</p>';if(last.criteriaMarks){html+=c.criteria.map(([k,label,max])=>bar(k+' · '+label,last.criteriaMarks[k]==null?null:pct(last.criteriaMarks[k]/max*100),last.criteriaMarks[k]==null?'':last.criteriaMarks[k]+'/'+max)).join('');const weak=c.criteria.filter(([k])=>last.criteriaMarks[k]!=null).sort((a,b)=>last.criteriaMarks[a[0]]/a[2]-last.criteriaMarks[b[0]]/b[2])[0];if(weak)html+='<p class="notice">Review next: '+esc(weak[1])+'</p>';}}
    html+='<p class="hint">Original topic tests of different difficulty; percentages show practice performance, not official IB grades.</p></div>';
   }
   for(const c of p.assessment.components.filter(x=>x.criteria?.length)){
-   const a=results.filter(x=>x.component===c.id&&x.max===c.maxMarks),last=a.at(-1);
+   const a=results.filter(x=>x.component===c.id&&x.max===c.maxMarks),last=a.slice(-1)[0];
    html+='<div class="card"><h3>'+esc(c.title)+'</h3>'+plot(a.slice(-12).map(x=>({label:dateLabel(x.date),value:pct(x.score/x.max*100)})),100,null,c.title+' practice percentages');
    if(last&&last.criteriaMarks){
     const marks=last.criteriaMarks;
@@ -328,7 +335,7 @@ const Study=(()=>{
    for(const x of practices){
     h+='<h3>'+esc(x.title)+'</h3><p class="bk-meta">'+esc(x.minutes)+' minutes'+(x.maxMarks?' · '+esc(x.maxMarks)+' marks':'')+' · Original practice</p>'+bkText(x.instructions);
     if(x.text)h+='<div class="bk-passage">'+esc(x.text)+'</div>';
-    if(x.texts)for(const t of x.texts){h+='<h3>'+esc(t.type.replaceAll('-',' '))+'</h3><div class="bk-passage">'+esc(t.text)+'</div>'}
+    if(x.texts)for(const t of x.texts){h+='<h3>'+esc(t.type.replace(/-/g,' '))+'</h3><div class="bk-passage">'+esc(t.text)+'</div>'}
     if(x.markGroups?.length){h+=x.markGroups.map(([key,label,max])=>'<div class="bk-exercise"><p><strong>'+esc(key+' ['+max+' marks] — '+label)+'</strong></p><div class="bk-lines"></div></div>').join('')}else if(x.question)h+='<p><strong>'+esc(x.question)+'</strong></p>';
     if(x.note)h+=bkText(x.note);
     if(x.scoring)h+=bkText(x.scoring);
@@ -358,7 +365,7 @@ const Study=(()=>{
   const p=pack();if(!p)return '<div class="card">Study materials are unavailable. Go back and reload study data.</div>';
   const item=packItem(packId);
   if(view==='pack-home'||view==='pack-weeks'){
-   const n=p.lessons.filter(x=>done(x.id)).length,weeks=p.studyPlan.weeks,week=weeks.findLast(w=>w.start<=localDate())||weeks[0],extra=packExtra(p);
+   const n=p.lessons.filter(x=>done(x.id)).length,weeks=p.studyPlan.weeks,week=weeks.slice().reverse().find(w=>w.start<=localDate())||weeks[0],extra=packExtra(p);
    return '<div class="card"><h2>'+esc(p.subject)+'</h2>'+bar('Lessons completed',p.lessons.length?pct(n/p.lessons.length*100):0,n+' of '+p.lessons.length)+'<p class="hint">Suggested revision plan · confirm term content with GIIS.</p></div><div class="module-list">'+weeks.map((w,i)=>{const ids=[...(w.lessonIds||[]),...(w.practiceIds||[])],completed=ids.filter(done).length,current=week?.start===w.start;return packButton(w.focus,'Week '+(i+1)+' · '+dateLabel(w.start)+(current?(w.start>localDate()?' · Coming up':' · Current week'):'')+(ids.length?' · '+completed+'/'+ids.length+' complete':''),'pack-week',w.start)}).join('')+'</div>'+(extra.length?'<div class="card">'+packRow('Extra revision',extra.length+' additional materials not scheduled in a week','pack-extra')+'</div>':'');
   }
   if(view==='pack-week'){
@@ -399,7 +406,7 @@ const Study=(()=>{
    const c=practiceCriteria(item),prev=packRecord(item.id),graded=!!c;
    let h='<div class="card"><p class="hint">'+item.minutes+' minutes · Original practice'+(graded?' · '+item.maxMarks+' marks':'')+'</p><h2>'+esc(item.title)+'</h2>'+paragraphs([item.instructions,item.markGroups?.length?null:item.question,item.note].filter(Boolean));
    if(item.text)h+='<div class="pack-passage">'+esc(item.text)+'</div>';
-   if(item.texts)h+=item.texts.map(x=>'<h3>'+esc(x.type.replaceAll('-',' '))+'</h3><div class="pack-passage">'+esc(x.text)+'</div>').join('');
+   if(item.texts)h+=item.texts.map(x=>'<h3>'+esc(x.type.replace(/-/g,' '))+'</h3><div class="pack-passage">'+esc(x.text)+'</div>').join('');
    if(item.markGroups?.length)h+=item.markGroups.map(([key,label,max])=>'<div class="pack-source"><strong>'+esc(key+' ['+max+' marks] — '+label)+'</strong></div>').join('');
    if(item.answerGuide)h+=answer(item.answerGuide);
    if(item.options)h+=item.options.map((x,i)=>'<div class="pack-source"><h3>Option '+(i+1)+' · '+esc(x.textType)+'</h3><div class="pack-passage">'+esc(x.text)+'</div><p><strong>'+esc(x.question)+'</strong></p>'+answer(x.answerGuide)+'</div>').join('');
