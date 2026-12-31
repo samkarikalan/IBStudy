@@ -70,7 +70,7 @@ const Study=(()=>{
   return '<button class="module-card" data-study-subject="'+esc(key)+'"><span class="module-icon '+ico+'">'+icon(ico)+'</span><span class="module-text"><strong>'+esc(title)+'</strong><span>'+esc(desc)+'</span>'+(m&&m.total?'<span class="study-mini" aria-label="Syllabus studied '+m.coverage+' percent"><span class="bar study-cover"><span style="width:'+m.coverage+'%"></span></span><small>'+m.coverage+'% studied</small></span>'+(m.mastery!==null?'<span class="study-mini" aria-label="Practice mastery '+m.mastery+' percent"><span class="bar study-mastery"><span style="width:'+m.mastery+'%"></span></span><small>'+m.mastery+'% practice</small></span>':''):'')+'</span>'+(meta?'<span class="study-card-meta">'+esc(meta)+'</span>':'')+'<span class="chevron" aria-hidden="true">›</span></button>';
  }
  function root(){
-  return '<div class="module-list">'+subjectCard('IB','Complete syllabus, study materials and progress','ib-home')+subjectCard('GIIS','School term examinations, weekly plan and marks','giis-home')+'</div>';
+  return '<div class="module-list">'+subjectCard('IB','Complete syllabus, study materials and progress','ib-home')+subjectCard('GIIS','School term examinations, weekly plan and marks','giis-home')+subjectCard('Flashcards','Daily review and subject decks','flash-home')+'</div>';
  }
  function ibHome(){
   return '<p class="hint">'+esc(dateLabel(plannerWeek))+' – '+esc(dateLabel(addDate(plannerWeek,6)))+' · Japan time</p><div class="module-list">'+subjects().map(s=>{
@@ -283,8 +283,83 @@ const Study=(()=>{
   if(x.usage)h+='<p><strong>Usage:</strong> '+esc(x.usage)+'</p>';
   return h+dictionaryReference(x,printed);
  };
+ // Flashcards reuse existing material IDs and private topic records.
+ let flashSession=null,flashRevealed=false,flashReturn=null,flashSubject='',flashCategory='',flashDirection='forward',flashShuffle=false;
+ const flashCards=(sid='')=>subjects().filter(s=>!sid||s.id===sid).flatMap(s=>(materials?.subjects?.[s.id]?.studyPack?.flashcards||[]).map(card=>({key:s.id+':pack:'+card.id,subject:s.id,card})));
+ const flashRec=k=>data?.topics[k];
+ const flashState=k=>flashRec(k)?.flashReview;
+ const flashMastered=k=>{const r=flashState(k);return !!r&&r.successes>=3&&r.interval>=14};
+ const flashNew=k=>!flashState(k)&&!['understood','practiced','exam-ready'].includes(flashRec(k)?.status);
+ const flashDue=(k,now=Date.now())=>!flashNew(k)&&(!flashState(k)||Date.parse(flashState(k).dueAt)<=now);
+ const flashCounts=cards=>({new:cards.filter(x=>flashNew(x.key)).length,due:cards.filter(x=>flashDue(x.key)).length,mastered:cards.filter(x=>flashMastered(x.key)).length});
+ const flashName=id=>{const s=subjects().find(x=>x.id===id);return s?s.name+' '+s.level:''};
+ const flashBtn=(action,label,extra='',value='')=>'<button type="button" class="button '+extra+'" data-study-action="'+action+'" data-flash-value="'+esc(value)+'">'+esc(label)+'</button>';
+ const flashStats=cards=>{const c=flashCounts(cards);return '<div class="flash-stats">'+[['New',c.new],['Due',c.due],['Mastered',c.mastered]].map(([label,n])=>'<div><strong>'+n+'</strong><small>'+label+'</small></div>').join('')+'</div>'};
+ const flashValidSession=s=>{const keys=new Set(flashCards().map(x=>x.key));return s&&Array.isArray(s.queue)&&s.queue.length&&s.queue.every(k=>keys.has(k))};
+ function flashStart(cards,{daily=false,first='',direction=flashDirection,shuffle=flashShuffle}={}){
+  let a=[...new Map(cards.map(x=>[x.key,x])).values()];
+  if(daily){const due=a.filter(x=>flashDue(x.key)).sort((x,y)=>String(flashState(x.key)?.dueAt||'').localeCompare(String(flashState(y.key)?.dueAt||'')));const fresh=a.filter(x=>flashNew(x.key));a=[...due,...fresh.slice(0,20)].slice(0,30)}
+  if(shuffle&&!first)for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  if(first){const i=a.findIndex(x=>x.key===first);if(i>=0)a=[...a.slice(i),...a.slice(0,i)]}
+  if(!a.length)return;
+  flashReturn={view,id:packId};flashSession={queue:a.map(x=>x.key),total:a.length,finished:0,again:0,hard:0,easy:0,direction};flashRevealed=false;view='flash-session';repaint();
+ }
+ function flashResume(){
+  if(!flashValidSession(data?.flashSession))return;
+  flashReturn={view,id:packId};flashSession=copy(data.flashSession);flashRevealed=false;view='flash-session';repaint();
+ }
+ function flashLeave(){view=flashReturn?.view||'flash-home';packId=flashReturn?.id||'';flashSession=null;flashRevealed=false;flashReturn=null;repaint()}
+ function flashSchedule(old,rating,now){
+  const interval=rating==='again'?0:rating==='hard'?Math.max(1,Math.round((old?.interval||1)/2)):Math.min(90,Math.max(4,(old?.interval||0)*2));
+  const successes=rating==='again'?0:rating==='hard'?Math.max(0,(old?.successes||0)-1):(old?.successes||0)+1;
+  return {rating,interval,successes,reviews:(old?.reviews||0)+1,reviewedAt:new Date(now).toISOString(),dueAt:new Date(now+(rating==='again'?0:interval*86400000)).toISOString()};
+ }
+ function flashRate(rating){
+  if(view!=='flash-session'||!flashRevealed||!['again','hard','easy'].includes(rating)||!flashSession?.queue.length)return;
+  const next=copy(data),s=copy(flashSession),key=s.queue.shift(),old=next.topics[key]||{status:'not-started',attempts:[],note:''},review=flashSchedule(old.flashReview,rating,Date.now());
+  s[rating]++;if(rating==='again')s.queue.push(key);else s.finished++;
+  next.topics[key]={...old,status:rating==='again'?(old.status==='not-started'?'studying':old.status):(['not-started','studying'].includes(old.status)?'understood':old.status),updatedAt:review.reviewedAt,flashReview:review};
+  next.flashSession=s.queue.length?s:null;
+  commit(next,()=>{flashSession=s;flashRevealed=false},true);
+ }
+ function flashDeckControls(cards,subject=''){
+  const c=flashCounts(cards);
+  return '<div class="card flash-deck">'+flashStats(cards)+(c.due+c.new?flashBtn('flash-daily','Start daily review','full',subject):'<p class="flash-empty">You are up to date.</p>')+(cards.length?flashBtn('flash-all','Practise all cards','secondary full',subject):'')+'</div>';
+ }
+ function flashHome(){
+  const cards=flashCards();
+  return (flashValidSession(data?.flashSession)?'<div class="card flash-resume"><strong>Continue your session</strong><p class="hint">'+data.flashSession.queue.length+' cards left</p>'+flashBtn('flash-resume','Resume review','full')+'</div>':'')+flashDeckControls(cards)+'<div class="module-list">'+subjects().map(s=>{const a=flashCards(s.id),c=flashCounts(a);return '<button class="module-card flash-subject" data-study-action="flash-subject" data-flash-value="'+esc(s.id)+'"><span class="module-icon guide">'+icon('guide')+'</span><span class="module-text"><strong>'+esc(flashName(s.id))+'</strong><span>'+ (a.length?a.length+' cards · '+c.due+' due':'No cards yet')+'</span></span><span class="chevron">›</span></button>'}).join('')+'</div>';
+ }
+ function flashFiltered(sid){
+  const week=flashCategory.startsWith('week:')?materials?.subjects?.[sid]?.studyPack?.studyPlan?.weeks?.find(w=>'week:'+w.start===flashCategory):null;
+  return flashCards(sid).filter(x=>!flashCategory||(week?(week.flashcardIds||[]).includes(x.card.id):x.card.category===flashCategory));
+ }
+ function flashSubjectPage(){
+  const all=flashCards(flashSubject),categories=[...new Set(all.map(x=>x.card.category).filter(Boolean))],weeks=(materials?.subjects?.[flashSubject]?.studyPack?.studyPlan?.weeks||[]).filter(w=>w.flashcardIds?.length),cards=flashFiltered(flashSubject);
+  if(!all.length)return '<div class="card"><p>No flashcards are available for this subject yet.</p></div>';
+  return '<div class="card flash-options"><div class="field"><label for="flashCategory">Topic / category</label><select id="flashCategory"><option value="">All cards</option>'+categories.map(c=>'<option value="'+esc(c)+'" '+(c===flashCategory?'selected':'')+'>'+esc(c)+'</option>').join('')+weeks.map(w=>'<option value="week:'+esc(w.start)+'" '+(flashCategory==='week:'+w.start?'selected':'')+'>'+esc(w.focus||w.start)+'</option>').join('')+'</select></div><div class="field"><label for="flashDirection">Study direction</label><select id="flashDirection"><option value="forward" '+(flashDirection==='forward'?'selected':'')+'>Term → Meaning</option><option value="reverse" '+(flashDirection==='reverse'?'selected':'')+'>Meaning → Term</option></select></div><label class="flash-check"><input type="checkbox" id="flashShuffle" '+(flashShuffle?'checked':'')+'> Shuffle cards</label></div>'+flashDeckControls(cards,flashSubject)+'<details class="card study-details"><summary>Browse cards ('+cards.length+')</summary>'+cards.map(x=>'<button class="study-topic-row" data-study-action="flash-individual" data-flash-value="'+esc(x.key)+'"><span><strong>'+esc(flashTitle(x.card))+'</strong><small>'+ (flashNew(x.key)?'New':flashDue(x.key)?'Due':flashMastered(x.key)?'Mastered':'Learning')+'</small></span><span class="chevron">›</span></button>').join('')+'</details>';
+ }
+ function flashSessionPage(){
+  const s=flashSession;if(!s)return '<div class="card">No active session.</div>';
+  if(!s.queue.length)return '<div class="card flash-summary"><span class="flash-done-icon" aria-hidden="true">✓</span><h2>Session complete</h2><p>'+s.finished+' cards reviewed</p><div class="flash-stats">'+[['Again',s.again],['Hard',s.hard],['Easy',s.easy]].map(([l,n])=>'<div><strong>'+n+'</strong><small>'+l+'</small></div>').join('')+'</div>'+flashBtn('flash-exit','Done','full')+'</div>';
+  const x=flashCards().find(x=>x.key===s.queue[0]);if(!x)return '<div class="card">This card is no longer available.</div>'+flashBtn('flash-exit','Back','secondary full');
+  const card=x.card,reverse=s.direction==='reverse',front=reverse?(card.meaning||card.back):flashTitle(card),back=reverse?'<h2>'+esc(flashTitle(card))+'</h2>':vocabularyDetails(card),n=s.finished;
+  const interval=r=>flashSchedule(flashState(x.key),r,Date.now()).interval;
+  return '<section class="flash-session"><div class="flash-progress"><span>'+esc(flashName(x.subject))+'</span><strong>'+n+' / '+s.total+'</strong></div><div class="bar" role="progressbar" aria-valuenow="'+n+'" aria-valuemax="'+s.total+'" aria-valuemin="0"><span style="width:'+pct(n/s.total*100)+'%"></span></div><div class="flash-card '+(flashRevealed?'is-answer':'')+'">'+(flashRevealed?'<div class="flash-answer"><small>'+esc(reverse?'TERM':flashTitle(card))+'</small>'+back+'</div>'+flashBtn('flash-flip','Show question','secondary full'):'<button type="button" class="flash-face" data-study-action="flash-flip"><small>'+esc(card.category||'Recall')+'</small><strong>'+esc(front)+'</strong><span>↻ Tap to reveal answer</span></button>')+'</div>'+(flashRevealed?'<div class="flash-ratings" aria-label="Rate your recall">'+[['again','Again','This session'],['hard','Hard',interval('hard')+' day'+(interval('hard')===1?'':'s')],['easy','Easy',interval('easy')+' days']].map(([r,label,when])=>'<button type="button" class="flash-rating '+r+'" data-study-action="flash-rate" data-flash-value="'+r+'"><strong>'+label+'</strong><small>'+when+'</small></button>').join('')+'</div>':'')+'<p class="flash-remaining">'+s.queue.length+' remaining'+(s.again?' · '+s.again+' retry rating'+(s.again===1?'':'s'):'')+'</p></section>';
+ }
+ function flashClick(action,b){
+  const val=b.dataset.flashValue||'';
+  if(action==='flash-home'){flashReturn=null;flashSession=null;flashCategory='';view='flash-home';repaint()}
+  else if(action==='flash-subject'){flashSubject=val;flashCategory='';view='flash-subject';repaint()}
+  else if(action==='flash-daily'||action==='flash-all'){flashStart(val?flashFiltered(val):flashCards(),{daily:action==='flash-daily',direction:val?flashDirection:'forward',shuffle:val?flashShuffle:false})}
+  else if(action==='flash-individual')flashStart(flashFiltered(flashSubject),{first:val});
+  else if(action==='flash-resume')flashResume();
+  else if(action==='flash-flip'&&view==='flash-session'){flashRevealed=!flashRevealed;repaint()}
+  else if(action==='flash-rate')flashRate(val);
+  else if(action==='flash-exit')flashLeave();
+ }
+
  const packExtra=p=>[['lessons','lessonIds'],['practice','practiceIds'],['flashcards','flashcardIds']].flatMap(([kind,field])=>{const assigned=new Set(p.studyPlan.weeks.flatMap(w=>w[field]||[]));return (p[kind]||[]).filter(x=>!assigned.has(x.id)).map(item=>({kind,item}))});
- const flashDeck=p=>{const parent=packTrail.slice(-1)[0];return parent?.view==='pack-week-flash'?weekCards(p,p.studyPlan.weeks.find(w=>w.start===parent.id)):parent?.view==='pack-extra'?packExtra(p).filter(x=>x.kind==='flashcards').map(x=>x.item):p.flashcards};
  const component=(id)=>pack()?.assessment.components.find(c=>c.id===id);
  const practiceCriteria=(item,p=pack())=>{
   if(!item)return null;
@@ -739,7 +814,7 @@ const Study=(()=>{
   if(view==='pack-week-flash'){
    const w=p.studyPlan.weeks.find(x=>x.start===packId),cards=weekCards(p,w);
    if(!cards.length)return '<div class="card">No vocabulary cards for this week yet.</div>';
-   return '<div class="card"><p class="hint">'+esc(dateLabel(w.start))+'</p><h2>Vocabulary flashcards</h2><p class="hint">Recall the meaning and an example before revealing the answer.</p>'+cards.map(x=>packRow(flashTitle(x),(x.category?x.category+' · ':'')+(done(x.id)?'Reviewed':'Tap to review'),'pack-flash-one',x.id)).join('')+'</div>';
+   return '<div class="card"><p class="hint">'+esc(dateLabel(w.start))+'</p><h2>Vocabulary flashcards</h2>'+flashBtn('pack-flash-start','Start flashcards','full')+cards.map(x=>packRow(flashTitle(x),(x.category?x.category+' · ':'')+(done(x.id)?'Reviewed':'Tap to review'),'pack-flash-one',x.id)).join('')+'</div>';
   }
   if(view==='pack-week-tips'){
    const w=p.studyPlan.weeks.find(x=>x.start===packId);
@@ -748,15 +823,11 @@ const Study=(()=>{
   }
   if(view==='pack-lessons')return packList(p,'lessons');
   if(view==='pack-practice')return packList(p,'practice');
-  if(view==='pack-flash')return packList(p,'flashcards');
+  if(view==='pack-flash')return flashBtn('pack-flash-start','Start flashcards','full')+packList(p,'flashcards');
   if(view==='pack-progress')return packResults(p);
   if(view==='pack-resources')return '<div class="card"><h3>Official IB assessment</h3><p class="hint">First assessment '+esc(p.assessment.firstAssessment||'')+' · final IB assessment, not school term weighting.</p>'+p.assessment.components.map(c=>'<div class="pack-source"><strong>'+esc(c.title)+' · '+c.weight+'%</strong><p class="hint">'+(c.id==='ia'&&c.minutes===600?'Suggested 10 hours':c.minutes+' minutes')+' · '+c.maxMarks+' marks</p></div>').join('')+(p.assessment.note?'<p class="hint">'+esc(p.assessment.note)+'</p>':'')+'</div><div class="card"><h3>Learning resources</h3>'+sourceList(p.resources)+'</div>';
   if(!item)return '<div class="card">This item is not available.</div>';
   if(view==='pack-lesson')return visualLessonPage(p,item);
-  if(view==='pack-flash-one'){
-   const deck=flashDeck(p),i=deck.findIndex(x=>x.id===item.id),prev=deck[i-1],next=deck[i+1];
-   return '<div class="card"><p class="hint">Card '+(i+1)+' of '+deck.length+(item.category?' · '+esc(item.category):'')+'</p><h2>'+esc(flashTitle(item))+'</h2>'+(item.meaning&&item.example?'<details class="study-answer"><summary>Show meaning, example and word forms</summary>'+vocabularyDetails(item)+'</details>':answer(item.back))+'</div>'+packCompletion(item)+'<div class="row pack-nav">'+(prev?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(prev.id)+'">Previous</button>':'')+(next?'<button class="button secondary" data-study-action="pack-flash-step" data-pack-id="'+esc(next.id)+'">Next</button>':'')+'</div>';
-  }
   if(view==='pack-practice-one'){
    const c=practiceCriteria(item),prev=packRecord(item.id),graded=!!c;
    let h='<div class="card"><p class="hint">'+item.minutes+' minutes · Original practice'+(graded?' · '+item.maxMarks+' marks':'')+'</p><h2>'+esc(item.title)+'</h2>'+paragraphs([item.instructions,item.markGroups?.length?null:item.question,item.note].filter(Boolean));
@@ -865,7 +936,7 @@ const Study=(()=>{
   if(loading)return '<div class="card" role="status">Loading syllabus and private study progress…</div>';
   if(error&&!data)return '<div class="card"><h3>Study data unavailable</h3><p class="notice">'+esc(error)+'</p><button class="button full" data-study-action="refresh">Retry</button></div>';
   if(!catalog||!data)return '<div class="card"><p>Study data has not been loaded.</p><button class="button full" data-study-action="refresh">Load study data</button></div>';
-  const html=view==='ib-home'?ibHome():view==='giis-home'?giisHome():view==='term-home'?termHome():view==='subject-all'?subjectAll():view==='subject-semester'?subjectSemester():view==='subject-books'||view==='linked-books'?subjectBooks():view==='subject-progress'?subjectProgress():view==='planner'?plannerOverview():view==='planner-subject-home'?plannerSubjectHome():view==='planner-by-subject'?plannerSubjectPlan():view==='planner-subject-schedule'?plannerOverview(plannerSubjectId):view==='planner-subject-pdfs'?plannerSubjectPDFs():view==='planner-subject-videos'?plannerSubjectVideos():view==='planner-finish'?plannerFinish():view==='planner-revision'?plannerRevision():view.startsWith('pack-')?packScreen():view==='subject'?subject():view==='assign'?assign():view==='topic'?topic():view==='new-term'?termForm():view==='link-term'?termForm(true):root();
+  const html=view==='flash-home'?flashHome():view==='flash-subject'?flashSubjectPage():view==='flash-session'?flashSessionPage():view==='ib-home'?ibHome():view==='giis-home'?giisHome():view==='term-home'?termHome():view==='subject-all'?subjectAll():view==='subject-semester'?subjectSemester():view==='subject-books'||view==='linked-books'?subjectBooks():view==='subject-progress'?subjectProgress():view==='planner'?plannerOverview():view==='planner-subject-home'?plannerSubjectHome():view==='planner-by-subject'?plannerSubjectPlan():view==='planner-subject-schedule'?plannerOverview(plannerSubjectId):view==='planner-subject-pdfs'?plannerSubjectPDFs():view==='planner-subject-videos'?plannerSubjectVideos():view==='planner-finish'?plannerFinish():view==='planner-revision'?plannerRevision():view.startsWith('pack-')?packScreen():view==='subject'?subject():view==='assign'?assign():view==='topic'?topic():view==='new-term'?termForm():view==='link-term'?termForm(true):root();
   return '<div class="study-layout" id="studyLayout"><div id="studyMessage" role="status">'+(error?'<p class="notice">'+esc(error)+'</p>':'')+'</div>'+html+plannerStudyAction()+'</div>';
  }
  function repaint(){if(page==='study'){render();window.scrollTo(0,0)}}
@@ -888,10 +959,13 @@ const Study=(()=>{
   }catch(e){if(g===epoch){data=null;error=e.message||'Could not load study data.'}}
   finally{if(g===epoch){loading=false;repaint()}}
  }
- function reset(){if(document.body)document.body.classList.remove('ibstudy-print-booklet');bioReset();topicParent='subject-all';formReturn='home';semesterChoice=null;plannerWeek='';plannerRun=null;plannerSubjectId='';epoch++;catalog=null;materials=null;materialsError='';books=null;booksError='';readings=null;readingsError='';termSettingsOpen=false;packId='';packTrail=[];data=null;loading=false;busy=false;error='';view='home';mode='giis';termId='';subjectId='';topicId='';pendingRecordId=null}
+ function reset(){flashSession=null;flashReturn=null;flashRevealed=false;flashSubject='';flashCategory='';flashDirection='forward';flashShuffle=false;if(document.body)document.body.classList.remove('ibstudy-print-booklet');bioReset();topicParent='subject-all';formReturn='home';semesterChoice=null;plannerWeek='';plannerRun=null;plannerSubjectId='';epoch++;catalog=null;materials=null;materialsError='';books=null;booksError='';readings=null;readingsError='';termSettingsOpen=false;packId='';packTrail=[];data=null;loading=false;busy=false;error='';view='home';mode='giis';termId='';subjectId='';topicId='';pendingRecordId=null}
  function back(){
   if(busy)return true;
   if(view==='home')return false;
+  if(view==='flash-session'){flashLeave();return true}
+  if(view==='flash-subject'){view='flash-home';repaint();return true}
+  if(view==='flash-home'){view='home';repaint();return true}
   if(view==='pack-quiz')return bioExit();
   if(view==='linked-books'){view=booksReturn;repaint();return true}
   if(view==='planner-finish'&&plannerRun){view=plannerRun.returnView;error='';repaint();return true}
@@ -904,11 +978,11 @@ const Study=(()=>{
  }
  function openTerm(id){if(busy)return;plannerRun=null;mode='giis';pendingRecordId=id;termId='record:'+id;view='term-home';go('study')}
  function status(message){const el=document.getElementById('studyMessage');if(el)el.innerHTML='<p class="notice">'+esc(message)+'</p>'}
- async function commit(next,after){
+ async function commit(next,after,quiet=false){
   if(busy||!data)return;
   busy=true;status('Saving study progress to private GitHub…');
   const controls=[...document.querySelectorAll('#studyLayout button,#studyLayout input,#studyLayout select,#studyLayout textarea')];const disabled=controls.map(x=>x.disabled);controls.forEach(x=>x.disabled=true);
-  try{const result=await TrackerDB.studySave(next);data=result;error='';after?.();repaint();const el=document.getElementById('studyMessage');if(el)el.innerHTML='<p class="hint">Saved to private GitHub.</p>'}
+  try{const result=await TrackerDB.studySave(next);data=result;error='';after?.();repaint();const el=document.getElementById('studyMessage');if(el&&!quiet)el.innerHTML='<p class="hint">Saved to private GitHub.</p>'}
   catch(e){status('Not saved. '+(e.message||'GitHub write failed.')+' Your previous saved data is unchanged. Retry, or reload study data if another device saved changes.');controls.forEach((x,i)=>x.disabled=disabled[i])}
   finally{busy=false}
  }
@@ -919,15 +993,16 @@ const Study=(()=>{
   const {studyMode,studySubject,studyTopic,studyAction}=b.dataset;
   if(studyMode===undefined&&studySubject===undefined&&studyTopic===undefined&&studyAction===undefined)return false;
   if(busy)return true;
+  if(studyAction?.startsWith('flash-')){flashClick(studyAction,b);return true}
   if(studyAction?.startsWith('bio-quiz-')){bioClick(studyAction,b);return true}
   if(studyAction?.startsWith('planner-')){plannerClick(studyAction,b.dataset.plannerId||'');return true}
   if(studyAction?.startsWith('pack-')){
    const p=pack(),id=b.dataset.packId||'';if(!p)return true;
+   if(studyAction==='pack-flash-one'||studyAction==='pack-flash-start'){const cards=studyAction==='pack-flash-start'?(view==='pack-week-flash'?weekCards(p,p.studyPlan.weeks.find(w=>w.start===packId)):p.flashcards):view==='pack-week-flash'?weekCards(p,p.studyPlan.weeks.find(w=>w.start===packId)):view==='pack-extra'?packExtra(p).filter(x=>x.kind==='flashcards').map(x=>x.item):p.flashcards;flashStart(cards.map(card=>({key:packKey(card.id),subject:subjectId,card})),{first:id?packKey(id):'',direction:'forward',shuffle:false});return true}
    if(studyAction==='pack-complete'){const x=packItem(id);if(!x||done(id))return true;const next=copy(data),record=copy(packRecord(id));record.status='understood';record.updatedAt=new Date().toISOString();next.topics[packKey(id)]=record;commit(next);return true}
    if(studyAction==='pack-print-now'){try{document.body.classList.add('ibstudy-print-booklet');window.addEventListener('afterprint',()=>document.body.classList.remove('ibstudy-print-booklet'),{once:true});window.print()}catch(e){status('Printing is unavailable here. Save the HTML booklet and open it in Safari or another browser.')}return true}
    if(studyAction==='pack-export-chapter'){exportChapterBooklet(p,packItem(id));return true}
    if(studyAction==='pack-export-html'){exportWeeklyBooklet(p,p.studyPlan.weeks.find(w=>w.start===id));return true}
-   if(studyAction==='pack-flash-step'){if(flashDeck(p).some(x=>x.id===id)){packId=id;repaint()}return true}
    packGo(studyAction,id);return true;
   }
   if(studyMode){plannerRun=null;mode=studyMode;view=mode==='ib'?'ib-home':'giis-home';packTrail=[];repaint()}
@@ -947,6 +1022,9 @@ const Study=(()=>{
  }
  function change(x){
   if(page!=='study')return false;
+  if(x.id==='flashCategory'){flashCategory=x.value;repaint();return true}
+  if(x.id==='flashDirection'){flashDirection=x.value;return true}
+  if(x.id==='flashShuffle'){flashShuffle=x.checked;return true}
   if(x.id==='plannerTerm'){termId=x.value;repaint();return true}
   if(x.id==='plannerWeekDate'){plannerWeek=clampWeek(x.value);repaint();return true}
   if(x.id==='semesterTerm'){semesterChoice=x.value;repaint();return true}
@@ -1005,6 +1083,6 @@ const Study=(()=>{
   }
   return true;
  }
- return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,openHome:()=>{bioReset();view='home';packTrail=[];plannerRun=null;},openGIIS:()=>{bioReset();mode='giis';view='giis-home';packTrail=[];plannerRun=null;},openTermHome:()=>{bioReset();mode='giis';view='term-home';packTrail=[];plannerRun=null;},title:()=>view==='ib-home'?'IB':view==='giis-home'?'GIIS':view==='term-home'?'Term examination':view==='subject-books'||view==='linked-books'?'Textbooks & resources':view==='subject-progress'?'My progress':view==='subject-all'?'Complete syllabus':view==='subject-semester'?'Term syllabus':view==='planner'?'Weekly study plan':view==='planner-subject-home'?'Subject study plan':view==='planner-by-subject'?'Subject study plan':view==='planner-subject-schedule'?'Study timetable':view==='planner-subject-pdfs'?'Chapter PDFs':view==='planner-subject-videos'?'Study videos':view==='planner-finish'?'Finish study':view==='planner-revision'?'Optional revision':view.startsWith('pack-')?({'pack-home':'Subject study plan','pack-weeks':'Subject study plan','pack-extra':'Extra revision','pack-week':'Study week','pack-week-print':'Weekly study booklet','pack-chapter-print':'Chapter booklet','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources','pack-quiz':subjectId==='chem'?'Chemistry assessment':'Biology assessment'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?((subjectId==='jpn'?subjectDef('jpn')?.title:subjectId==='eng'?'English A SL':subjects().find(s=>s.id===subjectId)?.name)||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
+ return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,openHome:()=>{bioReset();view='home';packTrail=[];plannerRun=null;},openGIIS:()=>{bioReset();mode='giis';view='giis-home';packTrail=[];plannerRun=null;},openTermHome:()=>{bioReset();mode='giis';view='term-home';packTrail=[];plannerRun=null;},title:()=>view==='flash-home'||view==='flash-session'?'Flashcards':view==='flash-subject'?flashName(flashSubject):view==='ib-home'?'IB':view==='giis-home'?'GIIS':view==='term-home'?'Term examination':view==='subject-books'||view==='linked-books'?'Textbooks & resources':view==='subject-progress'?'My progress':view==='subject-all'?'Complete syllabus':view==='subject-semester'?'Term syllabus':view==='planner'?'Weekly study plan':view==='planner-subject-home'?'Subject study plan':view==='planner-by-subject'?'Subject study plan':view==='planner-subject-schedule'?'Study timetable':view==='planner-subject-pdfs'?'Chapter PDFs':view==='planner-subject-videos'?'Study videos':view==='planner-finish'?'Finish study':view==='planner-revision'?'Optional revision':view.startsWith('pack-')?({'pack-home':'Subject study plan','pack-weeks':'Subject study plan','pack-extra':'Extra revision','pack-week':'Study week','pack-week-print':'Weekly study booklet','pack-chapter-print':'Chapter booklet','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources','pack-quiz':subjectId==='chem'?'Chemistry assessment':'Biology assessment'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?((subjectId==='jpn'?subjectDef('jpn')?.title:subjectId==='eng'?'English A SL':subjects().find(s=>s.id===subjectId)?.name)||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
 })();
 

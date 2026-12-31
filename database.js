@@ -103,7 +103,18 @@ const TrackerDB=(()=>{
         if(!obj(l)||!date(l.date)||!Number.isFinite(Date.parse(l.date+'T00:00:00Z'))||!(k===l.date+':flex'||(ids.includes(l.subject)&&k===l.date+':'+l.subject))||!(l.subject===''||ids.includes(l.subject))||!Number.isInteger(l.minutes)||l.minutes<0||l.minutes>720||typeof l.note!=='string'||l.note.length>1000||typeof l.updatedAt!=='string'||!Number.isFinite(Date.parse(l.updatedAt)))throw Error('Invalid study time record. Nothing overwritten.');
       }
     }
+    // Optional flashcard metadata is backward compatible with existing study files.
+    const timestamp=x=>typeof x==='string'&&Number.isFinite(Date.parse(x));
+    const count=x=>Number.isSafeInteger(x)&&x>=0;
+    if(d.flashSession!=null){
+      const f=d.flashSession;
+      if(!obj(f)||!Array.isArray(f.queue)||!f.queue.length||f.queue.some(k=>!key(k)||!k.includes(':pack:'))||new Set(f.queue).size!==f.queue.length||!['forward','reverse'].includes(f.direction)||!['total','finished','again','hard','easy'].every(k=>count(f[k]))||f.queue.length+f.finished!==f.total||f.hard+f.easy!==f.finished)throw Error('Invalid flashcard session. Nothing overwritten.');
+    }
     for(const [k,t] of Object.entries(d.topics)){
+      if(t?.flashReview!==undefined){
+        const f=t.flashReview;
+        if(!obj(f)||!['again','hard','easy'].includes(f.rating)||!count(f.interval)||f.interval>90||!count(f.successes)||!count(f.reviews)||f.successes>f.reviews||!timestamp(f.reviewedAt)||!timestamp(f.dueAt)||Date.parse(f.dueAt)<Date.parse(f.reviewedAt))throw Error('Invalid flashcard review data. Nothing overwritten.');
+      }
       if(!key(k)||!obj(t)||!['not-started','studying','understood','practiced','exam-ready'].includes(t.status)||!Array.isArray(t.attempts)||typeof t.note!=='string'||
       t.attempts.some(a=>!obj(a)||typeof a.id!=='string'||!date(a.date)||typeof a.recordedAt!=='string'||!Number.isFinite(Date.parse(a.recordedAt))||!Number.isFinite(a.score)||!Number.isFinite(a.max)||a.score<0||a.max<=0||a.score>a.max||!(a.termId===null||typeof a.termId==='string'))||new Set(t.attempts.map(a=>a.id)).size!==t.attempts.length)throw Error('Invalid topic progress. Nothing overwritten.');
     }
