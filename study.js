@@ -425,13 +425,28 @@ const Study=(()=>{
   const study=h+extra+'</div>';
   return part==='study'?study:study+recall+exam;
  }
+ function bioTraining(item,printed=false){
+  const qs=typeof BiologyExamTraining!=='undefined'?BiologyExamTraining[item.id]||[]:[];
+  const model=(points,tip)=>'<div class="bio-marking"><strong>Model answer · marking points</strong><ol class="bio-steps">'+points.map(x=>'<li>'+esc(x)+' <span class="bio-mark">[1]</span></li>').join('')+'</ol></div><div class="bio-warning"><strong>Avoid losing marks</strong><p>'+esc(tip)+'</p></div>';
+  const intro='<h3>Exam-style question bank</h3><p class="hint">Original questions, not official IB papers. Attempt before checking the answer. Each marking point is worth one practice mark.</p>';
+  if(printed)return {questions:intro+qs.map(([kind,q,points],i)=>'<div class="bk-exercise"><p class="bk-meta">'+esc(kind)+' · '+points.length+' marks</p><p><strong>'+esc((i+1)+'. '+q)+'</strong></p><div class="bk-lines"></div></div>').join(''),answers:'<h3>'+esc(item.title)+' — Exam-style answers</h3>'+qs.map(([kind,q,points,tip],i)=>'<div class="bk-answer"><strong>'+esc((i+1)+'. '+q)+'</strong>'+model(points,tip)+'</div>').join('')};
+  return '<section class="bio-section bio-training">'+intro+qs.map(([kind,q,points,tip],i)=>'<div class="bio-question"><p class="bio-question-meta"><span>'+esc(kind)+'</span><span class="bio-mark">'+points.length+' '+(points.length===1?'mark':'marks')+'</span></p><p><strong>'+esc(q)+'</strong></p><details class="study-answer"><summary>Reveal answer and marking points</summary>'+model(points,tip)+'</details></div>').join('')+'</section>';
+ }
+ function bioLearningLinks(item,kind,printed=false){
+  const links=kind==='video'?(typeof BiologyLessonVideos!=='undefined'?(BiologyLessonVideos[item.id]||[]).map(id=>BiologyVideoLibrary[id]).filter(Boolean):[]):(typeof BiologyOfficialPapers!=='undefined'?BiologyOfficialPapers:[]);
+  if(!links.length)return '';
+  const title=kind==='video'?'Video lessons':'Official IB exam papers';
+  const description=kind==='video'?'Optional revision · external videos aligned to the 2025 syllabus. Mixed revision links cover supporting topics.':'Full-paper resources, not chapter-specific or GIIS exam papers. Official markschemes where available; do not confuse with original practice answers.';
+  const body='<p class="hint">'+esc(description)+'</p>'+links.map(([name,url])=>'<div class="pack-source"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>'+(printed?'<p>'+esc(url)+'</p>':'')+'</div>').join('');
+  return printed?'<h3>'+title+'</h3>'+body:'<details class="lesson-reference bio-full-notes bio-external"><summary>'+title+'</summary>'+body+'</details>';
+ }
  function biologyLessonPage(p,item,hero,rawRef,w){
   const objectives='<section class="card lesson-objectives"><h3>Learning objectives</h3><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>';
   const detailed='<details class="lesson-reference bio-full-notes"><summary>Full detailed study notes</summary>'+studyNotesHTML(p,item,false,true)+'</details>';
-  const study=biologyRevisionHTML(item,false,'study',detailed);
+  const study=biologyRevisionHTML(item,false,'study',detailed+bioLearningLinks(item,'video'));
   const resources=sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)));
   const reading='<section class="card lesson-reading">'+lessonReading(item,rawRef)+'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button>'+(resources?'<details class="lesson-reference bio-full-notes"><summary>Related learning resources</summary>'+resources+'</details>':'')+'</section>';
-  const practice='<section class="card bio-revision"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+biologyRevisionHTML(item,false,'recall')+'</section>';
+  const practice='<section class="card bio-revision"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+biologyRevisionHTML(item,false,'recall')+bioTraining(item)+bioLearningLinks(item,'papers')+'</section>';
   const conclusion=(item.notes||[]).find(x=>/^Conclusion:\s*/i.test(x));
   const exam='<section class="card bio-revision bio-exam"><h3>Exam tips &amp; key takeaways</h3>'+biologyRevisionHTML(item,false,'exam')+(w?.examTips?.length?'<ul>'+w.examTips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(conclusion?'<div class="bio-example"><strong>Key takeaway</strong><p>'+esc(conclusion.replace(/^Conclusion:\s*/i,''))+'</p></div>':'')+'</section>';
   return '<article class="visual-lesson">'+hero+objectives+study+reading+practice+exam+(plannerAtTask()?'':'<div class="lesson-completion">'+packCompletion(item)+'</div>')+'</article>';
@@ -505,7 +520,7 @@ const Study=(()=>{
      answers+='<h3>'+esc(lesson.title)+'</h3>';
      lesson.exercises.forEach((x,i)=>{h+='<div class="bk-exercise"><p><strong>'+esc((i+1)+'. '+x.q)+'</strong></p><div class="bk-lines"></div></div>';answers+='<div class="bk-answer"><p><strong>'+esc((i+1)+'. '+x.q)+'</strong></p>'+bkText(x.answer)+'</div>'});
     }
-    if(bio){h+='<div class="bio-print">'+biologyRevisionHTML(lesson,true,'recall')+biologyRevisionHTML(lesson,true,'exam')+'</div>'}
+    if(bio){const extra=bioTraining(lesson,true);h+='<div class="bio-print">'+biologyRevisionHTML(lesson,true,'recall')+extra.questions+biologyRevisionHTML(lesson,true,'exam')+bioLearningLinks(lesson,'video',true)+bioLearningLinks(lesson,'papers',true)+'</div>';answers+=extra.answers}
    }
   }
   if(cards.length){

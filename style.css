@@ -460,3 +460,16 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
 
 /* Biology lesson order: one card per activity, compact optional details. */
 .lesson-objectives ul{margin:.55em 0 0;padding-left:1.25em}.lesson-objectives li{margin:.4em 0;line-height:1.5}.bio-full-notes{border-top:1px solid var(--line);padding-top:.8em;margin-top:1em}.bio-full-notes summary{line-height:1.4}.bio-exam .bio-section{border-top:0;padding-top:.55em}.bio-exam .bio-example{margin-bottom:0}.bio-revision .pack-source+.bio-section{margin-top:1em}
+
+
+/* Biology exam preparation: mobile-first, purposeful color cues. */
+.bio-revision .bio-term{background:var(--bio-blue-bg);padding:.04em .14em;border-radius:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.bio-revision .bio-question{border-top:1px solid var(--line);padding:.9em 0;min-width:0;overflow-wrap:anywhere}
+.bio-revision .bio-question-meta{display:flex;justify-content:space-between;align-items:baseline;gap:.45em;flex-wrap:wrap;color:var(--bio-blue);font-weight:700;font-size:.85em;margin:0 0 .45em}
+.bio-revision .bio-mark{display:inline-block;font-weight:700;font-size:.9em;background:var(--bio-blue-bg);color:var(--bio-blue);padding:.16em .45em;border-radius:.3em;white-space:nowrap}
+.bio-revision .bio-marking{padding:.75em;background:var(--bio-green-bg);border-left:3px solid var(--bio-green);border-radius:0 .55em .55em 0;color:var(--ink)}
+.bio-revision .bio-marking>strong{color:var(--bio-green)}
+.bio-revision .bio-marking .bio-mark{background:transparent;color:var(--bio-green)}
+.bio-revision .bio-external summary{color:var(--bio-blue)}
+.bio-revision .bio-marking li{padding-left:.12em}
+@media print{.bio-marking{border-left:2px solid #666;padding:.4em .6em}.bio-mark{font-weight:bold}.bio-warning{border-left:2px solid #777;padding:.4em .6em}}
