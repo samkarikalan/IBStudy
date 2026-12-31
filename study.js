@@ -285,7 +285,7 @@ const Study=(()=>{
  // Shared lesson/print formatter. Original notes are escaped, never rewritten.
  const biologyNoteHeadings={"bio-l01":["","Evolution and allele frequency","Evidence of common ancestry","Biological species concept","Allopatric speciation","","","","Homology and analogy","","","","",""],"bio-l02":["","Heritable variation","Selection versus evolution","Three types of selection","Allele frequency calculation","","","","","","","","Artificial selection",""],"bio-l03":["","Genotype and phenotype","Complete dominance","Meiosis and gametes","Monohybrid cross","","Meiosis and fertilization","Genotype, environment and phenotype","","","","Phenylketonuria","",""],"bio-l04":["","Independent assortment","Linked genes","X-linked inheritance","Codominance","","","","","","","Polygenic inheritance","","",""],"bio-l05":["","Mutation","Substitution","Insertion and deletion","Regulatory mutations","","Gene mutation","Coding substitutions","Frameshift mutations","","Effects on gene expression","Germline versus somatic mutations","Conserved sequences","",""],"bio-l06":["","Gene editing","CRISPR-Cas mechanism","Evidence of a phenotype","Experimental evaluation","","Gene knockout","","Gene editing versus expression","Experimental design","","","",""],"bio-l07":["","Gene expression","Transcription factors","Chromatin and epigenetics","Levels of regulation","","Genome and cell specialization","Transcriptional regulation","Post-transcriptional regulation","","Cell differentiation","Environmental effects","","",""],"bio-l08":["","Reading graphs and tables","Mean and percent change","Experimental variables","Variation and error","","","Association and causation","","","","","",""],"bio-l09":["","","","","","","","","","","","Error log","",""]};
  const noteTerms={"bio":["evolution","allele frequency","gene pool","homologous structures","common ancestry","biological species concept","interbreeding","fertile offspring","reproductive isolation","allopatric speciation","sympatric speciation","geographic barrier","gene flow","genetic drift","natural selection","mutation","selection pressure","reproductive success","heritable variation","phenotypic differences","directional selection","stabilizing selection","disruptive selection","Hardy–Weinberg equilibrium","fitness","artificial selection","genotype","phenotype","complete dominance","meiosis","gametes","haploid","diploid","fertilization","homologous chromosomes","monohybrid cross","Punnett table","test cross","incomplete dominance","codominance","independent assortment","linked genes","crossing over","X-linked recessive","polygenic inheritance","chi-square","recombinants","substitution","synonymous substitution","nucleotide","amino acid","frameshift","reading frame","gene expression","germline mutations","somatic mutations","purifying selection","gene editing","guide RNA","Cas9","CRISPR–Cas9","gene knockout","negative control","off-target","transcription factors","chromatin","DNA methylation","histone modifications","transcription","translation","mRNA","protein synthesis","epigenetic marks","independent variable","dependent variable","percent change","percentage point change","association","causation","measurement error","adaptive radiation","prezygotic barriers","postzygotic barriers","polyploid","homology","analogy","DNA sequences","fossils","adaptation","variation","inheritance","DNA","RNA"],"chem":["atomic number","mass number","relative atomic mass","relative abundance","mass-to-charge ratio","isotope","protons","neutrons","electrons","kinetic energy","potential energy","boiling point","heating curve","chemical bonding","electronegativity","equilibrium constant","enthalpy change","activation energy","reaction rate","oxidation state","limiting reactant","intermolecular forces","hydrogen bonding","molar mass","amount of substance","electron configuration","Lewis structure","electron pair","resonance","formal charge","ideal gas","partial pressure","mole fraction","empirical formula","molecular formula","collision theory","standard conditions","acid","base","pH"],"eng":["audience","purpose","context","genre","text evidence","guiding question","tone","contrast","pronouns","visual order","framing","white space","headline","imagery","metaphor","juxtaposition","diction","syntax","thesis","topic sentence","specific evidence","effect","interpretation","comparative analysis","global issue","authorial choice","structure","language","connotation","register","perspective","argument","rhetorical question"]};
- function studyNotesHTML(p,lesson,visual=false){
+ function studyNotesHTML(p,lesson,visual=false,omitReference=false){
   const subject=String(lesson.id||'').split('-')[0],notes=Array.isArray(lesson.notes)?lesson.notes:[];
   const week=p.studyPlan?.weeks?.find(w=>(w.lessonIds||[]).includes(lesson.id));
   const cards=week?(week.flashcardIds||[]).map(id=>p.flashcards?.find(x=>x.id===id)).filter(Boolean):[];
@@ -314,6 +314,7 @@ const Study=(()=>{
   if(visual)return visualLessonNotes(p,lesson,notes,mark);
   return '<div class="study-notes">'+notes.map((value,i)=>{
    const raw=String(value),reference=/^(?:Textbook study:|IB .{1,35}· Textbook reading)/i.test(raw);
+   if(omitReference&&reference)return '';
    const pref=raw.match(/^([^:\n]{1,65}:)(\s+)/);
    const type=reference?'ref':/^(?:Conclusion|Lesson conclusion|Core distinction|Formula recap)/i.test(raw)?'summary':/^(?:Worked|Example:|Illustrative|Synthetic|Model sentence|Graph interpretation example|Integrated example)/i.test(raw)?'example':/^(?:Revision:|Draw |Diagram task:|Mark-improvement tip:|Final revision routine:|Make an error log)/i.test(raw)?'tip':'concept';
    let title='',body='';
@@ -400,7 +401,7 @@ const Study=(()=>{
  }
 
 // Biology first: one readable revision page; full source notes remain available.
- function biologyRevisionHTML(item,printed=false){
+ function biologyRevisionHTML(item,printed=false,part='all',extra=''){
   const d=typeof BiologyRevision!=='undefined'?BiologyRevision[item.id]:null;if(!d)return '';
   const points=a=>a.map(([term,description])=>'<p class="bio-point"><strong class="bio-term">'+esc(term)+'</strong> — '+esc(description)+'</p>').join('');
   const list=a=>'<ol class="bio-steps">'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>';
@@ -413,13 +414,27 @@ const Study=(()=>{
    let body=kind==='flow'?list(items):kind==='matrix'?matrix(items):kind==='bars'?matrix([['Group','% of reference'],...items]):kind==='plot'?items.series.map(([name,ps])=>'<p><strong>'+esc(name)+'</strong></p>'+matrix([[items.x,items.y],...ps])).join(''):'';
    return '<div class="bio-print-visual"><h4>'+esc(title)+'</h4>'+body+'<p>'+esc(cue)+'</p></div>';
   }
+  const exam='<section class="bio-section"><h3>How to answer for marks</h3><p><strong>'+esc(d.exam[0])+'</strong></p>'+(printed?list(d.exam[1]):'<details class="study-answer"><summary>Reveal model answer and marking points</summary>'+list(d.exam[1])+'</details>')+'<div class="bio-warning"><strong>Common mistake</strong><p>'+esc(d.pitfall)+'</p></div></section>';
+  const recall='<section class="bio-section"><h3>Recall without looking</h3><ul>'+d.recall.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>'+(printed?'<h4>Self-check answers</h4>'+list(d.recallAnswers):'<details class="study-answer"><summary>Check your recall</summary>'+list(d.recallAnswers)+'</details>')+'</section>';
+  if(part==='exam')return exam;
+  if(part==='recall')return recall;
   let h='<div class="bio-revision'+(printed?' bio-print':' card')+'"><h3>Understand the topic</h3><p class="bio-intro">'+esc(d.intro)+'</p>';
   for(const [heading,terms,figure] of d.concepts)h+='<section class="bio-section"><h3>'+esc(heading)+'</h3>'+points(terms)+visual(figure)+'</section>';
   if(d.formulas.length)h+='<section class="bio-section"><h3>Formulas to remember</h3>'+d.formulas.map(([label,f,detail])=>'<div class="bio-formula"><strong>'+esc(label)+'</strong><p class="bio-equation">'+esc(f)+'</p><p>'+esc(detail)+'</p></div>').join('')+'</section>';
   h+='<section class="bio-section"><h3>Worked example</h3><div class="bio-example"><strong>'+esc(d.example[0])+'</strong><p>'+esc(d.example[1])+'</p>'+list(d.example[2])+'</div></section>';
-  h+='<section class="bio-section"><h3>How to answer for marks</h3><p><strong>'+esc(d.exam[0])+'</strong></p>'+(printed?list(d.exam[1]):'<details class="study-answer"><summary>Reveal model answer and marking points</summary>'+list(d.exam[1])+'</details>')+'<div class="bio-warning"><strong>Common mistake</strong><p>'+esc(d.pitfall)+'</p></div></section>';
-  h+='<section class="bio-section"><h3>Recall without looking</h3><ul>'+d.recall.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>'+(printed?'<h4>Self-check answers</h4>'+list(d.recallAnswers):'<details class="study-answer"><summary>Check your recall</summary>'+list(d.recallAnswers)+'</details>')+'</section></div>';
-  return h;
+  const study=h+extra+'</div>';
+  return part==='study'?study:study+recall+exam;
+ }
+ function biologyLessonPage(p,item,hero,rawRef,w){
+  const objectives='<section class="card lesson-objectives"><h3>Learning objectives</h3><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>';
+  const detailed='<details class="lesson-reference bio-full-notes"><summary>Full detailed study notes</summary>'+studyNotesHTML(p,item,false,true)+'</details>';
+  const study=biologyRevisionHTML(item,false,'study',detailed);
+  const resources=sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)));
+  const reading='<section class="card lesson-reading">'+lessonReading(item,rawRef)+'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button>'+(resources?'<details class="lesson-reference bio-full-notes"><summary>Related learning resources</summary>'+resources+'</details>':'')+'</section>';
+  const practice='<section class="card bio-revision"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+biologyRevisionHTML(item,false,'recall')+'</section>';
+  const conclusion=(item.notes||[]).find(x=>/^Conclusion:\s*/i.test(x));
+  const exam='<section class="card bio-revision bio-exam"><h3>Exam tips &amp; key takeaways</h3>'+biologyRevisionHTML(item,false,'exam')+(w?.examTips?.length?'<ul>'+w.examTips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(conclusion?'<div class="bio-example"><strong>Key takeaway</strong><p>'+esc(conclusion.replace(/^Conclusion:\s*/i,''))+'</p></div>':'')+'</section>';
+  return '<article class="visual-lesson">'+hero+objectives+study+reading+practice+exam+(plannerAtTask()?'':'<div class="lesson-completion">'+packCompletion(item)+'</div>')+'</article>';
  }
  function visualLessonPage(p,item){
   const codes=(item.topicIds||[]).filter(id=>/^[a-z]\d+-\d+$/i.test(id)).map(id=>id.replace(/([a-z])(\d+)-(\d+)/i,(_,a,b,c)=>a.toUpperCase()+b+'.'+c));
@@ -427,8 +442,10 @@ const Study=(()=>{
   const pageRef=rawRef.match(/(?:pp?\.\s*)(\d+\s*[–-]\s*\d+|\d+)/i);
   const w=p.studyPlan?.weeks?.find(w=>(w.lessonIds||[]).includes(item.id));
   const heading=item.id==='bio-l01'?'Evolution and speciation':item.title;
-  const revision=biologyRevisionHTML(item);
-  return '<article class="visual-lesson"><div class="lesson-hero"><p class="lesson-kicker">'+esc(p.subject)+(codes.length?' · '+esc(codes.join(', ')):'')+'</p><h2>'+esc(heading)+'</h2>'+(heading!==item.title?'<p>'+esc(item.title)+'</p>':'')+(pageRef?'<p>Textbook reference: pages '+esc(pageRef[1])+(item.id.startsWith('chem-')?' (legacy edition)':'')+'</p>':'')+'<p class="lesson-duration">'+esc(item.minutes)+' min · '+esc(done(item.id)?'Completed':'Lesson')+'</p></div>'+(revision?revision+'<details class="card lesson-reference"><summary>Full detailed study notes</summary>'+studyNotesHTML(p,item)+'</details>':(typeof VisualAids!=='undefined'?VisualAids.lesson(item.id):'')+studyNotesHTML(p,item,true))+'<details class="card lesson-reference"><summary>Learning objectives</summary><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>'+(rawRef?'<div class="card lesson-reading">'+lessonReading(item)+'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button></div>':'')+'<div class="card"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+'</div>'+(w?.examTips?.length?'<div class="card lesson-exam"><h3>Exam tips for this week</h3><ul>'+w.examTips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'<details class="card lesson-reference"><summary>Related resources</summary>'+sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)))+(!rawRef?'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button>':'')+'</details>'+(plannerAtTask()?'':'<div class="lesson-completion">'+packCompletion(item)+'</div>')+'</article>';
+  const improved=typeof BiologyRevision!=='undefined'&&!!BiologyRevision[item.id];
+  const hero='<div class="lesson-hero"><p class="lesson-kicker">'+esc(p.subject)+(codes.length?' · '+esc(codes.join(', ')):'')+'</p><h2>'+esc(heading)+'</h2>'+(heading!==item.title?'<p>'+esc(item.title)+'</p>':'')+(pageRef&&!improved?'<p>Textbook reference: pages '+esc(pageRef[1])+(item.id.startsWith('chem-')?' (legacy edition)':'')+'</p>':'')+'<p class="lesson-duration">'+esc(item.minutes)+' min · '+esc(done(item.id)?'Completed':'Lesson')+'</p></div>';
+  if(improved)return biologyLessonPage(p,item,hero,rawRef,w);
+  return '<article class="visual-lesson">'+hero+(typeof VisualAids!=='undefined'?VisualAids.lesson(item.id):'')+studyNotesHTML(p,item,true)+'<details class="card lesson-reference"><summary>Learning objectives</summary><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details>'+(rawRef?'<div class="card lesson-reading">'+lessonReading(item)+'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button></div>':'')+'<div class="card"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+'</div>'+(w?.examTips?.length?'<div class="card lesson-exam"><h3>Exam tips for this week</h3><ul>'+w.examTips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+'<details class="card lesson-reference"><summary>Related resources</summary>'+sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)))+(!rawRef?'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button>':'')+'</details>'+(plannerAtTask()?'':'<div class="lesson-completion">'+packCompletion(item)+'</div>')+'</article>';
  }
  const paragraphs=(a)=>a.map(x=>'<p>'+esc(x)+'</p>').join('');
  const answer=(v)=>'<details class="study-answer"><summary>Show answer / guidance</summary>'+paragraphs(Array.isArray(v)?v:[v])+'</details>';
@@ -481,12 +498,14 @@ const Study=(()=>{
   if(lessons.length){
    h+='<h2>Study lessons</h2>';
    for(const lesson of lessons){
-    h+='<h3>'+esc(lesson.title)+'</h3><p class="bk-meta">'+esc(lesson.minutes)+' minutes</p><strong>Learning objectives</strong>'+bkList(lesson.objectives)+biologyRevisionHTML(lesson,true)+'<strong>'+(lesson.id.startsWith('bio-')?'Full study notes':'Study notes')+'</strong>'+studyNotesHTML(p,lesson);
+    const bio=typeof BiologyRevision!=='undefined'&&!!BiologyRevision[lesson.id],ref=(lesson.notes||[]).find(x=>/^Textbook study:/i.test(x));
+    h+='<h3>'+esc(lesson.title)+'</h3><p class="bk-meta">'+esc(lesson.minutes)+' minutes</p><strong>Learning objectives</strong>'+bkList(lesson.objectives)+(bio?biologyRevisionHTML(lesson,true,'study','<h4>Full study notes</h4>'+studyNotesHTML(p,lesson,false,true))+(ref?'<h3>Textbook reading</h3><p>'+esc(ref.replace(/^Textbook study:\s*/i,''))+'</p>':''):'<strong>Study notes</strong>'+studyNotesHTML(p,lesson));
     if(lesson.exercises?.length){
      h+='<h3>Practice exercises</h3>';
      answers+='<h3>'+esc(lesson.title)+'</h3>';
      lesson.exercises.forEach((x,i)=>{h+='<div class="bk-exercise"><p><strong>'+esc((i+1)+'. '+x.q)+'</strong></p><div class="bk-lines"></div></div>';answers+='<div class="bk-answer"><p><strong>'+esc((i+1)+'. '+x.q)+'</strong></p>'+bkText(x.answer)+'</div>'});
     }
+    if(bio){h+='<div class="bio-print">'+biologyRevisionHTML(lesson,true,'recall')+biologyRevisionHTML(lesson,true,'exam')+'</div>'}
    }
   }
   if(cards.length){
@@ -625,15 +644,15 @@ const Study=(()=>{
   const saved=new Set(term.topics?.[subjectId]||[]);
   return '<div class="card"><h2>Assign term syllabus</h2><p class="hint">'+esc(term.label)+' · '+esc(def.title)+'. Select only topics confirmed by the school. No topic sequence is assumed.</p></div><form id="studyAssignForm">'+(def.units||[]).map((u,i)=>'<details class="card study-details" '+(i===0?'open':'')+'><summary>'+esc(u.title)+'</summary>'+u.topics.map(t=>{let k=topicKey(subjectId,t);return '<label class="study-check"><input type="checkbox" name="topic" value="'+esc(k)+'" '+(saved.has(k)?'checked':'')+'><span><small>'+esc(t.code)+'</small><strong>'+esc(t.title)+'</strong></span></label>'}).join('')+'</details>').join('')+'<button type="submit" class="button full">Save term syllabus</button></form>';
  }
- function textbookReadingSection(ids,showAll=false){
+ function textbookReadingSection(ids,showAll=false,reference=''){
   const r=readings?.subjects?.[subjectId];
-  if(!r){return readingsError&&subjectId==='bio'?'<div class="pack-source"><p class="hint">Private textbook reading links unavailable. Retry by reopening Study.</p></div>':'';}
+  if(!r){if(reference)return '<h3>Textbook reading</h3><p class="hint">'+esc(reference.replace(/^Textbook study:\s*/i,''))+'</p><p class="hint">Chapter PDF links are unavailable. Open your textbook or reload Study.</p>';return readingsError&&subjectId==='bio'?'<div class="pack-source"><p class="hint">Private textbook reading links unavailable. Retry by reopening Study.</p></div>':'';}
   const keys=showAll?Object.keys(r.chapters||{}):[...new Set(ids||[])];
   const valid=keys.map(k=>r.chapters?.[k]).filter(x=>x&&typeof x.title==='string'&&typeof x.printedPages==='string'&&Number.isInteger(x.pageCount)&&x.pageCount>0&&/^https:\/\/drive\.google\.com\/file\/d\/[a-zA-Z0-9_-]+\/view(?:\?usp=drivesdk)?$/.test(x.url));
-  if(!valid.length)return '';
-  return '<div class="pack-source"><h3>Textbook reading</h3><p class="hint">'+esc(r.bookTitle)+' · '+esc(r.edition)+' · private Google Drive</p>'+valid.map(x=>'<div class="pack-source"><strong>'+esc(x.title)+'</strong><p class="hint">Printed pages '+esc(x.printedPages)+' · '+x.pageCount+' pages</p><a class="button secondary full" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Open chapter PDF ↗</a></div>').join('')+'</div>';
+  if(!valid.length)return reference?'<h3>Textbook reading</h3><p class="hint">'+esc(reference.replace(/^Textbook study:\s*/i,''))+'</p><p class="hint">Chapter PDF links are unavailable. Open your textbook or reload Study.</p>':'';
+  return '<div class="pack-source"><h3>Textbook reading</h3><p class="hint">'+esc(r.bookTitle)+' · '+esc(r.edition)+' · private Google Drive</p>'+valid.map(x=>'<div class="pack-source"><strong>'+esc(x.title)+'</strong><p class="hint">Printed pages '+esc(x.printedPages)+' · '+x.pageCount+' pages</p><a class="button secondary full" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Open chapter PDF ↗</a></div>').join('')+(reference&&valid.length<keys.length?'<p class="hint">Some chapter links are unavailable. Full reference: '+esc(reference.replace(/^Textbook study:\s*/i,''))+'</p>':'')+'</div>';
  }
- function lessonReading(item){const r=readings?.subjects?.[subjectId];return textbookReadingSection(r?.lessons?.[item.id]);}
+ function lessonReading(item,reference=''){const r=readings?.subjects?.[subjectId];return textbookReadingSection(r?.lessons?.[item.id],false,reference);}
  function textbookLinks(){
   const items=books?.subjects?.[subjectId]||[];
   return items.map(x=>'<div class="pack-source"><strong>'+esc(x.title)+'</strong><p class="hint">'+esc(x.access)+' · '+esc(x.description)+'</p>'+x.links.filter(l=>/^https:\/\//i.test(l.url)).map(l=>'<p><a href="'+esc(l.url)+'" target="_blank" rel="noopener noreferrer">'+esc(l.label)+'</a></p>').join('')+'</div>').join('');
