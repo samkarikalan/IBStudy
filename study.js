@@ -79,7 +79,7 @@ const Study=(()=>{
   }).join('')+'</div><details class="card study-details"><summary>IB Core · TOK, EE & CAS</summary>'+core().map(s=>'<button class="study-topic-row" data-study-subject="'+esc(s.id)+'"><span><strong>'+esc(s.name)+'</strong></span><span class="chevron">›</span></button>').join('')+'</details>';
  }
  function giisHome(){
-  return '<div class="module-list">'+subjectCard('Term examination','Select school-confirmed topics from the IB syllabus','term-home')+subjectCard('Weekly study plan','One timetable for all six subjects','planner-home')+subjectCard('Subject study plan','Study schedule and progress by subject','planner-subject-home')+'</div>'+moduleCards([['academics','School marks & progress','School reports, grades and records','','terms']]);
+  return '<div class="module-list">'+subjectCard('Term examination','Select school-confirmed topics from the IB syllabus','term-home')+subjectCard('Weekly study plan','One timetable for all six subjects','planner-home')+subjectCard('Subject study plan','Semester plan, chapter PDFs & videos','planner-subject-home')+'</div>'+moduleCards([['academics','School marks & progress','School reports, grades and records','','terms']]);
  }
  function termHome(){
   const term=selected(),choices=activeTerms();
@@ -149,21 +149,35 @@ const Study=(()=>{
   return '<button class="study-topic-row" data-study-action="'+esc(action)+'" data-planner-id="'+esc(id)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(detail)+'</small></span><span class="chevron" aria-hidden="true">›</span></button>';
  }
  function plannerSubjectHome(){
-  if(!plannerWeek)plannerWeek=clampWeek(localDate());
-  const all=plannerSchedule(plannerWeek).flatMap(d=>d.slots);
   return '<div class="module-list">'+subjects().map(s=>{
-   const plan=all.filter(x=>!x.optional&&x.subject===s.id).reduce((n,x)=>n+x.minutes,0),used=all.filter(x=>(plannerLog(x.key)?plannerLog(x.key).subject:x.subject)===s.id).reduce((n,x)=>n+(plannerLog(x.key)?.minutes||0),0);
-   return '<button class="module-card" data-study-action="planner-subject-select" data-planner-id="'+esc(s.id)+'"><span class="module-icon guide">'+icon('guide')+'</span><span class="module-text"><strong>'+esc(plannerLabel(s.id))+'</strong><span>'+esc(duration(plan)+' planned · '+duration(used)+' recorded')+'</span></span><span class="chevron" aria-hidden="true">›</span></button>';
+   const p=plannerPack(s.id),weeks=p?.studyPlan?.weeks||[],lessons=p?.lessons||[];
+   const completed=lessons.filter(l=>['understood','practiced','exam-ready'].includes(data?.topics?.[s.id+':pack:'+l.id]?.status)).length;
+   const detail=weeks.length?weeks.length+' weeks · '+completed+'/'+lessons.length+' lessons completed':'Study plan not yet prepared';
+   return '<button class="module-card" data-study-action="planner-subject-select" data-planner-id="'+esc(s.id)+'"><span class="module-icon guide">'+icon('guide')+'</span><span class="module-text"><strong>'+esc(plannerLabel(s.id))+'</strong><span>'+esc(detail)+'</span></span><span class="chevron" aria-hidden="true">›</span></button>';
   }).join('')+'</div>';
  }
- function plannerSubjectWeeks(id){
-  const p=plannerPack(id),weeks=p?.studyPlan?.weeks||[];
-  if(!weeks.length)return '';
-  return '<details class="card study-details"><summary>Study weeks · '+weeks.length+'</summary>'+weeks.map((w,i)=>{
-   const items=plannerItems(id,w.start),n=items.filter(x=>['understood','practiced','exam-ready'].includes(data.topics[id+':pack:'+x.id]?.status)).length;
-   const detail='Week '+(i+1)+' · '+dateLabel(w.start)+(items.length?' · '+n+'/'+items.length+' complete':' · No scheduled tasks for selected scope')+(w.start===plannerWeek?' · Selected':'');
-   return plannerRow('planner-subject-week',w.start,w.focus,detail);
-  }).join('')+'</details>';
+ function plannerSubjectPlan(){
+  const id=plannerSubjectId,p=plannerPack(id),weeks=p?.studyPlan?.weeks||[],lessons=p?.lessons||[],n=lessons.filter(l=>done(l.id)).length;
+  const pdfs=validChapterReadings(readings?.subjects?.[id],[],true),videos=subjectVideoList(id);
+  let h='<div class="card"><h2>'+esc(plannerLabel(id))+'</h2>'+(weeks.length?'<p class="hint">'+esc(dateLabel(weeks[0].start))+' – '+esc(dateLabel(addDate(weeks[weeks.length-1].start,6)))+' · '+weeks.length+' planned weeks</p>'+bar('Lessons completed',lessons.length?pct(n/lessons.length*100):0,n+' of '+lessons.length)+'<p class="hint">Suggested IB revision plan; confirm school examination scope separately.</p>':'<p class="hint">Semester lessons have not been prepared for this subject yet.</p>')+'</div>';
+  h+='<div class="module-list">'+subjectCard('Chapter PDFs',pdfs.length?pdfs.length+' available chapter PDFs':readingsError?'Private PDF links unavailable':'No chapter PDFs added yet','planner-subject-pdfs')+subjectCard('Study videos',videos.length?videos.length+' available video resources':'No videos added yet','planner-subject-videos')+subjectCard('Study timetable','Daily sessions and study time','planner-subject-schedule')+'</div>';
+  if(weeks.length){
+   h+='<div class="card"><h3>Semester study plan</h3>'+weeks.map((w,i)=>{
+    const ids=[...new Set([...(w.lessonIds||[]),...(w.practiceIds||[])])],completed=ids.filter(done).length;
+    return packRow(w.focus,'Week '+(i+1)+' · '+dateLabel(w.start)+(ids.length?' · '+completed+'/'+ids.length+' complete':''),'pack-week',w.start);
+   }).join('')+'</div>';
+   const extras=packExtra(p);
+   if(extras.length)h+='<div class="module-list">'+packButton('Extra revision',extras.length+' additional materials not scheduled in a week','pack-extra')+'</div>';
+  }
+  return h;
+ }
+ function plannerSubjectPDFs(){
+  const r=readings?.subjects?.[plannerSubjectId],pdfs=validChapterReadings(r,[],true);
+  return '<div class="card"><h2>'+esc(plannerLabel(plannerSubjectId))+'</h2>'+(pdfs.length?textbookReadingSection([],true):'<p class="hint">'+(readingsError?'Private PDF links unavailable. Retry by reopening Study.':'No chapter PDFs have been added for this subject.')+'</p>')+'</div>';
+ }
+ function plannerSubjectVideos(){
+  const vs=subjectVideoList(plannerSubjectId);
+  return '<div class="card"><h2>'+esc(plannerLabel(plannerSubjectId))+'</h2>'+(vs.length?vs.map(v=>'<div class="pack-source"><strong>'+esc(v.title)+'</strong><p class="hint">'+esc([v.duration,v.private?'Private Google Drive':'External video resource',v.description].filter(Boolean).join(' · '))+'</p>'+(v.lessons.length?'<p class="hint">'+esc(v.lessons.join(' · '))+'</p>':'')+'<a class="button secondary full" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer">Watch video ↗</a></div>').join(''):'<p class="hint">'+(readingsError?'Private video links unavailable. Retry by reopening Study.':'No study videos have been added for this subject.')+'</p>')+'</div>';
  }
  function plannerOverview(onlySubject=''){
   if(!plannerWeek)plannerWeek=clampWeek(localDate());
@@ -182,12 +196,12 @@ const Study=(()=>{
     return plannerRow('planner-session',x.key,label,clock(x.start)+'–'+clock(x.end)+' · '+duration(x.minutes)+(log?' · '+duration(log.minutes)+' logged':'')+(x.exam?' · Exam '+dateLabel(x.exam.date):''));
    }).join('')+'</div>';
   }).join('');
-  if(onlySubject)return html+plannerSubjectWeeks(onlySubject);
+  if(onlySubject)return html;
   html+='<details class="card study-details"><summary>Study hours by subject</summary>'+subjects().map(s=>{const plan=required.filter(x=>x.subject===s.id).reduce((n,x)=>n+x.minutes,0),used=all.filter(x=>(plannerLog(x.key)?plannerLog(x.key).subject:x.subject)===s.id).reduce((n,x)=>n+(plannerLog(x.key)?.minutes||0),0);return bar(plannerLabel(s.id),pct(used/plan*100),duration(used)+' recorded / '+duration(plan)+' planned')}).join('')+'</details><div class="card"><h3>Schedule settings</h3><form id="plannerSettingsForm"><div class="field"><label>Daily study start (Japan time)</label><input name="start" type="time" min="06:00" max="18:00" required value="'+esc(plannerPrefs().start||'17:30')+'"></div><p class="hint">A 15-minute break separates the two subjects each day. Change the start time to suit school and family commitments.</p><button type="submit" class="button secondary full">Save start time</button></form></div>';
   return html;
  }
  function plannerOpen(x){
-  plannerRun={slot:x,origin:view==='planner-by-subject'?'planner-by-subject':'planner',index:0,finished:new Set(),returnView:null};
+  plannerRun={slot:x,origin:view==='planner-subject-schedule'?'planner-subject-schedule':'planner',index:0,finished:new Set(),returnView:null};
   packTrail=[];packId='';subjectId=x.subject||'';
   plannerOpenTask();
  }
@@ -231,9 +245,9 @@ const Study=(()=>{
  function plannerClick(action,id){
   if(action==='planner-home'){plannerRun=null;plannerWeek=plannerWeek||clampWeek(localDate());view='planner';repaint();return}
   if(action==='planner-subject-home'){plannerRun=null;view='planner-subject-home';repaint();return}
-  if(action==='planner-subject-select'&&subjects().some(s=>s.id===id)){plannerSubjectId=id;plannerWeek=plannerWeek||clampWeek(localDate());view='planner-by-subject';repaint();return}
-  if(action==='planner-subject-week'&&view==='planner-by-subject'&&plannerWeekData(plannerSubjectId,id)){plannerWeek=clampWeek(id);repaint();return}
-  if(action==='planner-materials'&&view==='planner-by-subject'&&id===plannerSubjectId&&plannerItems(id,plannerWeek).length){subjectId=id;packTrail=[];packGo('pack-week',plannerWeek);return}
+  if(action==='planner-subject-select'&&subjects().some(s=>s.id===id)){plannerSubjectId=id;subjectId=id;packTrail=[];packId='';plannerWeek=plannerWeek||clampWeek(localDate());view='planner-by-subject';repaint();return}
+  if(['planner-subject-pdfs','planner-subject-videos','planner-subject-schedule'].includes(action)&&view==='planner-by-subject'){subjectId=plannerSubjectId;view=action;repaint();return}
+  if(action==='planner-materials'&&view==='planner-subject-schedule'&&id===plannerSubjectId&&plannerItems(id,plannerWeek).length){subjectId=id;packTrail=[];packGo('pack-week',plannerWeek);return}
   if(action==='planner-prev'||action==='planner-next'){plannerWeek=clampWeek(addDate(plannerWeek,action==='planner-prev'?-7:7));repaint();return}
   if(action==='planner-session'){const x=plannerAll().find(x=>x.key===id);if(x)plannerOpen(x);return}
   if(action==='planner-advance'){plannerAdvance();return}
@@ -434,10 +448,27 @@ const Study=(()=>{
   if(printed)return {questions:intro+qs.map(([kind,q,points],i)=>'<div class="bk-exercise"><p class="bk-meta">'+esc(kind)+' · '+points.length+' marks</p><p><strong>'+esc((i+1)+'. '+q)+'</strong></p><div class="bk-lines"></div></div>').join(''),answers:'<h3>'+esc(item.title)+' — Exam-style answers</h3>'+qs.map(([kind,q,points,tip],i)=>'<div class="bk-answer"><strong>'+esc((i+1)+'. '+q)+'</strong>'+model(points,tip)+'</div>').join('')};
   return '<section class="bio-section bio-training">'+intro+qs.map(([kind,q,points,tip],i)=>'<div class="bio-question"><p class="bio-question-meta"><span>'+esc(kind)+'</span><span class="bio-mark">'+points.length+' '+(points.length===1?'mark':'marks')+'</span></p><p><strong>'+esc(q)+'</strong></p><details class="study-answer"><summary>Reveal answer and marking points</summary>'+model(points,tip)+'</details></div>').join('')+'</section>';
  }
+ const driveFileURL=url=>typeof url==='string'&&/^https:\/\/drive\.google\.com\/file\/d\/[a-zA-Z0-9_-]+\/view(?:\?usp=drivesdk)?$/.test(url);
+ function lessonVideoEntries(item,id=subjectId){
+  const rows=readings?.subjects?.[id]?.videos?.[item.id];
+  const personal=Array.isArray(rows)?rows.filter(v=>v&&typeof v.title==='string'&&driveFileURL(v.url)).map(v=>({...v,private:true})):[];
+  const external=id==='chem'?(typeof ChemistryLessonVideos!=='undefined'?ChemistryLessonVideos[item.id]||[]:[]):id==='bio'?(typeof BiologyLessonVideos!=='undefined'?(BiologyLessonVideos[item.id]||[]).map(k=>BiologyVideoLibrary[k]).filter(Boolean):[]):[];
+  return [...personal,...external.filter(x=>Array.isArray(x)&&typeof x[0]==='string'&&typeof x[1]==='string'&&/^https:\/\//i.test(x[1])).map(([title,url])=>({title,url,private:false}))];
+ }
+ function subjectVideoList(id){
+  const lessons=plannerPack(id)?.lessons||[],found=new Map();
+  for(const l of lessons)for(const v of lessonVideoEntries(l,id)){
+   const prior=found.get(v.url);if(prior){if(!prior.lessons.includes(l.title))prior.lessons.push(l.title)}else found.set(v.url,{...v,lessons:[l.title]});
+  }
+  // Keep an uploaded video discoverable even if its lesson has not yet been scheduled.
+  const rows=readings?.subjects?.[id]?.videos||{};
+  for(const [key,raw] of Object.entries(rows))if(!lessons.some(l=>l.id===key)&&Array.isArray(raw))for(const v of raw)if(v&&typeof v.title==='string'&&driveFileURL(v.url)&&!found.has(v.url))found.set(v.url,{...v,private:true,lessons:[]});
+  return [...found.values()].sort((a,b)=>Number(b.private)-Number(a.private));
+ }
  function bioLearningLinks(item,kind,printed=false){
-  const links=item.id.startsWith('chem-')?(kind==='video'?(typeof ChemistryLessonVideos!=='undefined'?ChemistryLessonVideos[item.id]||[]:[]):(typeof ChemistryOfficialPapers!=='undefined'?ChemistryOfficialPapers:[])):kind==='video'?(typeof BiologyLessonVideos!=='undefined'?(BiologyLessonVideos[item.id]||[]).map(id=>BiologyVideoLibrary[id]).filter(Boolean):[]):(typeof BiologyOfficialPapers!=='undefined'?BiologyOfficialPapers:[]);
-  const privateVideos=kind==='video'?(readings?.subjects?.[subjectId]?.videos?.[item.id]||[]):[];
-  const videos=Array.isArray(privateVideos)?privateVideos.filter(v=>v&&typeof v.title==='string'&&/^https:\/\/drive\.google\.com\/file\/d\/[a-zA-Z0-9_-]+\/view(?:\?usp=drivesdk)?$/.test(v.url)):[];
+  const entries=kind==='video'?lessonVideoEntries(item):[];
+  const videos=entries.filter(v=>v.private);
+  const links=kind==='video'?entries.filter(v=>!v.private).map(v=>[v.title,v.url]):item.id.startsWith('chem-')?(typeof ChemistryOfficialPapers!=='undefined'?ChemistryOfficialPapers:[]):(typeof BiologyOfficialPapers!=='undefined'?BiologyOfficialPapers:[]);
   if(!links.length&&!videos.length)return '';
   const title=kind==='video'?'Video lessons':'Official IB exam papers';
   const description=kind==='video'?'Optional revision · external videos aligned to the 2025 syllabus. Mixed revision links cover supporting topics.':'Full-paper resources, not chapter-specific or GIIS exam papers. Official markschemes where available; do not confuse with original practice answers.';
@@ -784,11 +815,15 @@ const Study=(()=>{
   const saved=new Set(term.topics?.[subjectId]||[]);
   return '<div class="card"><h2>Assign term syllabus</h2><p class="hint">'+esc(term.label)+' · '+esc(def.title)+'. Select only topics confirmed by the school. No topic sequence is assumed.</p></div><form id="studyAssignForm">'+(def.units||[]).map((u,i)=>'<details class="card study-details" '+(i===0?'open':'')+'><summary>'+esc(u.title)+'</summary>'+u.topics.map(t=>{let k=topicKey(subjectId,t);return '<label class="study-check"><input type="checkbox" name="topic" value="'+esc(k)+'" '+(saved.has(k)?'checked':'')+'><span><small>'+esc(t.code)+'</small><strong>'+esc(t.title)+'</strong></span></label>'}).join('')+'</details>').join('')+'<button type="submit" class="button full">Save term syllabus</button></form>';
  }
+ function validChapterReadings(r,ids,showAll=false){
+  const keys=showAll?Object.keys(r?.chapters||{}):[...new Set(ids||[])];
+  return keys.map(k=>r?.chapters?.[k]).filter(x=>x&&typeof x.title==='string'&&typeof x.printedPages==='string'&&Number.isInteger(x.pageCount)&&x.pageCount>0&&driveFileURL(x.url));
+ }
  function textbookReadingSection(ids,showAll=false,reference=''){
   const r=readings?.subjects?.[subjectId];
   if(!r){if(reference)return '<h3>Textbook reading</h3><p class="hint">'+esc(reference.replace(/^Textbook study:\s*/i,''))+'</p><p class="hint">Chapter PDF links are unavailable. Use the listed pages in your own textbook.</p>';return readingsError&&['bio','chem'].includes(subjectId)?'<div class="pack-source"><p class="hint">Private textbook reading links unavailable. Retry by reopening Study.</p></div>':'';}
   const keys=showAll?Object.keys(r.chapters||{}):[...new Set(ids||[])];
-  const valid=keys.map(k=>r.chapters?.[k]).filter(x=>x&&typeof x.title==='string'&&typeof x.printedPages==='string'&&Number.isInteger(x.pageCount)&&x.pageCount>0&&/^https:\/\/drive\.google\.com\/file\/d\/[a-zA-Z0-9_-]+\/view(?:\?usp=drivesdk)?$/.test(x.url));
+  const valid=validChapterReadings(r,keys);
   if(!valid.length)return reference?'<h3>Textbook reading</h3><p class="hint">'+esc(reference.replace(/^Textbook study:\s*/i,''))+'</p><p class="hint">Chapter PDF links are unavailable. Use the listed pages in your own textbook.</p>':'';
   return '<div class="pack-source"><h3>Textbook reading</h3><p class="hint">'+esc(r.bookTitle)+' · '+esc(r.edition)+' · private Google Drive</p>'+valid.map(x=>'<div class="pack-source"><strong>'+esc(x.title)+'</strong><p class="hint">Printed pages '+esc(x.printedPages)+' · '+x.pageCount+' pages</p><a class="button secondary full" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">Open chapter PDF ↗</a></div>').join('')+(reference&&valid.length<keys.length?'<p class="hint">Some chapter links are unavailable. Full reference: '+esc(reference.replace(/^Textbook study:\s*/i,''))+'</p>':'')+'</div>';
  }
@@ -830,7 +865,7 @@ const Study=(()=>{
   if(loading)return '<div class="card" role="status">Loading syllabus and private study progress…</div>';
   if(error&&!data)return '<div class="card"><h3>Study data unavailable</h3><p class="notice">'+esc(error)+'</p><button class="button full" data-study-action="refresh">Retry</button></div>';
   if(!catalog||!data)return '<div class="card"><p>Study data has not been loaded.</p><button class="button full" data-study-action="refresh">Load study data</button></div>';
-  const html=view==='ib-home'?ibHome():view==='giis-home'?giisHome():view==='term-home'?termHome():view==='subject-all'?subjectAll():view==='subject-semester'?subjectSemester():view==='subject-books'||view==='linked-books'?subjectBooks():view==='subject-progress'?subjectProgress():view==='planner'?plannerOverview():view==='planner-subject-home'?plannerSubjectHome():view==='planner-by-subject'?plannerOverview(plannerSubjectId):view==='planner-finish'?plannerFinish():view==='planner-revision'?plannerRevision():view.startsWith('pack-')?packScreen():view==='subject'?subject():view==='assign'?assign():view==='topic'?topic():view==='new-term'?termForm():view==='link-term'?termForm(true):root();
+  const html=view==='ib-home'?ibHome():view==='giis-home'?giisHome():view==='term-home'?termHome():view==='subject-all'?subjectAll():view==='subject-semester'?subjectSemester():view==='subject-books'||view==='linked-books'?subjectBooks():view==='subject-progress'?subjectProgress():view==='planner'?plannerOverview():view==='planner-subject-home'?plannerSubjectHome():view==='planner-by-subject'?plannerSubjectPlan():view==='planner-subject-schedule'?plannerOverview(plannerSubjectId):view==='planner-subject-pdfs'?plannerSubjectPDFs():view==='planner-subject-videos'?plannerSubjectVideos():view==='planner-finish'?plannerFinish():view==='planner-revision'?plannerRevision():view.startsWith('pack-')?packScreen():view==='subject'?subject():view==='assign'?assign():view==='topic'?topic():view==='new-term'?termForm():view==='link-term'?termForm(true):root();
   return '<div class="study-layout" id="studyLayout"><div id="studyMessage" role="status">'+(error?'<p class="notice">'+esc(error)+'</p>':'')+'</div>'+html+plannerStudyAction()+'</div>';
  }
  function repaint(){if(page==='study'){render();window.scrollTo(0,0)}}
@@ -862,6 +897,7 @@ const Study=(()=>{
   if(view==='planner-finish'&&plannerRun){view=plannerRun.returnView;error='';repaint();return true}
   if(plannerAtTask()&&view!=='topic'){if(plannerRun.index>0){plannerRun.index--;plannerOpenTask()}else plannerLeave();return true}
   if(view==='planner'||view==='planner-subject-home'){view='giis-home';error='';repaint();return true}
+  if(['planner-subject-schedule','planner-subject-pdfs','planner-subject-videos'].includes(view)){view='planner-by-subject';error='';repaint();return true}
   if(view==='planner-by-subject'){view='planner-subject-home';error='';repaint();return true}
   if(view.startsWith('pack-')){const last=packTrail.pop();view=last?.view||'subject';packId=last?.id||'';error='';repaint();return true}
   view=view==='topic'?topicParent:(view==='assign'||view==='new-term'||view==='link-term')?formReturn:view==='subject-semester'?'term-home':view==='term-home'?'giis-home':view==='subject'?'ib-home':(['subject-all','subject-books','subject-progress'].includes(view))?'subject':'home';error='';repaint();return true;
@@ -969,6 +1005,6 @@ const Study=(()=>{
   }
   return true;
  }
- return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,openHome:()=>{bioReset();view='home';packTrail=[];plannerRun=null;},openGIIS:()=>{bioReset();mode='giis';view='giis-home';packTrail=[];plannerRun=null;},openTermHome:()=>{bioReset();mode='giis';view='term-home';packTrail=[];plannerRun=null;},title:()=>view==='ib-home'?'IB':view==='giis-home'?'GIIS':view==='term-home'?'Term examination':view==='subject-books'||view==='linked-books'?'Textbooks & resources':view==='subject-progress'?'My progress':view==='subject-all'?'Complete syllabus':view==='subject-semester'?'Term syllabus':view==='planner'?'Weekly study plan':view==='planner-subject-home'?'Subject study plan':view==='planner-by-subject'?plannerLabel(plannerSubjectId):view==='planner-finish'?'Finish study':view==='planner-revision'?'Optional revision':view.startsWith('pack-')?({'pack-home':'Study plan','pack-weeks':'Weekly plan','pack-extra':'Extra revision','pack-week':'Study week','pack-week-print':'Weekly study booklet','pack-chapter-print':'Chapter booklet','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources','pack-quiz':subjectId==='chem'?'Chemistry assessment':'Biology assessment'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?((subjectId==='jpn'?subjectDef('jpn')?.title:subjectId==='eng'?'English A SL':subjects().find(s=>s.id===subjectId)?.name)||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
+ return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,openHome:()=>{bioReset();view='home';packTrail=[];plannerRun=null;},openGIIS:()=>{bioReset();mode='giis';view='giis-home';packTrail=[];plannerRun=null;},openTermHome:()=>{bioReset();mode='giis';view='term-home';packTrail=[];plannerRun=null;},title:()=>view==='ib-home'?'IB':view==='giis-home'?'GIIS':view==='term-home'?'Term examination':view==='subject-books'||view==='linked-books'?'Textbooks & resources':view==='subject-progress'?'My progress':view==='subject-all'?'Complete syllabus':view==='subject-semester'?'Term syllabus':view==='planner'?'Weekly study plan':view==='planner-subject-home'?'Subject study plan':view==='planner-by-subject'?'Subject study plan':view==='planner-subject-schedule'?'Study timetable':view==='planner-subject-pdfs'?'Chapter PDFs':view==='planner-subject-videos'?'Study videos':view==='planner-finish'?'Finish study':view==='planner-revision'?'Optional revision':view.startsWith('pack-')?({'pack-home':'Subject study plan','pack-weeks':'Subject study plan','pack-extra':'Extra revision','pack-week':'Study week','pack-week-print':'Weekly study booklet','pack-chapter-print':'Chapter booklet','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources','pack-quiz':subjectId==='chem'?'Chemistry assessment':'Biology assessment'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?((subjectId==='jpn'?subjectDef('jpn')?.title:subjectId==='eng'?'English A SL':subjects().find(s=>s.id===subjectId)?.name)||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
 })();
 
