@@ -484,3 +484,26 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
 .bio-quiz-nav{margin:1em 0;gap:.6em}.bio-quiz-nav .button{flex:1}
 .bio-timer{background:var(--bio-blue-bg);color:var(--bio-blue);border-radius:.5em;padding:.35em .7em;font-variant-numeric:tabular-nums}
 .bio-review-panel .study-meter{margin:.8em 0}
+
+.lesson-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.lesson-hero-top .lesson-kicker{flex:1;margin-top:.45em}.lesson-print{flex-shrink:0;min-height:44px;padding:.45em .85em;font-weight:700;font-size:.85em;color:var(--lesson-hero-ink);background:transparent;border:1px solid var(--lesson-hero-muted);border-radius:10px}.lesson-print:focus-visible{outline:2px solid white;outline-offset:2px}
+
+.weekly-booklet .va-card{margin:.65em 0 1em;border:1px solid var(--line,#ccc);border-radius:8px;padding:.7em;max-width:480px}
+.weekly-booklet .limb-figure{max-width:430px}
+.weekly-booklet .va-plot{padding-top:45%}
+.weekly-booklet .bio-figure,.weekly-booklet .limb-figure,.weekly-booklet .va-card{break-inside:avoid;page-break-inside:avoid}
+.weekly-booklet .bio-mark{font-weight:bold;color:var(--muted,#52666a)}
+.weekly-booklet .bio-warning{border-left:3px solid #b97918;padding-left:.65em}
+.weekly-booklet .bio-equation{background:#ecf4fb;color:#17436e}
+@media print{
+ body.ibstudy-print-booklet{background:#fff!important;color:#111!important;margin:0!important;padding:0!important;overflow:visible!important;color-scheme:light}
+ body.ibstudy-print-booklet #shell,body.ibstudy-print-booklet #app>:not(#studyLayout),body.ibstudy-print-booklet #studyLayout>:not(#weeklyStudyBooklet),.booklet-controls{display:none!important}
+ body.ibstudy-print-booklet #app,body.ibstudy-print-booklet #studyLayout{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important}
+ .weekly-booklet{--ink:#172d3c;--muted:#435965;--surface:#fff;--soft:#e4edf1;--line:#c3d0d7;color:#172d3c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .weekly-booklet .va-card{--va-blue:#1b5ba4!important;--va-blue-bg:#eaf3fc!important;--va-green:#26794f!important;--va-green-bg:#e7f5ed!important;--va-amber:#a75b18!important;--va-amber-bg:#fff2db!important}
+ .weekly-booklet .va-matrix thead th{color:#fff!important}
+ .weekly-booklet h1,.weekly-booklet h2,.weekly-booklet h3,.weekly-booklet h4{color:#17436e!important;break-after:avoid;page-break-after:avoid}
+ .weekly-booklet .bio-term,.weekly-booklet .study-notes .note-key{color:#11624f!important;background:#e2f2ec!important}
+ .weekly-booklet .bio-formula,.weekly-booklet .bio-example,.weekly-booklet .bio-warning{break-inside:avoid;page-break-inside:avoid}
+ .weekly-booklet .bio-print .bio-section{border-color:#c3d0d7}
+ .weekly-booklet .hint{color:#435965;font-size:.88em}
+}
