@@ -473,3 +473,14 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
 .bio-revision .bio-external summary{color:var(--bio-blue)}
 .bio-revision .bio-marking li{padding-left:.12em}
 @media print{.bio-marking{border-left:2px solid #666;padding:.4em .6em}.bio-mark{font-weight:bold}.bio-warning{border-left:2px solid #777;padding:.4em .6em}}
+
+/* Assessment controls: readable on phone and tablet, color plus text feedback. */
+.bio-options{display:grid;gap:.65em;margin:.8em 0}
+.bio-revision .bio-option{text-align:left;white-space:normal;justify-content:flex-start;line-height:1.45;overflow-wrap:anywhere;padding:.8em}
+.bio-revision .bio-option.selected{border:2px solid var(--bio-blue);background:var(--bio-blue-bg);color:var(--ink)}
+.bio-revision .bio-option.correct{background:var(--bio-green-bg);color:var(--bio-green);border:2px solid var(--bio-green);opacity:1}
+.bio-revision .bio-option.incorrect{background:var(--bio-warn-bg);color:var(--bio-warn);border:2px solid var(--bio-warn);opacity:1}
+.bio-revision .bio-option:disabled{opacity:.8}.bio-revision .bio-option.correct:disabled,.bio-revision .bio-option.incorrect:disabled{opacity:1}
+.bio-quiz-nav{margin:1em 0;gap:.6em}.bio-quiz-nav .button{flex:1}
+.bio-timer{background:var(--bio-blue-bg);color:var(--bio-blue);border-radius:.5em;padding:.35em .7em;font-variant-numeric:tabular-nums}
+.bio-review-panel .study-meter{margin:.8em 0}

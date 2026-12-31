@@ -1422,3 +1422,71 @@ const BiologyOfficialPapers = [
  ["May 2025 Biology HL Paper 1B","https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides-documents/hl-sample-exam-paper-1b--biology.pdf"],
  ["Official Paper 2 sample marking scheme","https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/subject-guides-documents/hl-mark-scheme-paper-2--biology.pdf"]
 ];
+
+/* Original interactive MCQs: stable IDs are lesson ID + numbered question.
+   The correct option index is zero-based. Never reorder published records. */
+const BiologyMCQ = {
+ "bio-l01":[
+ ["Which statement describes evolution?",["A change in allele frequencies in a population over generations","An individual's growth during life","Learning a new behaviour","Seasonal changes in body mass"],0,"Evolution is inherited population change across generations, not individual development."],
+ ["Which pair is homologous?",["A butterfly wing and bird wing as flight surfaces","A dolphin flipper and human forearm","A fish fin and squid tentacle","A plant thorn and animal claw"],1,"The mammalian forelimbs share underlying bones inherited from a common ancestor."],
+ ["Which is a prezygotic barrier?",["Sterility of an adult hybrid","Death of hybrid offspring after fertilization","Different breeding seasons","Reduced fertility of hybrid gametes"],2,"Temporal isolation prevents mating and fertilization before a zygote forms."],
+ ["What first separates gene pools in allopatric speciation?",["Identical mutation rates","Greater interbreeding","Identical selective pressures","A geographical barrier"],3,"A physical barrier can reduce migration and hence gene flow."],
+ ["Which evidence most strongly supports biological speciation?",["A change in colour alone","Persistent inability to produce fertile offspring together","Different body mass means","Different habitats alone"],1,"Reproductive isolation is the key under the biological species concept."]
+ ],
+ "bio-l02":[
+ ["What causes natural selection?",["Differences in survival and reproduction linked to heritable variation","A need for a helpful mutation","Equal reproduction by all genotypes","Individuals choosing new alleles"],0,"Variation must affect reproductive success and be inherited for selection to change the gene pool."],
+ ["Which describes genetic drift?",["Selection for the most useful trait","Chance changes in allele frequencies, especially in small populations","Migration between populations","An increase in mutation rate only"],1,"Drift is stochastic; it does not necessarily favour adaptive alleles."],
+ ["If p = 0.8 in a two-allele model, what is q?",["0.64","0.40","0.20","0.04"],2,"p + q = 1, so 1 − 0.8 = 0.2."],
+ ["Which pattern favours both extreme phenotypes over intermediate ones?",["Directional selection","Stabilizing selection","Random mating","Disruptive selection"],3,"Disruptive selection favours phenotypes at both ends of the distribution."],
+ ["Under Hardy–Weinberg equilibrium, if q = 0.3, what is the expected frequency of aa?",["0.09","0.30","0.42","0.49"],0,"q² = 0.3 × 0.3 = 0.09."]
+ ],
+ "bio-l03":[
+ ["What is a genotype?",["The observed characteristic","The allele combination at a locus or loci","Only recessive characteristics","The environmental effect alone"],1,"Genotype is the inherited allele combination; phenotype is the observable characteristic."],
+ ["In Aa × Aa, what is the expected fraction of AA offspring?",["1/2","3/4","1/4","All"],2,"The Punnett outcomes are AA, Aa, Aa and aa; one in four is AA."],
+ ["What does the principle of segregation describe?",["Both alleles stay together in every gamete","Gametes have duplicate chromosome sets","All genes are linked","The two alleles of a gene separate during gamete formation"],3,"Meiosis separates homologous chromosomes, yielding one allele per locus in a gamete."],
+ ["Which cross tests whether a dominant-phenotype individual is AA or Aa?",["Cross with aa","Cross with AA","Cross only with a dominant-phenotype individual of unknown genotype","Self-cross with an unrelated species"],0,"A homozygous recessive tester reveals whether the other parent contributes a recessive allele."],
+ ["Two parents are Aa. What is the probability of two independent offspring both being aa?",["1/4","1/16","1/8","1/2"],1,"Multiply independent probabilities: 1/4 × 1/4 = 1/16."]
+ ],
+ "bio-l04":[
+ ["Which locus arrangement is most likely to show linkage?",["Two genes on different chromosomes","Alleles on different organisms","Two nearby loci on the same chromosome","Two different alleles at unrelated loci on different chromosomes"],2,"Physical proximity on a chromosome reduces the chance a crossover separates loci."],
+ ["AaBb × aabb with independently assorting genes gives which expected phenotypic ratio under complete dominance?",["9:3:3:1","3:1","1:2:1","1:1:1:1"],3,"The heterozygote produces AB, Ab, aB, ab equally; the tester produces ab only."],
+ ["A test cross yields 30 recombinant offspring among 200 total. What is the recombination frequency?",["15%","30%","60%","6.7%"],0,"30 ÷ 200 × 100 = 15%."],
+ ["What is the expected blood group phenotype of genotype IᴬIᴮ?",["O","AB","A","B"],1,"Iᴬ and Iᴮ are codominant, so both antigens are expressed."],
+ ["A chi-squared test statistic is below the critical value. What is the appropriate conclusion?",["The null hypothesis is proven true","The model is proven false","Fail to reject the null hypothesis at the chosen significance level","The observed and expected values must be identical"],2,"A small test statistic means insufficient evidence to reject the model; it does not prove it."]
+ ],
+ "bio-l05":[
+ ["A base substitution introduces an early stop codon. What is the usual term?",["Synonymous","Inversion","Missense","Nonsense"],3,"A nonsense mutation changes a codon into a premature termination codon."],
+ ["Which change usually causes a frameshift within a coding sequence?",["Deletion of one nucleotide","Substitution of one base","Deletion of three complete bases","A synonymous substitution"],0,"One nucleotide is not a multiple of three, so the reading frame shifts."],
+ ["Which mutation is most likely to be passed to offspring through sexual reproduction?",["A mutation in a skin cell","A mutation in a gamete","A mutation in a mature red blood cell","A mutation confined to a liver cell"],1,"Gamete DNA can be inherited by the zygote; ordinary somatic changes are not transmitted this way."],
+ ["What is the direct consequence of a missense mutation?",["It always stops transcription","It necessarily changes chromosome number","It changes an encoded amino acid","It always eliminates enzyme activity"],2,"A missense codon encodes a different amino acid; the functional effect depends on context."],
+ ["Which explains why a synonymous substitution may have no effect on amino acid sequence?",["Every amino acid has one codon","RNA contains no sequence information","Mutations never affect translation","The genetic code is degenerate"],3,"Several codons may specify the same amino acid."]
+ ],
+ "bio-l06":[
+ ["Which component directs classical CRISPR-Cas9 to a complementary target sequence?",["Guide RNA","Ribosome","DNA ligase alone","ATP synthase"],0,"Guide RNA contributes sequence specificity through base pairing."],
+ ["What does Cas9 do in the standard programmable nuclease system?",["Translates mRNA","Cuts DNA at a suitably recognized target","Duplicates every chromosome","Synthesizes a protein"],1,"Cas9 is a nuclease; cellular repair can produce different outcomes after cleavage."],
+ ["Which result most directly confirms a targeted sequence change?",["A cell looks larger","The culture grows faster","Sequencing identifies the intended DNA change","A microscope image shows a nucleus"],2,"Sequence-level evidence checks whether the desired change actually occurred."],
+ ["Why include an unedited control?",["It guarantees no experimental errors","It supplies a new mutation","It ensures every cell is identical","It provides a baseline for comparing phenotype"],3,"Controls help distinguish effects of editing from baseline variation."],
+ ["Which limitation makes a knockout phenotype difficult to interpret?",["Other genes may compensate","All genes have only one function","A knockout can never affect a phenotype","The genome no longer contains DNA"],0,"Redundancy or compensatory pathways can mask the usual role of a gene."]
+ ],
+ "bio-l07":[
+ ["What directly controls whether many eukaryotic genes are transcribed?",["The number of ribosomes only","Transcription factors and chromatin accessibility","The number of amino acids in water","The cell membrane only"],1,"Regulatory proteins and accessible DNA influence transcription initiation."],
+ ["Which example is epigenetic regulation?",["Replacement of a base by another base","Deletion of a chromosome","DNA methylation affecting transcription","Insertion of a nucleotide"],2,"Methylation can affect gene expression without changing the underlying base sequence."],
+ ["Which protein products can differ between two differentiated cells sharing the same genome?",["None","Only products encoded by mitochondrial DNA","Only enzymes","Many proteins because different genes are expressed"],3,"Tissue-specific expression produces different protein profiles."],
+ ["What can histone acetylation often promote?",["More accessible chromatin","Permanent deletion of genes","RNA translation in the nucleus","A changed genetic code"],0,"Acetylation is often associated with more open chromatin and increased transcriptional accessibility."],
+ ["Which statement about promoter methylation is most accurate?",["It always increases expression","It can be associated with reduced transcription, depending on context","It always changes the DNA base sequence","It can never be inherited through cell division"],1,"Promoter methylation often correlates with repression, but effects depend on context."]
+ ],
+ "bio-l08":[
+ ["What is an independent variable?",["A variable measured as an outcome","A factor kept constant","The factor deliberately varied","A random error"],2,"The independent variable is deliberately manipulated or chosen."],
+ ["A sample has values 6, 8, 10. What is its arithmetic mean?",["6","10","24","8"],3,"(6 + 8 + 10) ÷ 3 = 8."],
+ ["Which most improves the precision of an estimated population mean?",["More independent representative observations","Removing inconvenient results","Using only one observation","Rounding all values to whole numbers"],0,"Larger representative samples reduce sampling uncertainty in estimates."],
+ ["A correlation between temperature and enzyme activity proves what?",["Temperature is the only causal factor","An association exists in the measured data, not necessarily causation","No relationship can exist","All enzymes respond identically"],1,"Correlation alone cannot establish causation; controlled evidence is required."],
+ ["Which is an appropriate graph for relating enzyme activity to a series of numerical temperatures?",["A pie chart of sample names","A labelled drawing of an enzyme only","A scatter or line plot with temperature on the x-axis","A list of temperatures with no activity values"],2,"Numerical ordered temperatures and measured activities are suited to a plot with labelled axes and units."]
+ ],
+ "bio-l09":[
+ ["Which process directly generates new alleles?",["Independent assortment alone","Fertilization alone","Migration alone","Mutation"],3,"Mutations change DNA sequence and may generate new alleles; other processes redistribute alleles."],
+ ["Which statement connects molecular variation to natural selection?",["A heritable sequence variant may affect phenotype and reproductive success","A mutation always improves fitness","Selection changes DNA as soon as the environment changes","Acquired traits are always inherited"],0,"Selection can change inherited variant frequencies when phenotypes affect reproduction."],
+ ["If p = 0.7 and q = 0.3, what is expected 2pq?",["0.21","0.42","0.49","0.09"],1,"2 × 0.7 × 0.3 = 0.42."],
+ ["A new species under the biological species concept requires which key evidence?",["A different average body size","Different environmental temperatures","Reproductive isolation from the ancestral population","Identical allele frequencies"],2,"Divergence alone is insufficient; reproductive isolation is the central criterion."],
+ ["A knockout reduces mean enzyme activity. What would strengthen the conclusion that the intended gene causes the change?",["Ignore control data","Use only one edited cell","Change the assay for each sample","Confirm edits independently and restore the gene function in a rescue experiment"],3,"Independent verification and rescue help establish causal attribution."]
+ ]
+};

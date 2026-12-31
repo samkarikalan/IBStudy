@@ -440,13 +440,102 @@ const Study=(()=>{
   const body='<p class="hint">'+esc(description)+'</p>'+links.map(([name,url])=>'<div class="pack-source"><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(name)+'</a>'+(printed?'<p>'+esc(url)+'</p>':'')+'</div>').join('');
   return printed?'<h3>'+title+'</h3>'+body:'<details class="lesson-reference bio-full-notes bio-external"><summary>'+title+'</summary>'+body+'</details>';
  }
+ // Biology interactive assessment: no duplicate progress store. All finished attempts
+ // use the existing private study.json topics/attempts structure.
+ let bioRun=null,bioClock=null;
+ const bioQuestions=()=>typeof BiologyMCQ==='undefined'?[]:Object.entries(BiologyMCQ).flatMap(([lesson,qs])=>qs.map(([question,options,correct,explanation],i)=>({id:lesson+'-mcq'+(i+1),lesson,question,options,correct,explanation})));
+ const bioAttemptKey='bio:quiz:mcq-v1';
+ const bioAttempts=()=>((data?.topics?.[bioAttemptKey]?.attempts)||[]).filter(a=>a.quizVersion===1&&Array.isArray(a.quizAnswers)).slice().sort((a,b)=>a.recordedAt.localeCompare(b.recordedAt));
+ function bioStats(){
+  const questions=bioQuestions(),byId=new Map(questions.map(q=>[q.id,q])),stats={};
+  for(const a of bioAttempts())for(const row of a.quizAnswers){
+   const q=byId.get(row.id);if(!q||!(row.choice===null||(Number.isInteger(row.choice)&&row.choice>=0&&row.choice<q.options.length)))continue;
+   const correct=row.choice===q.correct,s=stats[q.id]||{attempts:0,errors:0,stage:0,due:null,lastDate:null,lastChoice:null};
+   s.attempts++;s.lastChoice=row.choice;s.correct=correct;s.lastDate=a.date;
+   if(!correct){s.errors++;s.lastWrongChoice=row.choice;s.stage=0;s.due=addDate(a.date,1)}
+   else if(s.errors&&s.due&&a.date>=s.due){s.stage++;s.due=s.stage>=4?null:addDate(a.date,[1,3,7,14][s.stage])}
+   stats[q.id]=s;
+  }
+  return stats;
+ }
+ function bioDue(stats=bioStats()){return bioQuestions().filter(q=>stats[q.id]?.due&&stats[q.id].due<=localDate())}
+ function bioReviewPanel(p){
+  if(subjectId!=='bio'||!bioQuestions().length)return '';
+  const stats=bioStats(),all=bioQuestions(),missed=all.filter(q=>stats[q.id]?.errors),due=bioDue(stats),weak=p.lessons.map(l=>{const qs=all.filter(q=>q.lesson===l.id),tested=qs.filter(q=>stats[q.id]);return {lesson:l,count:qs.length,tested:tested.length,score:tested.filter(q=>stats[q.id].correct).length}}),tested=weak.filter(x=>x.tested).sort((a,b)=>a.score/a.tested-b.score/b.tested||b.tested-a.tested);
+  return '<section class="card bio-revision bio-review-panel"><h3>Exam preparation</h3><p class="hint">Latest answers per question · practice evidence, not IB grades or complete syllabus mastery.</p>'+weak.map(x=>bar(x.lesson.title,x.tested?pct(x.score/x.tested*100):null,x.tested?x.score+'/'+x.tested+' correct · '+x.tested+'/'+x.count+' questions attempted':'Not tested','study-mastery')).join('')+(tested.length?'<div class="bio-warning"><strong>Review priority</strong><p>'+esc(tested[0].score===tested[0].tested?'All attempted questions are correct; try untested lessons and scheduled reviews.':tested[0].lesson.title)+'</p></div>':'')+'<div class="bio-section"><h3>Mistake notebook</h3><p>'+missed.length+' missed questions · '+due.length+' due for revision</p><p class="hint">A missed answer is scheduled for tomorrow. Correct due reviews are spaced 3, 7 and 14 days apart; a new error resets the sequence.</p>'+(due.length?'<button class="button full" data-study-action="bio-quiz-start" data-pack-id="review">Review due questions ('+due.length+')</button>':'')+(missed.length?'<details class="study-answer"><summary>Review mistake history ('+missed.length+')</summary>'+missed.map(q=>{const m=stats[q.id];return '<div class="bio-question"><p><strong>'+esc(q.question)+'</strong></p><p class="hint">'+m.errors+' missed · '+(m.due?'Next review '+esc(dateLabel(m.due)):'Spaced reviews complete')+'</p><details class="study-answer"><summary>Show correct answer</summary><div class="bio-marking"><p>Last missed answer: '+esc(m.lastWrongChoice==null?'Unanswered':q.options[m.lastWrongChoice])+'</p><strong>'+esc(q.options[q.correct])+'</strong><p>'+esc(q.explanation)+'</p></div></details></div>'}).join('')+'</details>':'<p class="hint">Incorrect and unanswered submitted quiz questions will appear here.</p>')+'</div><div class="bio-section"><h3>Timed mixed mock</h3>'+plot(bioAttempts().filter(a=>a.quizMode==='mock').slice(-10).map(a=>({label:dateLabel(a.date),value:pct(a.score/a.max*100)})),100,null,'Timed mixed mock results')+'<p>27 original multiple-choice questions · 30 minutes · 3 per prepared lesson.</p><p class="hint">Paper 1A-style practice, not a full official paper. Answers are hidden until submission.</p><button class="button full" data-study-action="bio-quiz-start" data-pack-id="mock">Start timed mock</button></div></section>';
+ }
+ function bioStopClock(){if(bioClock!==null){clearInterval(bioClock);bioClock=null}}
+ function bioReset(){bioStopClock();bioRun=null}
+ function bioTimeText(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+ function bioTick(){
+  if(!bioRun||bioRun.phase!=='questions'||view!=='pack-quiz'||page!=='study'){bioStopClock();return}
+  const left=bioRun.deadline-Date.now(),el=document.getElementById('bioQuizTimer');if(el)el.textContent=bioTimeText(left);
+  if(left<=0)bioFinish(true);
+ }
+ function bioStart(id){
+  const all=bioQuestions();if(subjectId!=='bio'||!all.length)return;
+  let mode=id==='mock'?'mock':id==='review'?'review':'chapter',qs=mode==='review'?bioDue():mode==='mock'?[]:all.filter(q=>q.lesson===id);
+  // Rotate the selected questions by completed mock count. Keep question IDs stable.
+  if(mode==='mock'){const step=bioAttempts().filter(a=>a.quizMode==='mock').length;qs=Object.keys(BiologyMCQ).flatMap(lesson=>{const a=all.filter(q=>q.lesson===lesson);return Array.from({length:3},(_,i)=>a[(step+i)%a.length])});}
+  if(!qs.length){status('No questions currently due.');return}
+  bioReset();bioRun={mode,questions:qs,index:0,answers:{},phase:'questions',started:Date.now(),deadline:mode==='mock'?Date.now()+30*60000:null,attempt:null,saved:false};
+  packGo('pack-quiz',id);if(bioRun.deadline)bioClock=setInterval(bioTick,250);
+ }
+ function bioQuizPage(){
+  const r=bioRun;if(!r)return '<div class="card">No active quiz. Go back to the lesson or progress page.</div>';
+  const label=r.mode==='mock'?'Timed mixed mock':r.mode==='review'?'Spaced revision':'Chapter quiz';
+  if(r.phase==='result'){
+   const a=r.attempt;return '<section class="card bio-revision"><h2>'+label+' result</h2><div class="study-mark"><span class="big">'+a.score+'/'+a.max+'</span><span class="hint">'+pct(a.score/a.max*100)+'% · '+Math.ceil(a.elapsedSeconds/60)+' min</span></div><p class="hint">'+(a.timedOut?'Time expired. ':'')+(r.saved?'Saved to private GitHub.':'Not yet saved to private GitHub.')+' Practice score only.</p>'+(!r.saved?'<button class="button full" data-study-action="bio-quiz-save">Save results / retry</button>':'')+r.questions.map((q,i)=>{const chosen=r.answers[q.id],correct=chosen===q.correct;return '<div class="bio-question"><p><strong>'+esc((i+1)+'. '+q.question)+'</strong></p><div class="'+(correct?'bio-marking':'bio-warning')+'"><strong>'+(correct?'Correct':chosen==null?'Unanswered':'Incorrect')+'</strong><p>Your answer: '+esc(chosen==null?'Not answered':q.options[chosen])+'</p><p>Correct answer: '+esc(q.options[q.correct])+'</p><p>'+esc(q.explanation)+'</p></div></div>'}).join('')+'<button class="button secondary full" data-study-action="bio-quiz-exit">'+(r.saved?'Done':'Return without saving')+'</button></section>';
+  }
+  const q=r.questions[r.index],choice=r.answers[q.id],answered=Object.keys(r.answers).length,feedback=r.mode!=='mock'&&choice!==undefined;
+  return '<section class="card bio-revision"><h2>'+label+'</h2><div class="row"><strong>Question '+(r.index+1)+' of '+r.questions.length+'</strong>'+(r.deadline?'<strong id="bioQuizTimer" class="bio-timer" role="timer">'+bioTimeText(r.deadline-Date.now())+'</strong>':'')+'</div>'+bar('Answered',pct(answered/r.questions.length*100),answered+' of '+r.questions.length)+'<h3>'+esc(q.question)+'</h3><div class="bio-options">'+q.options.map((o,i)=>'<button class="button secondary full bio-option '+(choice===i?'selected ':'')+(feedback?(i===q.correct?'correct':choice===i?'incorrect':''):'')+'" data-study-action="bio-quiz-answer" data-choice="'+i+'" aria-pressed="'+(choice===i)+'" '+(feedback?'disabled':'')+'><strong>'+String.fromCharCode(65+i)+'.</strong> '+esc(o)+'</button>').join('')+'</div>'+(feedback?'<div class="'+(choice===q.correct?'bio-marking':'bio-warning')+'"><strong>'+(choice===q.correct?'Correct':'Not quite')+'</strong><p>'+esc(q.explanation)+'</p></div>':'')+'<div class="row bio-quiz-nav"><button class="button secondary" data-study-action="bio-quiz-prev" '+(r.index===0?'disabled':'')+'>Previous</button><button class="button secondary" data-study-action="bio-quiz-next" '+(r.index===r.questions.length-1?'disabled':'')+'>Next</button></div><button class="button full" data-study-action="bio-quiz-submit">Submit answers</button><p class="hint">'+(r.mode==='mock'?'Time continues if you switch apps. The timed attempt ends when time expires. ':'Answers are scored automatically. ')+'Finish and save before closing the app; unfinished attempts are not stored.</p></section>';
+ }
+ function bioSave(){
+  const r=bioRun;if(!r||!r.attempt||r.saved||busy)return;
+  const next=copy(data),record=copy(next.topics[bioAttemptKey]||{status:'not-started',attempts:[],note:''});
+  if(!record.attempts.some(a=>a.id===r.attempt.id))record.attempts.push(r.attempt);
+  record.status='practiced';record.updatedAt=r.attempt.recordedAt;next.topics[bioAttemptKey]=record;
+  commit(next,()=>{if(bioRun===r)r.saved=true});
+ }
+ function bioFinish(timedOut=false){
+  const r=bioRun;if(!r||r.phase!=='questions')return;
+  if(r.deadline&&Date.now()>=r.deadline)timedOut=true;
+  bioStopClock();
+  const quizAnswers=r.questions.map(q=>({id:q.id,choice:r.answers[q.id]??null}));
+  r.attempt={id:uniqueID(),date:localDate(),recordedAt:new Date().toISOString(),score:r.questions.filter(q=>r.answers[q.id]===q.correct).length,max:r.questions.length,termId:recordTerm(),scoreSource:'Auto-marked MCQ',quizVersion:1,quizMode:r.mode,quizAnswers,elapsedSeconds:Math.max(0,Math.round((Math.min(Date.now(),r.deadline??Infinity)-r.started)/1000)),timedOut};
+  r.phase='result';repaint();bioSave();
+ }
+ function bioExit(){
+  if(busy)return true;
+  if(bioRun&&(!bioRun.saved)&&typeof window.confirm==='function'&&!window.confirm('Leave without saving this attempt?'))return true;
+  bioReset();const last=packTrail.pop();view=last?.view||'subject-progress';packId=last?.id||'';repaint();return true;
+ }
+ function bioClick(action,b){
+  if(action==='bio-quiz-start'){bioStart(b.dataset.packId||'');return}
+  if(view!=='pack-quiz'||!bioRun)return;
+  const r=bioRun;
+  if(action==='bio-quiz-exit'){bioExit();return}
+  if(action==='bio-quiz-save'){bioSave();return}
+  if(r.phase!=='questions')return;
+  if(r.deadline&&Date.now()>=r.deadline){bioFinish(true);return}
+  if(action==='bio-quiz-answer'){
+   const q=r.questions[r.index],v=Number(b.dataset.choice);
+   if(Number.isInteger(v)&&v>=0&&v<q.options.length&&(r.mode==='mock'||r.answers[q.id]===undefined)){r.answers[q.id]=v;repaint()}
+  }else if(action==='bio-quiz-next'&&r.index<r.questions.length-1){r.index++;repaint()}
+  else if(action==='bio-quiz-prev'&&r.index>0){r.index--;repaint()}
+  else if(action==='bio-quiz-submit'){
+   if(Object.keys(r.answers).length<r.questions.length&&typeof window.confirm==='function'&&!window.confirm('Submit with unanswered questions? They will count as missed.'))return;
+   bioFinish();
+  }
+ }
+
  function biologyLessonPage(p,item,hero,rawRef,w){
   const objectives='<section class="card lesson-objectives"><h3>Learning objectives</h3><ul>'+item.objectives.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>';
   const detailed='<details class="lesson-reference bio-full-notes"><summary>Full detailed study notes</summary>'+studyNotesHTML(p,item,false,true)+'</details>';
   const study=biologyRevisionHTML(item,false,'study',detailed+bioLearningLinks(item,'video'));
   const resources=sourceList(p.resources.filter(x=>item.resourceIds.includes(x.id)));
   const reading='<section class="card lesson-reading">'+lessonReading(item,rawRef)+'<button class="button secondary full" data-study-action="lesson-books">Subject textbooks & resources</button>'+(resources?'<details class="lesson-reference bio-full-notes"><summary>Related learning resources</summary>'+resources+'</details>':'')+'</section>';
-  const practice='<section class="card bio-revision"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+biologyRevisionHTML(item,false,'recall')+bioTraining(item)+bioLearningLinks(item,'papers')+'</section>';
+  const practice='<section class="card bio-revision"><h3>Practice exercises</h3>'+item.exercises.map((x,i)=>'<div class="pack-source"><strong>'+esc((i+1)+'. '+x.q)+'</strong>'+answer(x.answer)+'</div>').join('')+biologyRevisionHTML(item,false,'recall')+bioTraining(item)+bioLearningLinks(item,'papers')+(bioQuestions().some(q=>q.lesson===item.id)?'<div class="bio-section"><h3>Interactive chapter test</h3><p class="hint">5 questions · instant feedback and automatic mistake tracking.</p><button class="button full" data-study-action="bio-quiz-start" data-pack-id="'+esc(item.id)+'">Start chapter quiz</button></div>':'')+'</section>';
   const conclusion=(item.notes||[]).find(x=>/^Conclusion:\s*/i.test(x));
   const exam='<section class="card bio-revision bio-exam"><h3>Exam tips &amp; key takeaways</h3>'+biologyRevisionHTML(item,false,'exam')+(w?.examTips?.length?'<ul>'+w.examTips.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(conclusion?'<div class="bio-example"><strong>Key takeaway</strong><p>'+esc(conclusion.replace(/^Conclusion:\s*/i,''))+'</p></div>':'')+'</section>';
   return '<article class="visual-lesson">'+hero+objectives+study+reading+practice+exam+(plannerAtTask()?'':'<div class="lesson-completion">'+packCompletion(item)+'</div>')+'</article>';
@@ -500,7 +589,7 @@ const Study=(()=>{
    }
    html+='<p class="hint">Practice percentages, not official IB grades.</p></div>';
   }
-  return html+markChart(subjectId);
+  return html+bioReviewPanel(p)+markChart(subjectId);
  }
 
  const bookletStyle=".weekly-booklet{padding:18px;background:var(--surface,#fff);color:var(--ink,#162d33);border:1px solid var(--line,#dce6e4);border-radius:12px;overflow-wrap:anywhere}.weekly-booklet h1{font-size:1.52em;line-height:1.18;letter-spacing:-.02em;margin:8px 0}.weekly-booklet h2{font-size:1.22em;line-height:1.25;margin:1.3em 0 .5em;padding-bottom:.35em;border-bottom:1px solid var(--line,#dce6e4)}.weekly-booklet h3{font-size:1.07em;line-height:1.35;margin:1em 0 .35em}.weekly-booklet p{margin:.4em 0 .7em;white-space:pre-wrap}.weekly-booklet ul,.weekly-booklet ol{padding-left:1.35em;margin:.4em 0 .8em}.weekly-booklet li{margin:.25em 0}.weekly-booklet .bk-meta{font-size:.88em;color:var(--muted,#52666a)}.weekly-booklet .bk-vocab{padding:.6em 0;border-bottom:1px solid var(--line,#dce6e4)}.weekly-booklet .bk-vocab p{margin:.25em 0}.weekly-booklet .bk-passage{white-space:pre-wrap;border-left:3px solid var(--line,#dce6e4);padding:.5em .9em;margin:.6em 0}.weekly-booklet .bk-lines{height:2.9em;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.45em - 1px),var(--line,#b7c4c6) calc(1.45em - 1px),var(--line,#b7c4c6) 1.45em);margin:.5em 0 1em}.weekly-booklet a{color:inherit;overflow-wrap:anywhere}.weekly-booklet .bk-source{font-size:.86em;margin:.5em 0}.weekly-booklet .bk-end{font-size:.8em;margin-top:1.5em;color:var(--muted,#52666a)}.booklet-controls .button+.button{margin-top:10px}\n@page{size:A4 portrait;margin:15mm 14mm}\n@media print{body:has(#weeklyStudyBooklet){background:#fff!important;color:#111!important;margin:0!important;padding:0!important;overflow:visible!important;color-scheme:light}body:has(#weeklyStudyBooklet) #shell,body:has(#weeklyStudyBooklet) #app>:not(#studyLayout),body:has(#weeklyStudyBooklet) #studyLayout>:not(#weeklyStudyBooklet),.booklet-controls{display:none!important}body:has(#weeklyStudyBooklet) #app,body:has(#weeklyStudyBooklet) #studyLayout{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important}.weekly-booklet{--line:#bbb;--muted:#444;--ink:#111;--surface:#fff;background:#fff!important;color:#111!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;max-width:none!important;font:11pt/1.43 Arial,sans-serif!important}.weekly-booklet h1{font-size:22pt}.weekly-booklet h2{font-size:15pt}.weekly-booklet h3{font-size:12pt}.weekly-booklet h1,.weekly-booklet h2,.weekly-booklet h3{break-after:avoid;page-break-after:avoid}.weekly-booklet .bk-vocab,.weekly-booklet .bk-exercise,.weekly-booklet .bk-answer{break-inside:avoid;page-break-inside:avoid}.weekly-booklet .bk-answerkey{break-before:page;page-break-before:always}.weekly-booklet .bk-lines{background:none;border-bottom:1px solid #aaa;height:2.9em;position:relative}.weekly-booklet .bk-lines:before{content:\"\";position:absolute;top:50%;left:0;right:0;border-top:1px solid #aaa}.weekly-booklet p,.weekly-booklet li{orphans:2;widows:2}.weekly-booklet a{color:#111!important;text-decoration:none}}";
@@ -563,6 +652,7 @@ const Study=(()=>{
  function packScreen(){
   const p=pack();if(!p)return '<div class="card">Study materials are unavailable. Go back and reload study data.</div>';
   const item=packItem(packId);
+  if(view==='pack-quiz')return bioQuizPage();
   if(view==='pack-home'||view==='pack-weeks'){
    const n=p.lessons.filter(x=>done(x.id)).length,weeks=p.studyPlan.weeks,week=weeks.slice().reverse().find(w=>w.start<=localDate())||weeks[0],extra=packExtra(p);
    return '<div class="card"><h2>'+esc(p.subject)+'</h2>'+bar('Lessons completed',p.lessons.length?pct(n/p.lessons.length*100):0,n+' of '+p.lessons.length)+'<p class="hint">Suggested revision plan · confirm term content with GIIS.</p></div><div class="module-list">'+weeks.map((w,i)=>{const ids=[...(w.lessonIds||[]),...(w.practiceIds||[])],completed=ids.filter(done).length,current=week?.start===w.start;return packButton(w.focus,'Week '+(i+1)+' · '+dateLabel(w.start)+(current?(w.start>localDate()?' · Coming up':' · Current week'):'')+(ids.length?' · '+completed+'/'+ids.length+' complete':''),'pack-week',w.start)}).join('')+'</div>'+(extra.length?'<div class="card">'+packRow('Extra revision',extra.length+' additional materials not scheduled in a week','pack-extra')+'</div>':'');
@@ -727,10 +817,11 @@ const Study=(()=>{
   }catch(e){if(g===epoch){data=null;error=e.message||'Could not load study data.'}}
   finally{if(g===epoch){loading=false;repaint()}}
  }
- function reset(){topicParent='subject-all';formReturn='home';semesterChoice=null;plannerWeek='';plannerRun=null;plannerSubjectId='';epoch++;catalog=null;materials=null;materialsError='';books=null;booksError='';readings=null;readingsError='';termSettingsOpen=false;packId='';packTrail=[];data=null;loading=false;busy=false;error='';view='home';mode='giis';termId='';subjectId='';topicId='';pendingRecordId=null}
+ function reset(){bioReset();topicParent='subject-all';formReturn='home';semesterChoice=null;plannerWeek='';plannerRun=null;plannerSubjectId='';epoch++;catalog=null;materials=null;materialsError='';books=null;booksError='';readings=null;readingsError='';termSettingsOpen=false;packId='';packTrail=[];data=null;loading=false;busy=false;error='';view='home';mode='giis';termId='';subjectId='';topicId='';pendingRecordId=null}
  function back(){
   if(busy)return true;
   if(view==='home')return false;
+  if(view==='pack-quiz')return bioExit();
   if(view==='linked-books'){view=booksReturn;repaint();return true}
   if(view==='planner-finish'&&plannerRun){view=plannerRun.returnView;error='';repaint();return true}
   if(plannerAtTask()&&view!=='topic'){if(plannerRun.index>0){plannerRun.index--;plannerOpenTask()}else plannerLeave();return true}
@@ -756,6 +847,7 @@ const Study=(()=>{
   const {studyMode,studySubject,studyTopic,studyAction}=b.dataset;
   if(studyMode===undefined&&studySubject===undefined&&studyTopic===undefined&&studyAction===undefined)return false;
   if(busy)return true;
+  if(studyAction?.startsWith('bio-quiz-')){bioClick(studyAction,b);return true}
   if(studyAction?.startsWith('planner-')){plannerClick(studyAction,b.dataset.plannerId||'');return true}
   if(studyAction?.startsWith('pack-')){
    const p=pack(),id=b.dataset.packId||'';if(!p)return true;
@@ -840,5 +932,5 @@ const Study=(()=>{
   }
   return true;
  }
- return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,openHome:()=>{view='home';packTrail=[];plannerRun=null;},openGIIS:()=>{mode='giis';view='giis-home';packTrail=[];plannerRun=null;},openTermHome:()=>{mode='giis';view='term-home';packTrail=[];plannerRun=null;},title:()=>view==='ib-home'?'IB':view==='giis-home'?'GIIS':view==='term-home'?'Term examination':view==='subject-books'||view==='linked-books'?'Textbooks & resources':view==='subject-progress'?'My progress':view==='subject-all'?'Complete syllabus':view==='subject-semester'?'Term syllabus':view==='planner'?'Weekly study plan':view==='planner-subject-home'?'Subject study plan':view==='planner-by-subject'?plannerLabel(plannerSubjectId):view==='planner-finish'?'Finish study':view==='planner-revision'?'Optional revision':view.startsWith('pack-')?({'pack-home':'Study plan','pack-weeks':'Weekly plan','pack-extra':'Extra revision','pack-week':'Study week','pack-week-print':'Weekly study booklet','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?((subjectId==='jpn'?subjectDef('jpn')?.title:subjectId==='eng'?'English A SL':subjects().find(s=>s.id===subjectId)?.name)||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
+ return {renderPage,enter,reset,back,click,change,submit,isBusy:()=>busy,openHome:()=>{bioReset();view='home';packTrail=[];plannerRun=null;},openGIIS:()=>{bioReset();mode='giis';view='giis-home';packTrail=[];plannerRun=null;},openTermHome:()=>{bioReset();mode='giis';view='term-home';packTrail=[];plannerRun=null;},title:()=>view==='ib-home'?'IB':view==='giis-home'?'GIIS':view==='term-home'?'Term examination':view==='subject-books'||view==='linked-books'?'Textbooks & resources':view==='subject-progress'?'My progress':view==='subject-all'?'Complete syllabus':view==='subject-semester'?'Term syllabus':view==='planner'?'Weekly study plan':view==='planner-subject-home'?'Subject study plan':view==='planner-by-subject'?plannerLabel(plannerSubjectId):view==='planner-finish'?'Finish study':view==='planner-revision'?'Optional revision':view.startsWith('pack-')?({'pack-home':'Study plan','pack-weeks':'Weekly plan','pack-extra':'Extra revision','pack-week':'Study week','pack-week-print':'Weekly study booklet','pack-week-flash':'Vocabulary flashcards','pack-week-tips':'Exam tips','pack-lessons':'Lessons','pack-lesson':'Study lesson','pack-practice':'Practice assessments','pack-practice-one':'Practice','pack-flash':'Flashcards','pack-flash-one':'Flashcard','pack-progress':'Study progress','pack-resources':'Resources','pack-quiz':'Biology assessment'}[view]||'Study plan'):view==='assign'?'Term syllabus':view==='topic'?'Study topic':view==='subject'?((subjectId==='jpn'?subjectDef('jpn')?.title:subjectId==='eng'?'English A SL':subjects().find(s=>s.id===subjectId)?.name)||core().find(s=>s.id===subjectId)?.name||'Subject'):view==='new-term'?'Add school term':view==='link-term'?'Link term marks':'My Study'};
 })();
