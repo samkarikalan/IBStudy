@@ -507,3 +507,5 @@ summary,.finder-summary summary{font-size:var(--type-label);min-height:44px;padd
  .weekly-booklet .bio-print .bio-section{border-color:#c3d0d7}
  .weekly-booklet .hint{color:#435965;font-size:.88em}
 }
+
+.weekly-booklet .particle-box{aspect-ratio:1;border:1px solid #a2b7c6;background:#eaf3fc;border-radius:8px;position:relative;padding:5%;overflow:hidden}.weekly-booklet .particle-box span{position:absolute;width:9%;aspect-ratio:1;transform:translate(-50%,-50%);background:#1b5ba4;border-radius:50%}.weekly-booklet .matter-figure{max-width:420px;break-inside:avoid;page-break-inside:avoid}@supports not (aspect-ratio:1){.weekly-booklet .particle-box{height:100px}.weekly-booklet .particle-box span{height:9%}}
