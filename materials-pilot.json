@@ -3409,7 +3409,7 @@
       ],
       "studyPack": {
         "format": "ibstudy-study-pack-v1",
-        "version": "2026-12-30.1",
+        "version": "2026-12-31.1",
         "subject": "Chemistry HL",
         "reviewed": "2026-12-30",
         "intakeAim": "2028 IB exam preparation; personal target 7/7, not a prediction",
@@ -3421,7 +3421,7 @@
             "Teacher-confirmed GIIS term topics and exam format",
             "Objective-level full coverage, practical skills and scientific investigation"
           ],
-          "note": "IB topic index is the master. Textbook reference: Steve Owen, Chemistry for the IB Diploma, 2nd ed. (Cambridge, 2014; legacy 2016–2022 syllabus). Page references refer to printed pages, not PDF page numbers; use the current guide for requirements. Newer objectives may need current sources."
+          "note": "IB topic index is the master. Textbook references use Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), aligned to the syllabus first assessed in 2025. Printed pages are distinct from PDF page numbers. GIIS term scope remains teacher-confirmed only."
         },
         "assessment": {
           "sourceId": "chem-ib",
@@ -3503,7 +3503,7 @@
               "Convert between Celsius and kelvin and distinguish physical from chemical change."
             ],
             "notes": [
-              "IB S1.1 · Textbook reading (legacy edition): 1.1 pp.1–7. Use current IB guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), S1.1 Introduction to the particulate nature of matter · pp. 2–21. Read the relevant section in your private Drive copy.",
               "Elements contain one type of atom; compounds contain chemically bonded elements in fixed proportions. Mixtures have variable composition. A solution is a homogeneous mixture, whereas a suspension may settle.",
               "Choose separation by a physical difference: filtration separates an insoluble solid, evaporation recovers dissolved solid, recrystallization uses temperature-dependent solubility, distillation exploits boiling-point differences and chromatography exploits unequal attraction to stationary and mobile phases. Solvation surrounds particles with solvent molecules.",
               "Solids have particles vibrating about relatively fixed positions. Liquids retain close particles with changing neighbours. Gases have widely separated particles moving randomly; the space between particles, not their size, changes on expansion.",
@@ -3550,7 +3550,7 @@
               "HL: interpret isotope peaks in mass spectra."
             ],
             "notes": [
-              "IB S1.2 · Textbook reading (legacy edition): 2.1 pp. 56–61; 11.3 pp. 524–535. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), S1.2 The nuclear atom · pp. 22–38. Read the relevant section in your private Drive copy.",
               "The nucleus contains protons (+1, relative mass approximately 1) and neutrons (0, approximately 1). Electrons (−1) have negligible relative mass. Atomic number Z counts protons; mass number A counts protons plus neutrons.",
               "An isotope is distinguished by neutron count, not proton count. Neutral atoms have Z electrons; subtract positive ion charge or add the magnitude of negative charge. Isotopes have nearly identical electron arrangements but different masses.",
               "Relative atomic mass is a weighted average referenced to one twelfth of the mass of carbon-12. Ar = Σ(isotope mass × fractional abundance). Use given precise isotopic masses rather than mass numbers when requested.",
@@ -3597,7 +3597,7 @@
               "HL: explain ionization energy trends and use successive energies to identify valence shells."
             ],
             "notes": [
-              "IB S1.3 · Textbook reading (legacy edition): 2.2 pp. 62–71; 2.3 pp. 72–79; 3.3 pp. 104–109. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), S1.3 Electron configurations · pp. 39–64. Read the relevant section in your private Drive copy.",
               "Electrons occupy quantized energy states. Excitation absorbs energy; transition to a lower state emits a photon. ΔE=hf=hc/λ using h=6.626×10⁻³⁴ J s and c≈3.00×10⁸ m s⁻¹. Shorter wavelength corresponds to higher energy and frequency.",
               "One orbital holds at most two opposite-spin electrons. s, p, d, f subshells contain 1, 3, 5, 7 orbitals respectively. Apply lowest-energy filling and Hund's rule (singly occupy equal-energy orbitals before pairing).",
               "Write subshell configurations in increasing energy order for neutral atoms, including 4s filling before 3d in the simple model. Recognize chromium [Ar]3d⁵4s¹ and copper [Ar]3d¹⁰4s¹. Transition metal cations lose 4s electrons before 3d.",
@@ -3644,7 +3644,7 @@
               "Apply dilution and Avogadro relationships."
             ],
             "notes": [
-              "IB S1.4 · Textbook reading (legacy edition): 1.2 pp. 8–17; 1.3 pp. 18–50. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), S1.4 Counting particles by mass: the mole · pp. 65–96. Read the relevant section in your private Drive copy.",
               "One mole specifies 6.02214076×10²³ elementary entities. State whether these are atoms, molecules, ions or formula units. N=nNA; n=m/M, where m in grams and M in g mol⁻¹.",
               "Relative formula mass adds the relative atomic masses of all atoms in a formula. Molar mass has the same numerical value in g mol⁻¹ but carries units. A mole of CO₂ contains one mole of C atoms and two moles of O atoms.",
               "Empirical formula: convert elemental masses or percentages to moles, divide by smallest amount and obtain the lowest whole-number ratio. Molecular formula equals empirical formula multiplied by an integer M/M(empirical).",
@@ -3691,7 +3691,7 @@
               "Interpret gas graphs and calculate molar mass."
             ],
             "notes": [
-              "IB S1.5 · Textbook reading (legacy edition): 1.3 pp.18–50 (gas volumes and reacting amounts). Use current IB guide and linked supplemental resource for ideal gas laws.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), S1.5 Ideal gases · pp. 97–113. Read the relevant section in your private Drive copy.",
               "An ideal gas model assumes negligible particle volume, no intermolecular attraction, random motion and elastic collisions. Gas pressure is caused by collisions with container walls. Real gases deviate most at high pressure and low temperature.",
               "For a fixed amount of ideal gas, P∝1/V at constant T, V∝T at constant P and P∝T at constant V. Absolute temperature must be in kelvin.",
               "PV=nRT; if using R=8.314 J mol⁻¹ K⁻¹, use pressure Pa and volume m³, or kPa and dm³ (product has joule units). 1 dm³=10⁻³ m³; 1 kPa=1000 Pa.",
@@ -3738,7 +3738,7 @@
               "Distinguish ionic bonding from transfer of electrons."
             ],
             "notes": [
-              "IB S2.1 · Textbook reading (legacy edition): 4.1 pp. 119–124; 5.4 pp. 215–224. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), S2.1 The ionic model · pp. 114–129. Read the relevant section in your private Drive copy.",
               "Metals often form cations by losing electrons; nonmetals form anions by gaining electrons. Common charges can be inferred from valence configurations, but transition metals can have several oxidation states.",
               "Ionic bonding is strong electrostatic attraction between oppositely charged ions. Transfer explains formation of ions; the attraction itself is the bond. An ionic solid is an extended lattice, not a collection of isolated NaCl molecules.",
               "Write smallest integer ratio giving total charge zero, using brackets for multiple polyatomic ions. Examples: Ca²⁺ and NO₃⁻ give Ca(NO₃)₂; Al³⁺ and O²⁻ give Al₂O₃.",
@@ -3785,7 +3785,7 @@
               "HL: use resonance, formal charge, σ/π bonds and hybridization."
             ],
             "notes": [
-              "IB S2.2 · Textbook reading (legacy edition): 4.2–4.4 pp. 125–159; 4.6–4.7 pp. 162–179; 10.1 pp. 422–446. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), S2.2 The covalent model · pp. 130–180. Read the relevant section in your private Drive copy.",
               "Covalent bonds arise from electrostatic attraction between nuclei and shared electron density. Lewis structures count valence electrons, connect atoms, distribute lone pairs, and account for overall charge. In coordinate bonding both shared electrons initially come from one donor.",
               "Use electron domains: 2 linear 180°, 3 trigonal planar 120°, 4 tetrahedral 109.5°. Lone pairs repel more strongly; NH₃ is pyramidal (~107°), H₂O bent (~104.5°). Multiple bonds count as one domain. HL: 5 and 6 domains give trigonal bipyramidal and octahedral electron geometry.",
               "Bond polarity arises from electronegativity difference. Molecular dipole is vector sum: CO₂ has polar bonds but no net dipole; H₂O is polar. Dispersion acts between all particles, dipole–dipole between polar molecules, hydrogen bonding when H bonded to N/O/F interacts with a suitable lone pair.",
@@ -3832,7 +3832,7 @@
               "HL: explain the contribution of delocalized d-electrons."
             ],
             "notes": [
-              "IB S2.3 · Textbook reading (legacy edition): 4.5 pp. 160–161; 3.3 pp. 104–109. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), S2.3 The metallic model · pp. 181–193. Read the relevant section in your private Drive copy.",
               "Metals have positively charged ion cores surrounded by delocalized valence electrons. Metallic bonding is the electrostatic attraction between these positive cores and the electron density spread through the structure.",
               "Mobile electrons respond to potential difference, explaining electrical conductivity in solid metals. Thermal conductivity involves energy transfer through electrons and lattice vibrations.",
               "Metallic bonds are non-directional: layers can shift while attraction persists. This explains malleability (shaping) and ductility (drawing into wire). A metallic lattice may deform instead of cracking.",
@@ -3879,7 +3879,7 @@
               "Distinguish addition and condensation polymerization"
             ],
             "notes": [
-              "IB S2.4 · Textbook reading (legacy edition): Ch. 4 pp.119–184; Ch.10 pp.422–506. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), S2.4 From models to materials · pp. 194–220. Read the relevant section in your private Drive copy.",
               "Bonding is a continuum: electronegativity difference and mean electronegativity distinguish predominantly ionic, covalent and metallic character.",
               "Alloys contain multiple elements including a metal. Different atom sizes disrupt regular layers and can improve hardness, corrosion resistance or other properties.",
               "Addition polymers form when unsaturated monomers open their double bonds without atom loss. Poly(ethene) has repeat unit –CH₂–CH₂–.",
@@ -3928,7 +3928,7 @@
               "Interpret ionization-energy exceptions"
             ],
             "notes": [
-              "IB S3.1 · Textbook reading (legacy edition): Ch. 3 pp.85–118. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), S3.1 The periodic table: classification of elements · pp. 221–262. Read the relevant section in your private Drive copy.",
               "Across a period, proton number increases with broadly similar shielding",
               " effective nuclear attraction increases, radius generally decreases and ionization energy increases.",
               "Down a group, additional shells and shielding dominate: radius increases and first ionization energy generally falls.",
@@ -3977,7 +3977,7 @@
               "Interpret mass, IR and NMR spectra"
             ],
             "notes": [
-              "IB S3.2 · Textbook reading (legacy edition): Ch.10 pp.422–506; Ch.11 pp.507–556. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), S3.2 Functional groups: classification of compounds · pp. 263–306. Read the relevant section in your private Drive copy.",
               "A homologous series shares a functional group and general formula. Adjacent members often differ by CH₂. Identify alkane, alkene, alcohol, aldehyde, ketone, carboxylic acid, ester, amine and halogenoalkane.",
               "Find the appropriate parent chain, number toward the priority functional group or multiple bond and use locants. CH₃CH(OH)CH₂CH₃ is butan-2-ol.",
               "Structural isomers differ in connectivity. E/Z isomers require two different groups on each double-bond carbon. Higher priority is assigned by atomic number at the first point of difference.",
@@ -4024,7 +4024,7 @@
               "Explain measurement errors"
             ],
             "notes": [
-              "IB R1.1 · Textbook reading (legacy edition): Ch.5 pp.185–240. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), R1.1 Measuring enthalpy changes · pp. 307–330. Read the relevant section in your private Drive copy.",
               "System is reacting chemicals, surroundings exchange energy. At constant pressure, enthalpy change corresponds to heat transferred to the system. Negative ΔH is exothermic.",
               "q=mcΔT. Use c=4.18 J g⁻¹ K⁻¹ for water-like solution if justified. ΔT=final−initial. Ideally qreaction=−qsurroundings.",
               "Molar reaction enthalpy is qreaction divided by reaction extent or specified moles. Determine limiting reactant. Convert joules to kilojoules.",
@@ -4071,7 +4071,7 @@
               "Estimate enthalpy from bonds"
             ],
             "notes": [
-              "IB R1.2 · Textbook reading (legacy edition): Ch.5 pp.185–240. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), R1.2 Energy cycles in reactions · pp. 331–359. Read the relevant section in your private Drive copy.",
               "Hess's law: enthalpy is a state function. Reverse an equation and reverse ΔH, scale coefficients and scale ΔH.",
               "Using formation enthalpies ΔHreaction=ΣνΔHf(products)−ΣνΔHf(reactants). Standard elements in reference states have ΔHf°=0.",
               "Formation enthalpy forms one mole of compound from standard-state elements. Fractional coefficients are allowed.",
@@ -4118,7 +4118,7 @@
               "Evaluate environmental trade-offs"
             ],
             "notes": [
-              "IB R1.3 · Textbook reading (legacy edition): Ch.5 pp.185–240; Ch.9 pp.368–421. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), R1.3 Energy from fuels · pp. 360–385. Read the relevant section in your private Drive copy.",
               "Complete combustion of hydrocarbons produces CO₂ and H₂O. Oxygen shortage may give CO or carbon. Balance C then H then O.",
               "Gravimetric energy density in kJ/g equals magnitude of molar combustion enthalpy divided by molar mass in g/mol. Volumetric density additionally needs density.",
               "Fossil carbon resources are finite. Biofuel sustainability depends on feedstock, regrowth, processing, land and fertilizer inputs.",
@@ -4165,7 +4165,7 @@
               "Relate standard Gibbs energy and equilibrium"
             ],
             "notes": [
-              "IB R1.4 · Textbook reading (legacy edition): 5.5 pp.225–234 (HL). Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), R1.4 Entropy and spontaneity (HL only) · pp. 386–405. Read the relevant section in your private Drive copy.",
               "Entropy relates to accessible microscopic arrangements. Gas particles generally have more arrangements than solids. Mixing and increased gas amount frequently raise entropy.",
               "ΔS°=ΣνS°products−ΣνS°reactants. Standard molar entropy of elements is not generally zero.",
               "ΔG=ΔH−TΔS. Use kelvin and consistent units, usually kJ/mol and kJ/mol/K.",
@@ -4212,7 +4212,7 @@
               "Use concentration and gas volumes in reactions"
             ],
             "notes": [
-              "IB R2.1 · Textbook reading (legacy edition): Ch.1 pp.1–55. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), R2.1 How much?: The amount of chemical change · pp. 406–429. Read the relevant section in your private Drive copy.",
               "Coefficients in a balanced equation give mole ratios. Never change chemical subscripts to balance atoms.",
               "Convert mass to amount with n=m/M, dissolved solute with n=cV (V in dm³), and gas amounts with pV=nRT. Reaction extent is n/stoichiometric coefficient for the limiting reactant.",
               "The smallest available amount divided by its coefficient determines the limiting reactant. Theoretical yield follows from this extent.",
@@ -4259,7 +4259,7 @@
               "Interpret kinetic graphs and mechanisms"
             ],
             "notes": [
-              "IB R2.2 · Textbook reading (legacy edition): Ch.6 pp.241–277. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), R2.2 How fast?: The rate of chemical change · pp. 430–479. Read the relevant section in your private Drive copy.",
               "Reaction rate is amount or concentration change per time. For a reaction normalized to stoichiometry, rate=−(1/a)d[A]/dt=(1/p)d[P]/dt. A tangent gives instantaneous rate.",
               "Successful collisions require sufficient energy and suitable orientation. Higher concentration increases collisions, higher temperature increases the fraction above activation energy. Surface area matters for heterogeneous reactions.",
               "A catalyst provides an alternative mechanism with lower activation energy. It is regenerated and does not alter equilibrium constant.",
@@ -4306,7 +4306,7 @@
               "Relate reaction quotient and Gibbs energy"
             ],
             "notes": [
-              "IB R2.3 · Textbook reading (legacy edition): Ch.7 pp.278–307. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), R2.3 How far?: The extent of chemical change · pp. 480–517. Read the relevant section in your private Drive copy.",
               "Dynamic equilibrium in a closed system means forward and reverse rates equal, not necessarily equal concentrations.",
               "For aA+bB⇌cC+dD, Kc=[C]^c[D]^d/[A]^a[B]^b. Pure solids and liquids are omitted in the usual expression. K changes with temperature, not catalysts or initial concentrations.",
               "Q has same expression as K but uses current amounts. Q<K favors forward change, Q>K reverse. Use consistent concentrations or activities.",
@@ -4353,7 +4353,7 @@
               "Use equilibrium and Lewis definitions"
             ],
             "notes": [
-              "IB R3.1 · Textbook reading (legacy edition): Ch.8 pp.308–361, especially 8.7–8.8 pp.328–361 (HL). Use current IB guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), R3.1 Proton transfer reactions · pp. 518–568. Read the relevant section in your private Drive copy.",
               "Brønsted–Lowry acid donates a proton, base accepts one. Conjugate pairs differ by H⁺. Amphiprotic species may donate or accept.",
               "Strong acids and bases ionize essentially completely in water, weak ones partially. Strength is not concentration. pH=−log₁₀[H⁺]. At 25°C, Kw≈10⁻¹⁴ and pH+pOH=14.",
               "For weak monoprotic HA, Ka=[H⁺][A⁻]/[HA], pKa=−log Ka. With negligible initial H⁺ and small dissociation, [H⁺]≈√(Ka c). Check percentage dissociation.",
@@ -4400,7 +4400,7 @@
               "Connect organic oxidation and reduction to reactions"
             ],
             "notes": [
-              "IB R3.2 · Textbook reading (legacy edition): Ch.9 pp.368–421. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), R3.2 Electron transfer reactions · pp. 569–625. Read the relevant section in your private Drive copy.",
               "Oxidation is electron loss or oxidation number increase, reduction the reverse. Oxidizing agent is reduced and reducing agent oxidized.",
               "Assign oxygen usually −2, hydrogen usually +1, elements zero, monatomic ions their charge. Sum equals overall charge. Watch peroxides and metal hydrides.",
               "In acidic half-equations balance non-H/O atoms, O with H₂O, H with H⁺, charge with e⁻. In basic medium subsequently neutralize H⁺ with OH⁻ and cancel water.",
@@ -4449,7 +4449,7 @@
               "Explain product mixtures"
             ],
             "notes": [
-              "IB R3.3 · Textbook reading (legacy edition): Ch.10 pp.422–506. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), R3.3 Electron sharing reactions · pp. 626–636. Read the relevant section in your private Drive copy.",
               "A radical has an unpaired electron, marked with a dot. Homolytic fission splits a bond so each fragment receives one electron.",
               "For methane and chlorine, light can initiate Cl₂→2Cl·. Energy from light breaks the Cl–Cl bond.",
               "Propagation: Cl·+CH₄→HCl+CH₃·, then CH₃·+Cl₂→CH₃Cl+Cl·. The radical regenerated sustains chain reaction.",
@@ -4496,7 +4496,7 @@
               "Apply Lewis electron-pair models"
             ],
             "notes": [
-              "IB R3.4 · Textbook reading (legacy edition): Ch.10 pp.422–506; Ch.11 pp.507–556. Use the current syllabus guide for requirements.",
+              "Textbook study: Talbot, Davison & Fairley, Chemistry for the IB Diploma Programme, 3rd edition (Hodder, 2023), R3.4 Electron pair sharing reactions · pp. 637–666. Read the relevant section in your private Drive copy.",
               "Heterolytic bond fission delivers both bonding electrons to one fragment, forming ions. Nucleophiles donate electron pairs to electrophiles, which accept pairs. Curly arrows start at electron pairs or bonds.",
               "Halogenoalkanes have polarized C–X bonds and may undergo nucleophilic substitution. Hydroxide can replace X to form alcohol",
               " leaving group and substrate structure influence rate.",
@@ -7512,7 +7512,7 @@
           ],
           "note": "Use existing private GitHub study progress. Practice percentages are not IB grades."
         },
-        "license": "Original explanatory notes, exercises, tests, model answers and flashcards. The supplied legacy textbook is referenced by printed page only, not redistributed. External resources are links only.",
+        "license": "Original explanatory notes, exercises, tests, model answers and flashcards. The user-supplied textbook is referenced by printed pages; original chapter PDFs remain private in the user's Google Drive. External resources are links only.",
         "qualityNote": "All 22 major topic groups have a study lesson; not a complete objective-by-objective course or replacement for laboratory work/current textbook. Review with current IB guide and teacher feedback.",
         "vocabularyNote": "Original chemistry definitions and examples; use context and data booklet.",
         "modelAnswerNote": "Original marking guidance and worked responses, not official IB questions, markschemes or grade predictions."
